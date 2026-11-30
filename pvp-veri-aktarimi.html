@@ -85,12 +85,10 @@ function buildAudio(ac, T) {
   // ortam rüzgarı
   for (let x = 0; x < 3.2; x += .8) noise(x, 1.0, .03, 500, 'lowpass');
   // adım (taş üstünde)
-  [.6, 1.5, 2.6, 3.05].forEach(x => { noise(x, .07, .25, 900, 'bandpass', 2); tone('sine', 140, x, .06, .1, { fEnd: 90 }); });
   // düşüş rüzgarı (gittikçe artar)
   for (let x = 3.4; x < CK; x += .12) noise(x, .2, .05 + (x - 3.4) * .08, 600 + (x - 3.4) * 900, 'bandpass', .7);
   // TIK
   const click = s => { noise(s, .012, .7, 4500, 'highpass'); tone('square', 2400, s, .015, .25); };
-  click(CK);
   // kablo/USB: dijital cıvıltılar
   for (let i = 0; i < 10; i++) tone('square', 1200 + hash(i) * 1800, 5.3 + i * .12, .05, .05);
   // bilgisayar: işlemci bip, fan
@@ -111,15 +109,10 @@ function buildAudio(ac, T) {
   // geri sarma
   tone('sawtooth', 1800, 15.9, 1.3, .07, { fEnd: 120, lp: 2500 }); for (let x = 15.9; x < 17.2; x += .05) noise(x, .03, .05, 2000 + hash(x) * 2000, 'bandpass');
   // dönüş: ıska savuruşu
-  noise(RET, .2, .12, 1200, 'bandpass', .8); tone('sine', 700, RET, .15, .04, { fEnd: 300 });
   for (let x = RET; x < LANDV; x += .1) noise(x, .14, .07, 900, 'bandpass', .7);
   // yere çarpma + hasar
-  tone('sine', 90, LANDV, .35, .7, { fEnd: 40 }); noise(LANDV, .18, .35, 500, 'lowpass');
   const hurt = s => { tone('sawtooth', 330, s, .16, .12, { fEnd: 180, lp: 1400 }); tone('sawtooth', 220, s, .16, .08, { fEnd: 130, lp: 1000 }); };
-  hurt(LANDV + .02);
   // totem patlaması
-  noise(TOT, .5, .25, 3000, 'bandpass', .6); [76, 79, 83, 88, 91, 95].forEach((m, i) => tone('triangle', mtof(m), TOT + .05 + i * .06, .5, .08)); tone('sine', 300, TOT, .8, .1, { fEnd: 1400 });
-  for (let i = 0; i < 12; i++) tone('sine', 2200 + hash(i) * 2500, TOT + .1 + i * .05, .12, .03);
 }
 /* ---------- 2D katman: HUD + veri yolculuğu ---------- */
 let W = 1280, H = 720, S = 1;
