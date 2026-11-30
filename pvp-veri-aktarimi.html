@@ -7,7 +7,7 @@
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#fff}
   body{display:flex;align-items:center;justify-content:center}
-  #stage{position:relative;width:min(100vw,177.7778vh);aspect-ratio:16/9;overflow:hidden;background:#000}
+  #stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:#000}
   #c,#ov{position:absolute;inset:0;width:100%;height:100%;display:block}
   #ui{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.7);z-index:10;font-family:"DejaVu Sans",sans-serif}
   #ui button{font:900 28px Impact,"DejaVu Sans",sans-serif;padding:14px 30px;border:3px solid #58ff3a;background:#111;color:#fff;cursor:pointer}
@@ -146,7 +146,7 @@ function buildAudio(ac, T) {
   // totem patlaması
 }
 /* ---------- 2D katman: HUD + veri yolculuğu ---------- */
-let W = 1280, H = 720, S = 1;
+let W = 1280, H = 720, S = 1, PORT = false;
 function txt(s, x, y, size, col, { align = 'center', bold = 900, font = '"DejaVu Sans",sans-serif', stroke = null } = {}) { g2.font = `${bold} ${size * S}px ${font}`; g2.textAlign = align; g2.textBaseline = 'middle'; if (stroke) { g2.lineWidth = 6 * S; g2.strokeStyle = stroke; g2.strokeText(s, x, y); } g2.fillStyle = col; g2.fillText(s, x, y); }
 function rr(x, y, w, h, r) { g2.beginPath(); g2.moveTo(x + r, y); g2.arcTo(x + w, y, x + w, y + h, r); g2.arcTo(x + w, y + h, x, y + h, r); g2.arcTo(x, y + h, x, y, r); g2.arcTo(x, y, x + w, y, r); g2.closePath(); }
 function totemIcon(x, y, s) { g2.save(); g2.translate(x, y); g2.scale(s, s); g2.fillStyle = '#e8b830'; g2.fillRect(-6, -9, 12, 10); g2.fillStyle = '#f7da6a'; g2.fillRect(-5, -8, 10, 3); g2.fillStyle = '#2fb84a'; g2.fillRect(-4, -5, 3, 2); g2.fillRect(1, -5, 3, 2); g2.fillStyle = '#c58a1a'; g2.fillRect(-9, -2, 4, 5); g2.fillRect(5, -2, 4, 5); g2.fillStyle = '#e8b830'; g2.fillRect(-5, 1, 10, 9); g2.fillStyle = '#c58a1a'; g2.fillRect(-2, 4, 4, 2); g2.restore(); }
@@ -184,6 +184,7 @@ const STT = [5.3, 6.6, 8.0, 9.6, 11.0, 12.6, 13.9]; // varış zamanları
 function camX(t) { if (t < 15.9) { for (let i = STT.length - 1; i >= 0; i--) if (t >= STT[i]) { const nx = i + 1 < STT.length ? STT[i + 1] : 99; const k = easeIO(seg(t, nx - .45, nx)); return lerp(SX(i), SX(Math.min(i + 1, STT.length - 1)), i + 1 < STT.length ? k : 0); } return SX(0); } return lerp(SX(6), SX(0), easeIO(seg(t, 15.9, 17.15))); }
 function pktX(t) { if (t < 15.9) { for (let i = STT.length - 1; i >= 0; i--) if (t >= STT[i]) { const nx = i + 1 < STT.length ? STT[i + 1] : 99; return lerp(SX(i), SX(Math.min(i + 1, 6)), i + 1 < STT.length ? easeIO(seg(t, nx - .6, nx - .05)) : 0); } return SX(0); } return lerp(SX(6), SX(0), easeIO(seg(t, 15.9, 17.15))); }
 function journey(t) {
+  const S0 = S; if (PORT) S = W / 560;
   g2.fillStyle = '#070b18'; g2.fillRect(0, 0, W, H);
   g2.strokeStyle = 'rgba(80,120,200,.12)'; g2.lineWidth = 1; const cx = camX(t);
   for (let x = -((cx * S) % (40 * S)); x < W; x += 40 * S) { g2.beginPath(); g2.moveTo(x, 0); g2.lineTo(x, H); g2.stroke(); } for (let y = 0; y < H; y += 40 * S) { g2.beginPath(); g2.moveTo(0, y); g2.lineTo(W, y); g2.stroke(); }
@@ -196,17 +197,18 @@ function journey(t) {
   const px = ox + pktX(t) * S, back = t >= 15.9; const glow = g2.createRadialGradient(px, ly, 0, px, ly, 40 * S); glow.addColorStop(0, back ? 'rgba(255,80,80,.9)' : 'rgba(120,255,140,.95)'); glow.addColorStop(1, 'rgba(0,0,0,0)'); g2.fillStyle = glow; g2.fillRect(px - 40 * S, ly - 40 * S, 80 * S, 80 * S);
   rr(px - 34 * S, ly - 15 * S, 68 * S, 30 * S, 6 * S); g2.fillStyle = back ? '#ff4b3a' : '#58ff3a'; g2.fill(); txt(back ? 'CEVAP' : 'TIK', px, ly + 1 * S, 14, '#07210a');
   if (t > 11.2 && !back) { const n = Math.min(4, Math.floor(seg(t, 11.0, 12.6) * 4.99)); for (let i = 0; i < n; i++) { g2.strokeStyle = ['#ff9f1a', '#3ad7ff', '#c49bff', '#58ff3a'][i]; g2.lineWidth = 3 * S; rr(px - (38 + i * 5) * S, ly - (19 + i * 5) * S, (76 + i * 10) * S, (38 + i * 10) * S, 8 * S); g2.stroke(); } }
+  S = S0;
   // üst başlık + ping
   g2.fillStyle = 'rgba(0,0,0,.55)'; g2.fillRect(0, 0, W, 54 * S); txt('📡 VERİ AKTARIMI: SENİN TIKIN NEREYE GİDİYOR?', 24 * S, 27 * S, 20, '#ffffff', { align: 'left' });
   const ping = Math.floor(t < 15.9 ? lerp(12, 487, seg(t, 5.3, 15.0)) : lerp(487, 974, seg(t, 15.9, 17.2))); txt(`PING: ${ping} ms`, W - 24 * S, 27 * S, 20, ping > 300 ? '#ff4b3a' : ping > 100 ? '#ffb02e' : '#58ff3a', { align: 'right', font: '"DejaVu Sans Mono",monospace' });
   // sunucu konsolu
-  if (t > 14.1 && t < 15.95) { const lines = ['> saldırı paketi alındı', '> gecikme: 487 ms', '> rakip konumu: DEĞİŞTİ', '> SONUÇ: ISKA ❌']; const bx = ox + SX(6) * S + 110 * S, by = cy - 110 * S; g2.fillStyle = 'rgba(0,0,0,.85)'; g2.fillRect(bx, by, 330 * S, 150 * S); g2.strokeStyle = '#58ff3a'; g2.lineWidth = 2 * S; g2.strokeRect(bx, by, 330 * S, 150 * S);
+  if (t > 14.1 && t < 15.95) { const lines = ['> saldırı paketi alındı', '> gecikme: 487 ms', '> rakip konumu: DEĞİŞTİ', '> SONUÇ: ISKA ❌']; const SJ = PORT ? W / 560 : S; const bx = PORT ? ox + SX(6) * SJ - 165 * S : ox + SX(6) * S + 110 * S, by = PORT ? cy + 240 * SJ : cy - 110 * S; g2.fillStyle = 'rgba(0,0,0,.85)'; g2.fillRect(bx, by, 330 * S, 150 * S); g2.strokeStyle = '#58ff3a'; g2.lineWidth = 2 * S; g2.strokeRect(bx, by, 330 * S, 150 * S);
     lines.forEach((l, i) => { const k = seg(t, 14.2 + i * .28, 14.45 + i * .28); if (k <= 0) return; txt(l.slice(0, Math.ceil(l.length * k)), bx + 14 * S, by + 26 * S + i * 32 * S, 16, i === 3 ? '#ff4b3a' : '#7fffa0', { align: 'left', bold: 700, font: '"DejaVu Sans Mono",monospace' }); }); }
   // geri sarma efekti
   if (back) { g2.fillStyle = 'rgba(255,255,255,.06)'; for (let i = 0; i < 14; i++) { const y = hash(i + Math.floor(t * 30)) * H; g2.fillRect(0, y, W, 2 * S); } txt('⏪ GERİ DÖNÜYOR', W / 2, H * .14, 34, '#ff4b3a', { stroke: '#000' }); }
 }
 /* ---------- render ---------- */
-function resize() { const r = document.getElementById('stage').getBoundingClientRect(); W = Math.round(r.width); H = Math.round(r.height); S = W / 1280; renderer.setSize(W, H, false); ov.width = W; ov.height = H; camera.aspect = W / H; camera.updateProjectionMatrix(); }
+function resize() { const r = document.getElementById('stage').getBoundingClientRect(); W = Math.round(r.width); H = Math.round(r.height); PORT = H > W; S = W / (PORT ? 900 : 1280); renderer.setSize(W, H, false); ov.width = W; ov.height = H; camera.aspect = W / H; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 const _v = new THREE.Vector3();
 function renderAt(t) {
@@ -222,11 +224,11 @@ function renderAt(t) {
   else { const e = st - 3.4; const yEye = Math.max(1.62, 13.9 - 4.9 * e * e); const k = clamp(e / (LAND_SIM - 3.4)); pos.set(lerp(.45, FOE.x - .65, k), yEye, lerp(.9, FOE.z - .55, k)); lookAt.set(FOE.x, lerp(1.4, 1.2, k), FOE.z + .2); }
   const landed = t >= LANDV;
   if (landed) { pos.set(FOE.x - .65, 1.62 - .25 * Math.max(0, 1 - (t - LANDV) * 5), FOE.z - .55); lookAt.set(FOE.x + .2, 1.0, FOE.z + .6); }
-  camera.position.copy(pos); camera.up.set(0, 1, 0); camera.lookAt(lookAt); camera.fov = 72 + (st > 3.4 && !landed ? (st - 3.4) * 6 : 0); camera.updateProjectionMatrix();
+  camera.position.copy(pos); camera.up.set(0, 1, 0); camera.lookAt(lookAt); camera.fov = (PORT ? 95 : 72) + (st > 3.4 && !landed ? (st - 3.4) * 6 : 0); camera.updateProjectionMatrix();
   if (landed && t < LANDV + .35) { const s = (1 - (t - LANDV) / .35) * .08; camera.position.x += (hash(Math.floor(t * 60)) - .5) * s; camera.position.y += (hash(Math.floor(t * 60) + 9) - .5) * s; }
   // el / kılıç savuruşu (tık: CK'de başlar, yolculukta donar, dönüşte tamamlanır)
   const sw = t < CK ? 0 : t < RET ? .25 : clamp(.25 + (t - RET) / .3 * .75); const swing = Math.sin(sw * Math.PI);
-  hand.position.set(.42 - swing * .25, -.42 + swing * .12 + (t < CK ? Math.sin(t * 6) * .01 : 0), -.62); hand.rotation.set(-swing * 1.1, swing * .6, swing * .4);
+  hand.position.set((PORT ? .24 : .42) - swing * .25, (PORT ? -.52 : -.42) + swing * .12 + (t < CK ? Math.sin(t * 6) * .01 : 0), -.62); hand.rotation.set(-swing * 1.1, swing * .6, swing * .4);
   // rakip
   foe.root.position.copy(FOE); foe.root.rotation.y = Math.atan2(pos.x - FOE.x, pos.z - FOE.z); foe.head.rotation.x = -clamp((pos.y - 2) / 8, 0, .9);
   foe.armR.rotation.x = -1.2 + Math.sin(t * 3) * .1;
