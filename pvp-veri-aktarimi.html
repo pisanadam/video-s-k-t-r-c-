@@ -102,7 +102,7 @@ const hand = new THREE.Group(); camera.add(hand); hand.position.set(.42, -.42, -
 const sword = new THREE.Group(); hand.add(sword); sword.position.set(0, .05, -.22);
 if (has('kai')) { const a = new THREE.Mesh(BOX, [[48, 20, 4, 12], [40, 20, 4, 12], [44, 20, 4, 12], [52, 20, 4, 12], [44, 16, 4, 4], [48, 16, 4, 4]].map(r => L(cropTex('kai', ...r)))); a.scale.set(.15, .15, .55); a.position.set(0, 0, .05); hand.add(a); }
 else block(hand, C('#d7a07a'), .14, .14, .55, 0, 0, .05);
-if (has('diamond_sword')) { const p = new THREE.Mesh(new THREE.PlaneGeometry(.62, .62), new THREE.MeshLambertMaterial({ map: imgTex('diamond_sword'), transparent: true, alphaTest: .5, side: THREE.DoubleSide })); p.rotation.set(-.35, -1.25, .15); p.position.set(-.02, .2, -.12); sword.add(p); }
+if (has('mace')) { const p = new THREE.Mesh(new THREE.PlaneGeometry(.62, .62), new THREE.MeshLambertMaterial({ map: imgTex('mace'), transparent: true, alphaTest: .5, side: THREE.DoubleSide })); p.rotation.set(-.35, -1.25, .15); p.position.set(-.02, .2, -.12); sword.add(p); }
 else { block(sword, C('#4a3018'), .05, .05, .16, 0, 0, .05); block(sword, C('#6a6a6a'), .2, .04, .05, 0, 0, -.04); block(sword, C('#dfe6ee'), .06, .03, .62, 0, 0, -.38); block(sword, C('#ffffff'), .02, .035, .58, .02, 0, -.38); }
 /* ---------- ses ---------- */
 function buildAudio(ac, T) {
@@ -154,7 +154,7 @@ function heart(x, y, s, fill) { g2.save(); g2.translate(x, y); g2.scale(s, s); g
 function draw(k, x, y, w, h) { g2.imageSmoothingEnabled = false; g2.drawImage(IMG[k], x, y, w, h); }
 function hudMC(t, hp) { const sc = 2.2 * S, x = W / 2 - 91 * sc, y = H - 23 * sc;
   draw('hotbar', x, y, 182 * sc, 22 * sc); draw('hotbar_selection', x - 1 * sc, y - 1 * sc, 24 * sc, 23 * sc);
-  ['diamond_sword', 'golden_apple', 'ender_pearl', 'cooked_beef', 'water_bucket', 'cobblestone_i', 'oak_planks_i'].forEach((k, i) => { if (has(k)) draw(k, x + (3 + 20 * i) * sc, y + 3 * sc, 16 * sc, 16 * sc); });
+  ['mace', 'wind_charge', 'ender_pearl', 'golden_apple', 'cooked_beef', 'water_bucket', 'diamond_sword'].forEach((k, i) => { if (has(k)) draw(k, x + (3 + 20 * i) * sc, y + 3 * sc, 16 * sc, 16 * sc); });
   draw('hotbar_offhand_left', x - 29 * sc, y - 1 * sc, 29 * sc, 24 * sc); if (t < TOT) draw('totem_of_undying', x - 26 * sc, y + 3 * sc, 16 * sc, 16 * sc);
   for (let i = 0; i < 10; i++) { const hx = x + i * 8 * sc, hy = y - 10 * sc; draw('heart_container', hx, hy, 9 * sc, 9 * sc); const v = clamp(hp - i * 2, 0, 2); if (v >= 2) draw('heart_full', hx, hy, 9 * sc, 9 * sc); else if (v > 0) draw('heart_half', hx, hy, 9 * sc, 9 * sc); }
   for (let i = 0; i < 10; i++) draw('food_full', x + 182 * sc - 9 * sc - i * 8 * sc, y - 10 * sc, 9 * sc, 9 * sc);
