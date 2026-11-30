@@ -42,6 +42,15 @@ function noisy(g, w, h, base, vary, r) { for (let y = 0; y < h; y++) for (let x 
 const rep = (t, x, y) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(x, y); return t; };
 const L = t => new THREE.MeshLambertMaterial({ map: t }); const C = c => new THREE.MeshLambertMaterial({ color: c });
 const BOX = new THREE.BoxGeometry(1, 1, 1);
+/* ---------- vanilla kaplamalar (varsa: window.MCTEX = {ad: dataURL}) — depoda yok, render sırasında enjekte edilir ---------- */
+const MC = window.MCTEX || null; const IMG = {};
+if (MC) await Promise.all(Object.entries(MC).map(([k, u]) => new Promise(r => { const im = new Image(); im.onload = () => { IMG[k] = im; r(); }; im.onerror = r; im.src = u; })));
+const has = k => !!IMG[k];
+function nt(c) { const t = new THREE.CanvasTexture(c); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.colorSpace = THREE.SRGBColorSpace; return t; }
+function imgTex(k, tint) { const im = IMG[k], c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+  if (tint) { const d = g.getImageData(0, 0, c.width, c.height); for (let i = 0; i < d.data.length; i += 4) { d.data[i] = d.data[i] * tint[0] / 255; d.data[i + 1] = d.data[i + 1] * tint[1] / 255; d.data[i + 2] = d.data[i + 2] * tint[2] / 255; } g.putImageData(d, 0, 0); } return nt(c); }
+function cropTex(k, x, y, w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(IMG[k], x, y, w, h, 0, 0, w, h); return nt(c); }
+const LA = t => new THREE.MeshLambertMaterial({ map: t, transparent: true, alphaTest: .5 });
 function block(p, m, sx, sy, sz, x, y, z) { const b = new THREE.Mesh(BOX, m); b.scale.set(sx, sy, sz); b.position.set(x, y, z); p.add(b); return b; }
 /* ---------- sahne ---------- */
 const canvas = document.getElementById('c'), ov = document.getElementById('ov'), g2 = ov.getContext('2d');
@@ -53,11 +62,15 @@ scene.add(new THREE.HemisphereLight('#ffffff', '#5a6a4a', 1.1)); const sun = new
 const grassTop = pixTex(16, 16, (g, w, h) => noisy(g, w, h, [96, 168, 58], 40, rng(3)));
 const grassSide = pixTex(16, 16, (g, w, h) => { noisy(g, w, h, [134, 96, 67], 36, rng(4)); const r = rng(5); for (let x = 0; x < 16; x++) { const d = 3 + (r() * 3 | 0); for (let y = 0; y < d; y++) { g.fillStyle = '#5da33a'; g.fillRect(x, y, 1, 1); } } });
 const stone = pixTex(16, 16, (g, w, h) => { noisy(g, w, h, [128, 128, 132], 30, rng(7)); const r = rng(8); g.fillStyle = 'rgba(40,40,45,.5)'; for (let i = 0; i < 14; i++) g.fillRect(r() * 16 | 0, r() * 16 | 0, 3, 1); });
-const gMats = [L(grassSide), L(grassSide), L(grassTop), L(grassSide), L(grassSide), L(grassSide)];
+const gMats = has('grass_block_side') ? (() => { const sd = L(imgTex('grass_block_side')); return [sd, sd, L(imgTex('grass_block_top', [145, 189, 89])), L(imgTex('dirt')), sd, sd]; })() : [L(grassSide), L(grassSide), L(grassTop), L(grassSide), L(grassSide), L(grassSide)];
 { const pts = []; for (let x = -22; x <= 22; x++) for (let z = -22; z <= 22; z++) pts.push([x, -.5 - (Math.abs(x) + Math.abs(z) > 26 && hash(x * 7 + z) > .5 ? 0 : 0), z]);
   const m = new THREE.InstancedMesh(BOX, gMats, pts.length); const o = new THREE.Object3D(); pts.forEach((p, i) => { o.position.set(...p); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); scene.add(m); }
-const stoneM = L(stone); for (let y = 0; y < 12; y++) block(scene, stoneM, 1, 1, 1, 0, y + .5, 0);
-[[-7, -6], [8, -4], [-9, 7], [6, 9], [-3, 13]].forEach(([x, z]) => { block(scene, C('#6b4a2b'), .9, 4, .9, x, 2, z); block(scene, C('#2f7d32'), 4, 3, 4, x, 5, z); });
+const stoneM = has('cobblestone') ? L(imgTex('cobblestone')) : L(stone); for (let y = 0; y < 12; y++) block(scene, stoneM, 1, 1, 1, 0, y + .5, 0);
+const logM = has('oak_log') ? (() => { const sd = L(imgTex('oak_log')), tp = L(imgTex('oak_log_top')); return [sd, sd, tp, tp, sd, sd]; })() : C('#6b4a2b');
+const leafM = has('oak_leaves') ? LA(imgTex('oak_leaves', [119, 171, 47])) : C('#2f7d32');
+[[-7, -6], [8, -4], [-9, 7], [6, 9], [-3, 13]].forEach(([x, z]) => { for (let y = 0; y < 4; y++) { const b = new THREE.Mesh(BOX, logM); b.position.set(x, y + .5, z); scene.add(b); }
+  for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) for (let dy = 0; dy < 2; dy++) { if (Math.abs(dx) === 2 && Math.abs(dz) === 2 && hash(dx * 3 + dz * 7 + x) > .5) continue; const b = new THREE.Mesh(BOX, leafM); b.position.set(x + dx, 3.5 + dy, z + dz); scene.add(b); }
+  for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) for (let dy = 2; dy < 4; dy++) { if (dy === 3 && Math.abs(dx) + Math.abs(dz) === 2) continue; const b = new THREE.Mesh(BOX, leafM); b.position.set(x + dx, 3.5 + dy, z + dz); scene.add(b); } });
 // rakip
 function faceT(o) { return pixTex(8, 8, g => { g.fillStyle = o.skin; g.fillRect(0, 0, 8, 8); g.fillStyle = o.hair; g.fillRect(0, 0, 8, 2); g.fillRect(0, 2, 1, 1); g.fillRect(7, 2, 1, 1); g.fillStyle = '#fff'; g.fillRect(1, 4, 2, 1); g.fillRect(5, 4, 2, 1); g.fillStyle = '#2a4fb0'; g.fillRect(2, 4, 1, 1); g.fillRect(5, 4, 1, 1); g.fillStyle = '#7a3b22'; g.fillRect(2, 6, 4, 1); }); }
 function makeChar(o) { const root = new THREE.Group(); scene.add(root); const skinM = C(o.skin), shirtM = C(o.shirt), pantsM = C(o.pants), hairM = C(o.hair);
@@ -66,13 +79,31 @@ function makeChar(o) { const root = new THREE.Group(); scene.add(root); const sk
   const arm = s => { const g = new THREE.Group(); g.position.set(s * .375, 1.4, 0); root.add(g); block(g, shirtM, .25, .3, .25, 0, -.05, 0); block(g, skinM, .24, .45, .24, 0, -.42, 0); return g; };
   const leg = s => { const g = new THREE.Group(); g.position.set(s * .125, .75, 0); root.add(g); block(g, pantsM, .25, .6, .25, 0, -.3, 0); block(g, C('#333'), .25, .15, .25, 0, -.67, 0); return g; };
   const c = { root, head, armL: arm(-1), armR: arm(1), legL: leg(-1), legR: leg(1) }; return c; }
-const foe = makeChar({ skin: '#d7a07a', hair: '#2a1a0e', shirt: '#3a6fd8', pants: '#24346b', armor: '#b9bec6' });
-const foeSword = new THREE.Group(); foe.armR.add(foeSword); foeSword.position.set(0, -.65, .1); block(foeSword, C('#c8d0d8'), .06, .7, .14, 0, .0, .35).rotation.x = Math.PI / 2; block(foeSword, C('#5a3a20'), .06, .06, .22, 0, 0, 0);
+// deri (64x64) eşlemeli karakter; yüz sırası: +x, -x, +y, -y, +z(ön), -z(arka)
+function skinBox(k, p, sx, sy, sz, x, y, z, f) { const m = new THREE.Mesh(BOX, f.map(r => L(cropTex(k, ...r)))); m.scale.set(sx, sy, sz); m.position.set(x, y, z); p.add(m); return m; }
+function makeSkinChar(k) { const root = new THREE.Group(); scene.add(root);
+  const head = new THREE.Group(); head.position.y = 1.5; root.add(head); skinBox(k, head, .5, .5, .5, 0, .25, 0, [[16, 8, 8, 8], [0, 8, 8, 8], [8, 0, 8, 8], [16, 0, 8, 8], [8, 8, 8, 8], [24, 8, 8, 8]]);
+  skinBox(k, head, .54, .54, .54, 0, .25, 0, [[48, 8, 8, 8], [32, 8, 8, 8], [40, 0, 8, 8], [48, 0, 8, 8], [40, 8, 8, 8], [56, 8, 8, 8]]).material.forEach(m => { m.transparent = true; m.alphaTest = .5; });
+  skinBox(k, root, .5, .75, .25, 0, 1.125, 0, [[28, 20, 4, 12], [16, 20, 4, 12], [20, 16, 8, 4], [28, 16, 8, 4], [20, 20, 8, 12], [32, 20, 8, 12]]);
+  const arm = (s, f) => { const g = new THREE.Group(); g.position.set(s * .375, 1.375, 0); root.add(g); skinBox(k, g, .25, .75, .25, 0, -.25, 0, f); return g; };
+  const leg = (s, f) => { const g = new THREE.Group(); g.position.set(s * .125, .75, 0); root.add(g); skinBox(k, g, .25, .75, .25, 0, -.375, 0, f); return g; };
+  const armR = arm(-1, [[48, 20, 4, 12], [40, 20, 4, 12], [44, 16, 4, 4], [48, 16, 4, 4], [44, 20, 4, 12], [52, 20, 4, 12]]);
+  const armL = arm(1, [[40, 52, 4, 12], [32, 52, 4, 12], [36, 48, 4, 4], [40, 48, 4, 4], [36, 52, 4, 12], [44, 52, 4, 12]]);
+  const legR = leg(-1, [[8, 20, 4, 12], [0, 20, 4, 12], [4, 16, 4, 4], [8, 16, 4, 4], [4, 20, 4, 12], [12, 20, 4, 12]]);
+  const legL = leg(1, [[24, 52, 4, 12], [16, 52, 4, 12], [20, 48, 4, 4], [24, 48, 4, 4], [20, 52, 4, 12], [28, 52, 4, 12]]);
+  return { root, head, armL, armR: armR, legL, legR }; }
+const foe = has('steve') ? makeSkinChar('steve') : makeChar({ skin: '#d7a07a', hair: '#2a1a0e', shirt: '#3a6fd8', pants: '#24346b', armor: '#b9bec6' });
+const foeSword = new THREE.Group(); foe.armR.add(foeSword); foeSword.position.set(0, -.62, .1);
+if (has('iron_sword')) { const p = new THREE.Mesh(new THREE.PlaneGeometry(.7, .7), new THREE.MeshLambertMaterial({ map: imgTex('iron_sword'), transparent: true, alphaTest: .5, side: THREE.DoubleSide })); p.rotation.set(0, Math.PI / 2, Math.PI / 4 + Math.PI / 2); p.position.set(0, 0, .2); foeSword.add(p); }
+else { block(foeSword, C('#c8d0d8'), .06, .7, .14, 0, .0, .35).rotation.x = Math.PI / 2; block(foeSword, C('#5a3a20'), .06, .06, .22, 0, 0, 0); }
 const FOE = new THREE.Vector3(1.0, 0, 2.3);
 // birinci şahıs el + kılıç
 const hand = new THREE.Group(); camera.add(hand); hand.position.set(.42, -.42, -.62);
-const handArm = block(hand, C('#d7a07a'), .14, .14, .55, 0, 0, .05); const sword = new THREE.Group(); hand.add(sword); sword.position.set(0, .05, -.22);
-block(sword, C('#4a3018'), .05, .05, .16, 0, 0, .05); block(sword, C('#6a6a6a'), .2, .04, .05, 0, 0, -.04); block(sword, C('#dfe6ee'), .06, .03, .62, 0, 0, -.38); block(sword, C('#ffffff'), .02, .035, .58, .02, 0, -.38);
+const sword = new THREE.Group(); hand.add(sword); sword.position.set(0, .05, -.22);
+if (has('kai')) { const a = new THREE.Mesh(BOX, [[48, 20, 4, 12], [40, 20, 4, 12], [44, 20, 4, 12], [52, 20, 4, 12], [44, 16, 4, 4], [48, 16, 4, 4]].map(r => L(cropTex('kai', ...r)))); a.scale.set(.15, .15, .55); a.position.set(0, 0, .05); hand.add(a); }
+else block(hand, C('#d7a07a'), .14, .14, .55, 0, 0, .05);
+if (has('diamond_sword')) { const p = new THREE.Mesh(new THREE.PlaneGeometry(.62, .62), new THREE.MeshLambertMaterial({ map: imgTex('diamond_sword'), transparent: true, alphaTest: .5, side: THREE.DoubleSide })); p.rotation.set(-.35, -1.25, .15); p.position.set(-.02, .2, -.12); sword.add(p); }
+else { block(sword, C('#4a3018'), .05, .05, .16, 0, 0, .05); block(sword, C('#6a6a6a'), .2, .04, .05, 0, 0, -.04); block(sword, C('#dfe6ee'), .06, .03, .62, 0, 0, -.38); block(sword, C('#ffffff'), .02, .035, .58, .02, 0, -.38); }
 /* ---------- ses ---------- */
 function buildAudio(ac, T) {
   const out = ac.createDynamicsCompressor(); out.threshold.value = -12; out.ratio.value = 5; out.connect(ac.destination);
@@ -120,7 +151,15 @@ function txt(s, x, y, size, col, { align = 'center', bold = 900, font = '"DejaVu
 function rr(x, y, w, h, r) { g2.beginPath(); g2.moveTo(x + r, y); g2.arcTo(x + w, y, x + w, y + h, r); g2.arcTo(x + w, y + h, x, y + h, r); g2.arcTo(x, y + h, x, y, r); g2.arcTo(x, y, x + w, y, r); g2.closePath(); }
 function totemIcon(x, y, s) { g2.save(); g2.translate(x, y); g2.scale(s, s); g2.fillStyle = '#e8b830'; g2.fillRect(-6, -9, 12, 10); g2.fillStyle = '#f7da6a'; g2.fillRect(-5, -8, 10, 3); g2.fillStyle = '#2fb84a'; g2.fillRect(-4, -5, 3, 2); g2.fillRect(1, -5, 3, 2); g2.fillStyle = '#c58a1a'; g2.fillRect(-9, -2, 4, 5); g2.fillRect(5, -2, 4, 5); g2.fillStyle = '#e8b830'; g2.fillRect(-5, 1, 10, 9); g2.fillStyle = '#c58a1a'; g2.fillRect(-2, 4, 4, 2); g2.restore(); }
 function heart(x, y, s, fill) { g2.save(); g2.translate(x, y); g2.scale(s, s); g2.fillStyle = '#1a0000'; g2.fillRect(-5, -4, 10, 8); g2.fillRect(-4, -5, 3, 1); g2.fillRect(1, -5, 3, 1); if (fill > 0) { g2.fillStyle = '#e0242a'; g2.fillRect(-4, -3, fill >= 1 ? 8 : 4, 5); g2.fillStyle = '#ff8080'; g2.fillRect(-3, -3, 2, 1); } g2.restore(); }
-function hud(t, hp) {
+function draw(k, x, y, w, h) { g2.imageSmoothingEnabled = false; g2.drawImage(IMG[k], x, y, w, h); }
+function hudMC(t, hp) { const sc = 2.2 * S, x = W / 2 - 91 * sc, y = H - 23 * sc;
+  draw('hotbar', x, y, 182 * sc, 22 * sc); draw('hotbar_selection', x - 1 * sc, y - 1 * sc, 24 * sc, 23 * sc);
+  ['diamond_sword', 'golden_apple', 'ender_pearl', 'cooked_beef', 'water_bucket', 'cobblestone_i', 'oak_planks_i'].forEach((k, i) => { if (has(k)) draw(k, x + (3 + 20 * i) * sc, y + 3 * sc, 16 * sc, 16 * sc); });
+  draw('hotbar_offhand_left', x - 29 * sc, y - 1 * sc, 29 * sc, 24 * sc); if (t < TOT) draw('totem_of_undying', x - 26 * sc, y + 3 * sc, 16 * sc, 16 * sc);
+  for (let i = 0; i < 10; i++) { const hx = x + i * 8 * sc, hy = y - 10 * sc; draw('heart_container', hx, hy, 9 * sc, 9 * sc); const v = clamp(hp - i * 2, 0, 2); if (v >= 2) draw('heart_full', hx, hy, 9 * sc, 9 * sc); else if (v > 0) draw('heart_half', hx, hy, 9 * sc, 9 * sc); }
+  for (let i = 0; i < 10; i++) draw('food_full', x + 182 * sc - 9 * sc - i * 8 * sc, y - 10 * sc, 9 * sc, 9 * sc);
+  draw('crosshair', W / 2 - 7.5 * sc, H / 2 - 7.5 * sc, 15 * sc, 15 * sc); }
+function hud(t, hp) { if (has('hotbar')) return hudMC(t, hp);
   const bw = 40 * S, bx = W / 2 - bw * 4.5, by = H - 52 * S;
   g2.fillStyle = 'rgba(0,0,0,.45)'; g2.fillRect(bx - 3 * S, by - 3 * S, bw * 9 + 6 * S, bw + 6 * S);
   for (let i = 0; i < 9; i++) { g2.strokeStyle = i === 0 ? '#fff' : '#8a8a8a'; g2.lineWidth = (i === 0 ? 3 : 1.5) * S; g2.strokeRect(bx + i * bw, by, bw, bw); }
@@ -210,7 +249,7 @@ function renderAt(t) {
   // totem patlaması
   if (t >= TOT) { const e = t - TOT; const k = eo(clamp(e / .45)); g2.fillStyle = `rgba(255,240,120,${.35 * (1 - clamp(e / .5))})`; g2.fillRect(0, 0, W, H);
     for (let i = 0; i < 60; i++) { const a = hash(i) * Math.PI * 2, r = (40 + hash(i + 3) * 380) * k * S, sz = (6 + hash(i + 5) * 8) * S; g2.fillStyle = hash(i + 7) > .5 ? '#f7da3a' : '#58d840'; g2.globalAlpha = 1 - clamp(e / .9); g2.fillRect(W / 2 + Math.cos(a) * r - sz / 2, H * .55 + Math.sin(a) * r * .7 - sz / 2 - e * 60 * S, sz, sz); } g2.globalAlpha = 1;
-    const ts = (2 + 14 * k) * S * (e > .5 ? 1 + (e - .5) * .3 : 1); totemIcon(W / 2, H * .55 - k * H * .08, ts); }
+    const ts = (2 + 14 * k) * S * (e > .5 ? 1 + (e - .5) * .3 : 1); if (has('totem_of_undying')) { const sz = ts * 16; draw('totem_of_undying', W / 2 - sz / 2, H * .55 - k * H * .08 - sz / 2, sz, sz); } else totemIcon(W / 2, H * .55 - k * H * .08, ts); }
 }
 if (RENDER_MODE) {
   window.renderAt = t => renderAt(t); window.DUR = DUR;
