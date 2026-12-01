@@ -1,0 +1,1 @@
+L=[(0.4, '67 basket baby'), (3.6, 'Kaçak red mi'), (6.6, 'Abdullah 67 metreden attı'), (9.4, 'Ve sayı'), (10.2, '67ye 0'), (12.2, 'Ama telefon çaldı'), (13.6, 'Arayan Gümrük'), (15.2, 'Abdullah telefonu fırlattı'), (16.7, 'Red mi smash bastı'), (18.4, 'Kaçak ama sağlam'), (22.2, '67 basket baby Kaçak red mi'), (28.0, '67 yapan arkadaşına gönder')]
