@@ -547,7 +547,7 @@ const CLOCK = [[0, 7.0, '07:00'], [7.0, 12.0, null], [12.0, 17.5, '08:20'], [17.
 const SAYS = [[19.6, 21.0, 'HOCA', 'ABDULLAH! 8 ÇARPI 8 KAÇ? 🤨'], [21.2, 23.2, 'ABDULLAH', '67 🤲'], [26.5, 27.6, 'ABDULLAH', 'Sorun değil. 😎']];
 const CAPS2 = [[2.1, 2.9, 'SABAH 07:00 ⏰'], [3.1, 4.0, 'ALARM ÇALAR.'], [4.2, 6.2, 'ABDULLAH OSSSSURARAK UYANIR. 💨'], [7.1, 7.7, '07:30'], [7.9, 11.8, 'TUVALETTE TAM 45 DAKİKA OTURUR. 🚽📱'], [12.1, 12.8, '08:20'], [12.9, 14.1, 'OKULA GEÇ KALDI.'], [14.3, 16.4, 'MERDİVENLERDEN YUVARLANARAK İNER. 🌀'],
   [17.6, 18.1, '09:00'], [18.2, 19.4, 'DERSTE UYUR. 😴'], [19.6, 20.5, 'HOCA SORU SORAR.'], [24.6, 25.2, '15:30'], [25.3, 26.4, 'OTOBÜSÜ KAÇIRIR. 🚌'], [27.5, 30.0, 'OSSSSURARAK OTOBÜSÜ GEÇER. 💨🚀'],
-  [33.1, 33.9, 'AKŞAM 20:00'], [34.1, 35.2, 'MİNECRAFT OYNAR. 🎮'], [35.4, 36.4, 'CREEPER PATLAR. 💥'], [36.6, 37.8, 'KLAVYE UÇAR. ⌨️'], [40.0, 40.8, 'GECE 23:00 🌙'], [40.9, 43.1, 'YATMADAN ÖNCE SON BİR OSSSSURUK. 💨'], [43.3, 44.2, 'İYİ GECELER. 😴']];
+  [33.1, 33.9, 'AKŞAM 20:00'], [33.95, 35.4, 'MİNECRAFT JENNY MOD OYNAR. 🎮💗'], [35.5, 36.4, 'CREEPER PATLAR. 💥'], [36.6, 37.8, 'KLAVYE UÇAR. ⌨️'], [40.0, 40.8, 'GECE 23:00 🌙'], [40.9, 43.1, 'YATMADAN ÖNCE SON BİR OSSSSURUK. 💨'], [43.3, 44.2, 'İYİ GECELER. 😴']];
 const STAMPS2 = [[4.8, 'OSSSSS 💨', '#9ccf5a'], [10.2, '45 DK 🚽', '#ffd84a'], [14.0, 'TAK TAK TAK 🌀', '#ff9f1a'], [21.3, '67 🤲', '#ffd84a'], [28.0, 'OSSSSS 🚀', '#9ccf5a'], [35.4, 'BOOM 💥', '#ff4f4f'], [36.6, 'KLAVYE GİTTİ ⌨️', '#3ad7ff'], [42.1, 'OSSSSS 💨', '#9ccf5a']];
 function renderAt(t) {
   t = clamp(t, 0, DUR - 1e-4);
@@ -633,7 +633,7 @@ function renderAt(t) {
     // ===== AKŞAM: MİNECRAFT =====
     roomScene(true); roomLamp.intensity = 1.6;
     A.root.position.set(0, .04, -1.7); A.root.rotation.y = Math.PI; A.sit(); A.type(t); A.face('sneaky');
-    const st = t < 35.4 ? 'walk' : t < 35.6 ? 'creeper' : 'boom'; drawMC(roomMon, t < 34.6 ? 'walk' : t < 35.4 ? 'creeper' : 'boom', t < 35.4 && t >= 34.6 ? t - 34.6 : t);
+    const st = t < 35.4 ? 'walk' : t < 35.6 ? 'creeper' : 'boom'; if (t < 34.6) drawScreen(roomMon, 'jenny', 0, t); else drawMC(roomMon, t < 35.4 ? 'creeper' : 'boom', t < 35.4 ? t - 34.6 : t);
     if (t > 35.4) { A.face('angry'); A.armL.rotation.x = A.armR.rotation.x = -2.7 + Math.sin(t * 18) * .2; A.body.position.y = Math.abs(Math.sin(t * 9)) * .05; roomLamp.color.set(Math.floor(t * 10) % 2 ? '#ffffff' : '#ffd84a'); if (t > 35.8) roomLamp.color.set('#8fb6ff'); } else roomLamp.color.set('#8fb6ff');
     if (t > 36.4) { roomKey.visible = false; flyKey.visible = true; const e = t - 36.4; flyKey.position.set(-e * 2.4, .87 + Math.max(-.83, e * 4.5 - e * e * 4), -2.75 + e * 2.2 > 1.2 ? 1.2 : -2.75 + e * 2.2); flyKey.rotation.set(e * 9, e * 6, 0); if (flyKey.position.y < .1) flyKey.rotation.set(0, 1, 0); }
     if (t < 34.6) { cam.set(1.6, 1.9, .2); look.set(-.2, 1.1, -2.8); fov = 52; }
@@ -659,7 +659,7 @@ function renderAt(t) {
   // başlık: açılış, kapanış
   if (t < 1.9) { setHTML(el.title, 'ABDULLAH\'IN<br>NORMAL BİR GÜNÜ'); setHTML(el.small, ''); el.title.style.fontSize = '7.5cqw'; el.title.style.opacity = seg(t, .1, .4) * (1 - seg(t, 1.6, 1.9)); el.small.style.opacity = 0; }
   else if (t < 44.3) { el.title.style.opacity = 0; el.small.style.opacity = 0; }
-  else if (t < 46.5) { setHTML(el.title, 'YARIN DA<br>AYNISI. ⏰'); setHTML(el.small, 'osuruk: 3 · tuvalet: 45 dk · ders: uyundu · cevap: 67 · otobüs: geçildi · klavye: uçtu'); el.title.style.fontSize = '8cqw'; el.title.style.opacity = seg(t, 44.4, 44.8) * (1 - seg(t, 46.2, 46.5)); el.small.style.opacity = seg(t, 44.8, 45.2) * (1 - seg(t, 46.2, 46.5)); }
+  else if (t < 46.5) { setHTML(el.title, 'YARIN DA<br>AYNISI. ⏰'); setHTML(el.small, 'osuruk: 3 · tuvalet: 45 dk · ders: uyundu · cevap: 67 · otobüs: geçildi · jenny mod: açık 💗 · klavye: uçtu'); el.title.style.fontSize = '8cqw'; el.title.style.opacity = seg(t, 44.4, 44.8) * (1 - seg(t, 46.2, 46.5)); el.small.style.opacity = seg(t, 44.8, 45.2) * (1 - seg(t, 46.2, 46.5)); }
   else { setHTML(el.title, 'ABDULLAH GİBİ<br>ARKADAŞINA<br>GÖNDER 💨'); setHTML(el.small, '👉 paylaş 👈'); el.title.style.fontSize = '7.5cqw'; el.title.style.top = '42%'; el.small.style.top = '78%'; el.title.style.opacity = seg(t, 46.5, 46.9); el.small.style.opacity = seg(t, 46.9, 47.3); }
   if (t > 44.3) { fl = Math.max(fl, .62 * seg(t, 44.3, 44.6)); fcol = '#000'; }
   if (t < .3) { fl = 1 - t / .3; fcol = '#000'; }
