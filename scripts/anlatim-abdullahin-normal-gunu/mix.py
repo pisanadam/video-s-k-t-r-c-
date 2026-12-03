@@ -2,7 +2,7 @@ import subprocess,sys
 from lines import SEG
 f=[];lab=[]
 for j,(t,a,b,_) in enumerate(SEG):
-    s=max(0,a-40)/1000; e=min(39600,b+60)/1000; d=int(t*1000)
+    s=max(0,a-40)/1000; e=min(72650,b+60)/1000; d=int(t*1000)
     f.append(f"[1:a]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={e-s-0.06:.3f}:d=0.06,adelay={d}|{d}[n{j}]"); lab.append(f"[n{j}]")
     if j and t < SEG[j-1][0]+(SEG[j-1][2]-SEG[j-1][1])/1000: print('OVERLAP',j)
 f.append(''.join(lab)+f"amix=inputs={len(SEG)}:normalize=0,aresample=44100,pan=stereo|c0=c0|c1=c0,volume=5.5,apad,asplit=2[nar][sc]")
