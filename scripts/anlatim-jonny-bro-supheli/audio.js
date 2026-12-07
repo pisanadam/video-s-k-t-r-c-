@@ -1,0 +1,28 @@
+  const beat = (a, b, v) => { for (let x = a; x < b; x += .5) { tone('sine', 150, x, .3, .3 * v, { fEnd: 45 }); noise(x + .25, .04, .06 * v, 7000, 'highpass'); } };
+  const fartH = (s, d, f, v) => { tone('sawtooth', f, s, d, v * .6, { fEnd: f * .7, lp: 700 }); noise(s, d, v * .4, 260, 'bandpass'); for (let x = 0; x < d; x += .07) tone('square', f * (1 + hash(s + x) * .3), s + x, .06, v * .12, { lp: 400 }); };
+  const thud = s => { tone('sine', 110, s, .3, .6, { fEnd: 40 }); noise(s, .12, .35, 400); };
+  const crowdS = (a, b, v) => { for (let x = a; x < b; x += .4) noise(x, .6, v, 700 + hash(x) * 300, 'bandpass'); };
+  const roarS = (s, d) => { for (let x = 0; x < d; x += .2) noise(s + x, .5, .25 * (1 - x / d * .6), 900 + hash(s + x) * 600, 'bandpass'); };
+  const whis = (s, d = .5) => tone('square', 2900, s, d, .05, { vib: 30, lp: 6000 });
+  const kik = s => { tone('sine', 180, s, .12, .5, { fEnd: 60 }); noise(s, .05, .3, 2000); };
+  const sus = (s, v = .07) => { tone('square', 440, s, .22, v, { lp: 1800 }); tone('square', 415, s + .22, .22, v, { lp: 1800 }); tone('square', 392, s + .44, .5, v, { lp: 1800, vib: 6 }); tone('sine', 98, s, .9, v * 1.4); };
+  const tick = (s) => tone('square', 1800, s, .03, .04, { lp: 5000 });
+  const clank = (s, v = .06) => { tone('square', 600 + hash(s) * 400, s, .08, v, { lp: 4000 }); noise(s, .06, v, 5000, 'highpass'); };
+  for (let x = .3; x < 2; x += .5) tone('sine', 523 + (x * 7 % 3) * 131, x, .3, .03); steps(.1, 1.9, .42, .06);
+  for (let x = 2.4; x < 15; x += 1.7) clank(x + hash(x) * .6, .03);
+  tone('sine', 660, 2.3, .15, .05); tone('sine', 880, 2.45, .2, .05);
+  sus(9.15, .07); for (let x = 11.2; x < 13.2; x += 1 / 2.8) tick(x); sus(13.5, .05);
+  steps(15.2, 15.6, .12, .08); for (let x = 15.4; x < 16.9; x += .25) tone('sine', 300 + x * 20, x, .05, .02); tone('square', 1200, 16.9, .04, .08); noise(16.9, .08, .1, 3000, 'highpass');
+  boom(17.8, false); for (let x = 17.8; x < 35.3; x += .25) tone('sine', 660 + (x * 7 % 3) * 110, x, .2, .022);
+  for (let x = 19.1; x < 35.3; x += .2) tone('sawtooth', 48 + hash(x) * 8, x, .25, .05, { lp: 300 });
+  sus(24.0, .05); tone('square', 1500, 25.4, .08, .08); tone('square', 1500, 25.6, .08, .08);
+  tone('sine', 300, 27.0, .6, .05, { fEnd: 700 }); harp(72, 27.1); tone('sawtooth', 90, 27.9, 1.2, .06, { fEnd: 180, lp: 600 });
+  tone('sawtooth', 55, 29.9, 1.3, .05, { fEnd: 90, lp: 300 }); riser(29.6, .9);
+  fartH(30.54, 1.4, 46, 1.25); boom(30.6, true);
+  tone('sine', 900, 32.6, .9, .07, { fEnd: 120 }); noise(32.6, .9, .1, 800, 'bandpass'); tone('sawtooth', 70, 33.4, 1.8, .08, { fEnd: 140, lp: 500 });
+  riser(34.2, 1.1); roarS(35.3, 2.1); boom(35.3, true); thud(35.75); noise(35.75, .6, .3, 1500); for (let i = 0; i < 8; i++) clank(35.8 + i * .12, .06); tone('sine', 400, 36.1, 1.2, .05, { fEnd: 2000 });
+  sus(37.5, .08);
+  steps(40.7, 41.8, .13, .16); tone('sawtooth', 70, 41.9, .5, .09, { fEnd: 50, lp: 400 }); boom(41.95, false);
+  tone('square', 520, 42.6, .12, .06, { lp: 2000 }); tone('square', 390, 42.75, .3, .06, { lp: 2000 });
+  choir([62, 65, 69, 72], 45.0, 1.8, .04); phonk(45.6, 49.6, { bpm: 140, root: 41, mel: MEL1 }); kaching(45.9);
+}
