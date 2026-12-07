@@ -1,0 +1,20 @@
+  const beat = (a, b, v) => { for (let x = a; x < b; x += .5) { tone('sine', 150, x, .3, .3 * v, { fEnd: 45 }); noise(x + .25, .04, .06 * v, 7000, 'highpass'); } };
+  const fartH = (s, d, f, v) => { tone('sawtooth', f, s, d, v * .6, { fEnd: f * .7, lp: 700 }); noise(s, d, v * .4, 260, 'bandpass'); for (let x = 0; x < d; x += .07) tone('square', f * (1 + hash(s + x) * .3), s + x, .06, v * .12, { lp: 400 }); };
+  const vboom = s => { tone('sine', 90, s, 1.1, .9, { fEnd: 38 }); tone('sine', 180, s, .5, .3, { fEnd: 60 }); noise(s, .3, .3, 300); };
+  const thud = s => { tone('sine', 110, s, .3, .6, { fEnd: 40 }); noise(s, .12, .35, 400); };
+  const crowdY = (a, b) => { for (let x = a; x < b; x += .09) tone('sawtooth', 240 + hash(x * 13) * 260, x, .12, .025, { lp: 1500 }); };
+  const applause = (a, b) => { for (let x = a; x < b; x += .06) noise(x + hash(x * 7) * .05, .05, .07, 1800 + hash(x) * 1200, 'bandpass'); };
+  const boing = s => tone('sine', 180, s, .35, .12, { fEnd: 520, vib: 18 });
+  tone('sine', 880, 2.3, .1, .05); tone('sine', 880, 4.55, .1, .05); tone('sine', 70, 6.8, 2.6, .1); vboom(9.64); kaching(9.7);
+  phonk(10.8, 12.3, { bpm: 150, root: 41, mel: MEL2 }); crowdY(10.8, 12.3);
+  noise(12.4, .25, .3, 700, 'bandpass'); thud(12.42); for (let x = 14.3; x < 16.9; x += .6) tone('square', 700, x, .25, .04, { fEnd: 500, lp: 2500 });
+  noise(17.9, .6, .3, 5000, 'highpass'); for (let i = 0; i < 6; i++) tone('sine', 2500 + hash(i) * 2000, 17.95 + i * .05, .1, .04);
+  phonk(19.6, 23.5, { bpm: 170, root: 43, mel: MEL1 }); steps(19.6, 23.4, .09, .14);
+  choir([64, 67, 71], 23.6, 2.6, .025); for (let x = 23.7; x < 28.9; x += .6) boing(x); riser(28.9, 2.3); harp(84, 31.2); harp(88, 31.4);
+  tone('sawtooth', 300, 32.8, .8, .05, { fEnd: 80, lp: 1500 }); thud(33.2); for (let i = 0; i < 4; i++) tone('sine', 1500 + i * 300, 33.3 + i * .12, .2, .03);
+  for (let x = 34.7; x < 37.8; x += .55) boing(x); fartH(FART, 1.3, 40, 1.5); boom(FART + .05, true); noise(FART + .1, 2.4, .25, 900, 'lowpass');
+  harp(76, 41.3); harp(79, 41.5); harp(84, 41.7); choir([60, 64, 67, 72], 43.5, 1.6, .03);
+  applause(45.2, 47.8); kaching(45.3); phonk(45.2, 47.2, { bpm: 130, root: 41, mel: MEL2 });
+  tone('sine', 880, 48.75, .15, .06); tone('sine', 70, 48.8, 1.0, .08); vboom(49.96); kaching(50.0); crowdY(50.0, 51.5);
+  phonk(51.6, 57, { bpm: 140, root: 41, mel: MEL2 }); harp(72, 51.7); harp(76, 51.9); harp(79, 52.1); harp(84, 52.3);
+}
