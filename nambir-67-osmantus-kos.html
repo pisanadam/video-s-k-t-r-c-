@@ -743,6 +743,7 @@ function buildAudio(ac, T) {
   const beat = (a, b, v) => { for (let x = a; x < b; x += .5) { tone('sine', 150, x, .3, .3 * v, { fEnd: 45 }); noise(x + .25, .04, .06 * v, 7000, 'highpass'); } };
   const fartH = (s, d, f, v) => { tone('sawtooth', f, s, d, v * .6, { fEnd: f * .7, lp: 700 }); noise(s, d, v * .4, 260, 'bandpass'); for (let x = 0; x < d; x += .07) tone('square', f * (1 + hash(s + x) * .3), s + x, .06, v * .12, { lp: 400 }); };
   const vboom = s => { tone('sine', 90, s, 1.1, .9, { fEnd: 38 }); tone('sine', 180, s, .5, .3, { fEnd: 60 }); noise(s, .3, .3, 300); };
+  const thud = s => { tone('sine', 110, s, .3, .6, { fEnd: 40 }); noise(s, .12, .35, 400); };
   const crowdY = (a, b) => { for (let x = a; x < b; x += .09) tone('sawtooth', 240 + hash(x * 13) * 260, x, .12, .025, { lp: 1500 }); };
   const applause = (a, b) => { for (let x = a; x < b; x += .06) noise(x + hash(x * 7) * .05, .05, .07, 1800 + hash(x) * 1200, 'bandpass'); };
   const boing = s => tone('sine', 180, s, .35, .12, { fEnd: 520, vib: 18 });
