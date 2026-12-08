@@ -12,7 +12,8 @@ for k,(fn,at,ss,du,vol,tp,ex) in enumerate(SFX):
     ch=f"[{i}:a]aresample=44100,aformat=channel_layouts=stereo,atrim={ss}:{ss+du},asetpts=PTS-STARTPTS"
     if ex: ch+=','+ex
     if tp!=1: ch+=f",atempo={tp}"
-    L=du/tp; ch+=f",afade=t=out:st={max(0,L-.25):.3f}:d=.25,volume={vol},adelay={d}|{d}[x{k}]"; f.append(ch); sl.append(f"[x{k}]")
+    import re as _re; m=_re.search(r'asetrate=(\d+)',ex); L=du/tp*(44100/int(m.group(1)) if m else 1); fd=min(0.25,L*0.4)
+    ch+=f",afade=t=out:st={max(0,L-fd):.3f}:d={fd:.3f},volume={vol},adelay={d}|{d}[x{k}]"; f.append(ch); sl.append(f"[x{k}]")
 f.append("[0:a]aresample=44100,aformat=channel_layouts=stereo[m0]")
 f.append("[m0]"+''.join(sl)+f"amix=inputs={len(SFX)+1}:normalize=0:duration=first[mus]")
 f.append("[mus][sc]sidechaincompress=threshold=0.03:ratio=4:attack=20:release=300[duck]")
