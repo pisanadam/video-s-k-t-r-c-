@@ -1,0 +1,16 @@
+const GX = 24000, SPX = GX + 2000, CBX = GX + 4000, HSX = GX - 3000;
+const held = (c, x, y, z) => { c.root.updateMatrixWorld(true); return c.root.localToWorld(V3(x, y, z)); };
+const kCan = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const o = { c, g, t, key: '' }; o.draw = (key, fn) => { if (key === o.key) return; o.key = key; fn(g, w, h); t.needsUpdate = true; }; return o; };
+const plane = (par, mat, w, h, x, y, z, ry = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(x, y, z); m.rotation.y = ry; par.add(m); return m; };
+const bM = c => new THREE.MeshBasicMaterial({ color: c, transparent: true, depthWrite: false });
+const jen = (g, W, H, f, sz) => { g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = f % 2 ? '#ff5fb0' : '#ff7cc0'; g.fillRect(0, 0, W, H); for (let i = 0; i < 14; i++) { g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(hash(i + f * 31) * W, hash(i * 7 + f) * H, W / 26, W / 26); } g.fillStyle = '#fff'; g.strokeStyle = '#7a1b4f'; g.lineWidth = sz / 6; g.font = `900 ${sz}px Impact,"DejaVu Sans",sans-serif`; g.strokeText('JENNY MOD', W / 2, H / 2); g.fillText('JENNY MOD', W / 2, H / 2); };
+const txtS = (g, W, H, bg, lines, col = '#fff') => { g.fillStyle = bg; g.fillRect(0, 0, W, H); g.textAlign = 'center'; g.textBaseline = 'middle'; const n = lines.length; lines.forEach(([s, sz], i) => { g.font = `900 ${sz}px Impact,"DejaVu Sans",sans-serif`; while (sz > 8 && g.measureText(s).width > W * .92) { sz -= 2; g.font = `900 ${sz}px Impact,"DejaVu Sans",sans-serif`; } g.lineWidth = sz / 7; g.strokeStyle = 'rgba(0,0,0,.6)'; g.strokeText(s, W / 2, H * (i + .5) / n); g.fillStyle = col; g.fillText(s, W / 2, H * (i + .5) / n); }); };
+// ===== KARAKTERLER =====
+const jonny = makeChar({ skin: '#f2cba8', hair: '#e8c34a', shirt: '#2f5d9e', sleeve: '#f2cba8', pants: '#2f5d9e', shoe: '#5a3a20', eye: '#2a6bd0', bangs: true }); all.push(jonny);
+{ block(jonny.head, C('#d63a3a'), .54, .14, .54, 0, .55, 0); block(jonny.head, C('#d63a3a'), .44, .04, .26, 0, .5, -.36); block(jonny.body, C('#1f3f70'), .52, .04, .27, 0, 1.25, 0); }
+const bGlow = hid(block(jonny.root, new THREE.MeshBasicMaterial({ color: '#ff2a2a' }), .4, .2, .04, 0, .86, -.16));
+const m1 = makeChar({ skin: '#e8b898', hair: '#3a2a1a', shirt: '#f6f6f6', sleeve: '#f6f6f6', pants: '#3fa79a', shoe: '#eeeeee', eye: '#333' }); all.push(m1);
+const m2 = makeChar({ skin: '#c48a64', hair: '#111111', shirt: '#f6f6f6', sleeve: '#f6f6f6', pants: '#3fa79a', shoe: '#eeeeee', eye: '#222', mustache: '#111111' }); all.push(m2);
+[doc, m1, m2].forEach(c => { block(c.body, C('#d01c1c'), .2, .06, .02, 0, 1.12, .14); block(c.body, C('#d01c1c'), .06, .2, .02, 0, 1.12, .14); });
+const helm = hid(new THREE.Mesh(new THREE.SphereGeometry(.5, 20, 14), new THREE.MeshLambertMaterial({ color: '#cfefff', transparent: true, opacity: .28, depthWrite: false }))); sen.head.add(helm); helm.position.set(0, .27, 0);
+const wrn = new THREE.Group(); scene.add(hid(wrn)); block(wrn, C('#9a9a9a'), .06, .45, .04, 0, 0, 0); block(wrn, C('#9a9a9a'), .16, .08, .04, 0, .24, 0);
