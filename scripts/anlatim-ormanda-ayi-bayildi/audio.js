@@ -1,0 +1,24 @@
+  const beat = (a, b, v) => { for (let x = a; x < b; x += .5) { tone('sine', 150, x, .3, .3 * v, { fEnd: 45 }); noise(x + .25, .04, .06 * v, 7000, 'highpass'); } };
+  const fartH = (s, d, f, v) => { tone('sawtooth', f, s, d, v * .6, { fEnd: f * .7, lp: 700 }); noise(s, d, v * .4, 260, 'bandpass'); for (let x = 0; x < d; x += .07) tone('square', f * (1 + hash(s + x) * .3), s + x, .06, v * .12, { lp: 400 }); };
+  const thud = s => { tone('sine', 110, s, .3, .6, { fEnd: 40 }); noise(s, .12, .35, 400); };
+  const crowdS = (a, b, v) => { for (let x = a; x < b; x += .4) noise(x, .6, v, 700 + hash(x) * 300, 'bandpass'); };
+  const roarS = (s, d) => { for (let x = 0; x < d; x += .2) noise(s + x, .5, .25 * (1 - x / d * .6), 900 + hash(s + x) * 600, 'bandpass'); };
+  const whis = (s, d = .5) => tone('square', 2900, s, d, .05, { vib: 30, lp: 6000 });
+  const kik = s => { tone('sine', 180, s, .12, .5, { fEnd: 60 }); noise(s, .05, .3, 2000); };
+  const birds = (a, b, v) => { for (let x = a; x < b; x += .7 + hash(x) * .8) { tone('sine', 2400 + hash(x) * 900, x, .08, v, { fEnd: 3200 }); tone('sine', 2800 + hash(x * 3) * 600, x + .1, .06, v * .8, { fEnd: 2200 }); } };
+  const crackle = (a, b, v) => { for (let x = a; x < b; x += .05 + hash(x) * .12) noise(x, .02, v * (.5 + hash(x * 7)), 3000, 'highpass'); };
+  const roar = (s, d = 1.0) => { tone('sawtooth', 90, s, d, .12, { fEnd: 60, lp: 700, vib: 14 }); noise(s, d, .1, 350, 'bandpass'); };
+  const chomp = s => { noise(s, .07, .2, 1200, 'bandpass'); tone('sine', 180, s, .06, .12, { fEnd: 90 }); };
+  const bounce = (a, b, v) => { const N = [262, 330, 392, 330, 294, 349, 440, 349]; for (let x = a, i = 0; x < b; x += .25, i++) { tone('triangle', N[i % 8], x, .18, v); if (i % 2 === 0) tone('sine', N[i % 8] / 2, x, .2, v * .8); if (i % 4 === 2) noise(x, .04, v * .6, 6000, 'highpass'); } };
+  birds(0, 31.5, .02); bounce(.2, 9.58, .025); steps(.2, 3.0, .32, .4); pop(3.22 + .3, true); noise(4.48, .4, .15, 800, 'bandpass'); crackle(4.48, 31.5, .05); harp(72, 4.48 + .1); harp(76, 4.48 + .25);
+  for (let x = 9.58; x < 11.5; x += .15) noise(x, .12, .08, 1500 + hash(x) * 1000, 'bandpass'); roar(11.5 + .1, 1.2); boom(11.5 + .1, false);
+  for (let x = 13.0 + .6; x < 14.5; x += .14) chomp(x); tone('sawtooth', 110, 14.6, .6, .05, { lp: 800 }); steps(15.12, 19.0, .4, .7); tone('sawtooth', 70, 15.12, 3.8, .05, { lp: 300, vib: 4 });
+  for (let x = 17.14 + .7; x < 18.7; x += .18) noise(x, .06, .1, 2000, 'bandpass'); for (let x = 20.7; x < 21.7; x += .18) noise(x, .06, .1, 2000, 'bandpass');
+  noise(23.25, .12, .4, 2500, 'highpass'); pop(23.25, true); whis(23.25 + .05, .45); thud(23.75); boom(23.75, false);
+  for (let x = 25.82; x < 28.11 - .3; x += .3) noise(x, .15, .1, 900, 'bandpass'); riser(28.11 - 1.1, 1.0); fartH(28.11 - .1, 1.6, 44, 1.3); boom(28.11, true);
+  tone('sine', 900, 30.36, .9, .07, { fEnd: 150 }); thud(30.36 + .5); for (let k = 0; k < 6; k++) tone('sine', 1500 + k * 120, 30.36 + .9 + k * .15, .1, .04);
+  for (let x = 31.78; x < 33.9 + .5; x += .1) noise(x, .2, .04, 4000 + hash(x) * 2000, 'bandpass'); for (let x = 33.9; x < 35.6; x += .06) noise(x, .05, .06, 3000 + hash(x) * 2000, 'bandpass'); birds(33.9, 35.6, .05);
+  [[35.6 + .2, 392], [35.6 + .6, 370], [35.6 + 1.0, 349], [35.6 + 1.4, 330]].forEach(([s, f], i) => tone('sawtooth', f, s, i === 3 ? .9 : .35, .05, { lp: 900, vib: i === 3 ? 6 : 0 })); steps(36.4, 38.3, .15, .6);
+  phonk(38.52, 43.3, { bpm: 140, root: 41, mel: MEL1 }); harp(72, 42.9); harp(79, 43.05); kaching(43.1); boom(43.3, false);
+  phonk(43.3, 46.5, { bpm: 140, root: 41, mel: MEL1 });
+}
