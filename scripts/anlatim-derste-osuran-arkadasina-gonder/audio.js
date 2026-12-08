@@ -1,0 +1,22 @@
+  const beat = (a, b, v) => { for (let x = a; x < b; x += .5) { tone('sine', 150, x, .3, .3 * v, { fEnd: 45 }); noise(x + .25, .04, .06 * v, 7000, 'highpass'); } };
+  const fartH = (s, d, f, v) => { tone('sawtooth', f, s, d, v * .6, { fEnd: f * .7, lp: 700 }); noise(s, d, v * .4, 260, 'bandpass'); for (let x = 0; x < d; x += .07) tone('square', f * (1 + hash(s + x) * .3), s + x, .06, v * .12, { lp: 400 }); };
+  const thud = s => { tone('sine', 110, s, .3, .6, { fEnd: 40 }); noise(s, .12, .35, 400); };
+  const crowdS = (a, b, v) => { for (let x = a; x < b; x += .4) noise(x, .6, v, 700 + hash(x) * 300, 'bandpass'); };
+  const roarS = (s, d) => { for (let x = 0; x < d; x += .2) noise(s + x, .5, .25 * (1 - x / d * .6), 900 + hash(s + x) * 600, 'bandpass'); };
+  const whis = (s, d = .5) => tone('square', 2900, s, d, .05, { vib: 30, lp: 6000 });
+  const kik = s => { tone('sine', 180, s, .12, .5, { fEnd: 60 }); noise(s, .05, .3, 2000); };
+  const chalkS = (a, b) => { for (let x = a; x < b; x += .09) noise(x, .05, .06, 3500 + hash(x) * 2000, 'bandpass'); };
+  const buzz = (a, b) => { for (let x = a; x < b; x += .1) tone('sawtooth', 210 + Math.sin(x * 9) * 30, x, .12, .02, { lp: 1500 }); };
+  const bounce = (a, b, v) => { const N = [262, 330, 392, 330, 294, 349, 440, 349]; for (let x = a, i = 0; x < b; x += .25, i++) { tone('triangle', N[i % 8], x, .18, v); if (i % 2 === 0) tone('sine', N[i % 8] / 2, x, .2, v * .8); if (i % 4 === 2) noise(x, .04, v * .6, 6000, 'highpass'); } };
+  bounce(.2, 3.2, .025); chalkS(3.32 + .2, 5.6); buzz(5.94, 9.86);
+  tone('sawtooth', 70, 16.26 - .1, .9, .09, { fEnd: 45, lp: 300, vib: 18 }); noise(16.26, .8, .06, 300, 'lowpass');
+  for (let x = 17.34; x < 20.53 - .2; x += .5) tone('sine', 600 + (x - 17.34) * 120, x, .25, .03); tone('sine', 50, 17.34, 3.0, .05, { lp: 200 });
+  fartH(20.53 - .1, 1.6, 44, 1.3); boom(20.53, true); tone('sine', 1200, 22.78, 2.2, .02, { vib: 3 });
+  for (let x = 25.0 + .2; x < 26.6; x += .35) tone('square', 120, x, .08, .03, { lp: 700 }); tone('sawtooth', 160, 27.02, .5, .05, { lp: 900 }); boom(27.02, false);
+  harp(76, 29.6); harp(72, 29.75); tone('sawtooth', 110, 32.2, .6, .05, { lp: 800 });
+  riser(33.9, .9); tone('sine', 900, 35.72, .9, .07, { fEnd: 150 }); thud(35.72 + .55); whis(36.6, .5); pop(37.6, false); for (let k = 0; k < 6; k++) tone('sine', 1500 + k * 120, 35.72 + .9 + k * .15, .1, .04);
+  for (let x = 38.95; x < 40.6; x += .04) tone('square', 1900 + (Math.floor(x * 25) % 2) * 250, x, .03, .045, { lp: 5000 });
+  crowdS(39.6, 41.8, .06); steps(39.6, 41.6, .09, .5);
+  phonk(42.46, 47.0, { bpm: 140, root: 41, mel: MEL1 }); harp(72, 46.6); harp(79, 46.75); kaching(46.8); boom(47.0, false);
+  phonk(47.0, 50.0, { bpm: 140, root: 41, mel: MEL1 });
+}
