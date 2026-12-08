@@ -1,0 +1,7 @@
+CAPS_PLACEHOLDER
+const WHEEL = 3.1, JL = 5.3, CITY = 6.6, COAST = 10.0, CAP = 15.6, CANDY = 17.3, HAND = 18.7, TURN = 19.5, GULP = 21.6, RUMB = 23.1, BUMP = 25.9, LANE = 28.9, HIT = 30.2, FART = 31.57, ROCK = 33.6, LAUNCH = 37.1, FW = 38.8, LAND = 44.4, GOR = 45.6, JSAY = 48.6, ASH = 51.6, ENDC = 53.2;
+const STAMPS2 = [[7.95, '📸 ŞEHİR', '#ffd84a'], [11.75, 'AAAAAA 😱', '#ff6b6b'], [CAP + .1, 'ŞAPKA GİTTİ 🧢💨', '#ff3b3b'], [HAND, 'KOCAMAN 🍭', '#ff8ac8'], [GULP + .3, 'HAM! 😋', '#ff8ac8'], [23.7, 'GURUL GURUL 🌀', '#9ccf5a'], [HIT + .02, 'BAM! 💥', '#ffd84a'], [FART + .3, 'pırt 💨', '#9ccf5a'], [ROCK + .05, '🚀🚀🚀', '#ff9f1a'], [36.1, 'STRIKE 🎳', '#ffd84a'], [42.45, '🎆🎆🎆', '#ff8ac8'], [LAND + .5, 'GÜM 💥', '#ffd84a'], [JSAY + .55, '🧢 GERİ GELDİ', '#ff3b3b']];
+const NPK = [1.3, 2.3, 3.3, 4.3, 5.3];
+const FWB = [[39.3, -6, 20, -20, '#ff3b3b', 6], [39.9, 12, 22, -24, '#ffd84a', 7], [40.5, 2, 25, -28, '#3bd1ff', 8], [41.1, -12, 18, -18, '#7dff5a', 6], [41.6, 18, 19, -20, '#ff8ac8', 7], [42.42, 0, 24, -22, '#ffd84a', 10], [42.45, -10, 21, -26, '#ff3b3b', 8], [42.5, 12, 23, -26, '#3bd1ff', 8], [43.1, 6, 26, -30, '#b06cff', 9], [43.7, -4, 22, -24, '#ff9f1a', 7],
+  [ASH + .1, ACX - 3, 12, ACZ - 20, '#ffd84a', 7], [ASH + .5, ACX + 4, 14, ACZ - 22, '#ff3b3b', 7], [ASH + .9, ACX, 16, ACZ - 24, '#3bd1ff', 8], [ENDC - .2, ACX - 6, 15, ACZ - 22, '#ff8ac8', 7]];
+const qX90 = new THREE.Quaternion().setFromAxisAngle(V3(1, 0, 0), -Math.PI / 2), dmy = new THREE.Object3D(); dmy.rotation.order = 'YXZ';
