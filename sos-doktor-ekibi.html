@@ -594,9 +594,14 @@ const pmd = [0, 1].map(i => mkS(i ? '#3fa79a' : '#f8f8f8', ['#c98e6a', '#f2cba8'
 const strch = new THREE.Group(); scene.add(hid(strch)); block(strch, C('#ff8a1a'), .7, .08, 2.0, 0, 0, 0); block(strch, C('#ddd'), .05, .05, 2.6, -.36, 0, 0); block(strch, C('#ddd'), .05, .05, 2.6, .36, 0, 0);
 // müdür kravat + gözlük
 const tie = hid(block(usta.body, C('#1b3f8a'), .09, .45, .02, 0, 1.25, .14)); const gls = new THREE.Group(); usta.head.add(gls); hid(gls); block(gls, C('#111'), .42, .05, .02, 0, .3, .26); block(gls, C('#111'), .14, .1, .02, -.11, .28, .265); block(gls, C('#111'), .14, .1, .02, .11, .28, .265);
+// basur alarmları (önceki videodan)
+const mkB = (col) => { const g = new THREE.Group(); hid(g); block(g, C('#333'), .22, .06, .22, 0, 0, 0); const d = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .9 })); d.position.y = .03; g.add(d);
+  const bm = new THREE.Mesh(new THREE.ConeGeometry(.5, 1.6, 12, 1, true), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .25, side: THREE.DoubleSide, depthWrite: false })); bm.rotation.z = Math.PI / 2; bm.position.set(.8, .1, 0); const piv = new THREE.Group(); piv.position.y = .1; g.add(piv); piv.add(bm); g.userData = { d, piv }; return g; };
+const bcn1 = mkB('#ff2020'); sen.head.add(bcn1); bcn1.position.set(-.17, .52, 0);
+const bcn2 = mkB('#2060ff'); sen.head.add(bcn2); bcn2.position.set(.17, .52, 0);
 const CAPS2 = [[0.46, 2.91, "SINAVDAN SONRA ABDULLAH SIRASINDA OTURUYORDU."], [3.28, 6.33, "BİRDEN ABDULLAH'IN BASURU BİR BALON GİBİ ŞİŞMEYE BAŞLADI!"], [6.8, 9.15, "JONNY BRO DEDİ Kİ: \"BRO, BU PATLAYACAK!\""], [9.52, 10.97, "ABDULLAH ÇOK KORKTU..."], [11.14, 12.89, "VE OSSSSURDU 💨!"], [13.96, 15.61, "OSURUK O KADAR GÜÇLÜYDÜ Kİ"], [15.68, 17.73, "BASUR KOCAMAN BİR SESLE PATLADI"], [18.5, 20.05, "VE ABDULLAH TAVANA YAPIŞTI!"], [20.72, 23.07, "JONNY BRO HEMEN SOS CİHAZINI ÇIKARDI"], [23.14, 24.69, "VE KIRMIZI TUŞA BASTI."], [25.56, 28.61, "BİRKAÇ SANİYE SONRA DOKTOR EKİPLERİ DUVARI YIKIP GELDİ!"], [29.48, 32.13, "DOKTOR BÜTÜN SIRALARI DEVİREREK ABDULLAH'A KOŞTU"], [32.2, 34.35, "VE DEDİ Kİ: \"HASTA NEREDE?\""], [35.02, 36.57, "JONNY BRO DEDİ Kİ: \"BRO,"], [36.64, 39.09, "SEN İNSAN DEĞİLSİN, HAVAİ FİŞEKSİN.\""]];
 const SWELL = 3.2, JSAY1 = 6.7, SCARED = 9.5, FART = 11.36, BIG = 13.9, POP = 16.88, CEIL = 18.4, SOSO = 20.66, BTN = 23.94, SIREN = 24.5, WALL = 27.3, RUN = 29.4, DSAY = 32.1, JSAY = 34.96, ASH = 37.84, ENDC = 39.8;
-const STAMPS2 = [[4.7, 'ŞİŞİYOR 🎈', '#ff5a7a'], [FART + .35, 'OSSSSS 💨', '#9ccf5a'], [POP + .05, 'PATLADIII 💥', '#ff5a7a'], [19.4, 'YAPIŞTI 🕷️', '#ffffff'], [WALL + .05, 'GÜÜM 🧱💥', '#ffd84a']];
+const STAMPS2 = [[3.3, 'BASUR ALARMI 🚨', '#ff3030'], [5.3, 'ŞİŞİYOR 🎈', '#ff5a7a'], [14.0, 'ALARM 2 🚨🚨', '#3b8bff'], [FART + .35, 'OSSSSS 💨', '#9ccf5a'], [POP + .05, 'PATLADIII 💥', '#ff5a7a'], [19.4, 'YAPIŞTI 🕷️', '#ffffff'], [WALL + .05, 'GÜÜM 🧱💥', '#ffd84a']];
 const blS = tt => tt < SWELL ? 0 : tt < POP ? .18 + .35 * seg(tt, SWELL, 6.2) + .3 * seg(tt, FART, BIG) + .35 * seg(tt, BIG, POP) : 0;
 function renderAt(t) {
   t = clamp(t, 0, DUR - 1e-4);
@@ -627,6 +632,9 @@ function renderAt(t) {
   const P0 = C3(-3.75, 0, 7.0), P1 = C3(-1.2, 0, -.3), rk = sm(seg(t, RUN, 31.6));
   deskG.forEach((g, i) => { const u = g.userData; g.visible = true; g.position.set(SNX + u.x, 0, u.z); g.rotation.set(0, 0, 0);
     if (u.c < 2 && u.r > 0) { const kt = RUN + (7.0 - (u.z + .3)) / 7.3 * 2.2 + (u.c === 0 ? .15 : 0); if (t > kt) { const e = Math.min(t - kt, .9), sd = u.c === 0 ? -1 : 1; g.position.set(SNX + u.x + sd * 2.2 * e, Math.max(0, 3.2 * e - 4.9 * e * e), u.z - 1.4 * e); g.rotation.set(-e * 1.5, e * 2 * sd, sd * Math.min(1, e * 1.8) * Math.PI / 2); } } });
+  // ===== alarmlar =====
+  { const on1 = t > SWELL && t < POP, on2 = t > BIG && t < POP; bcn1.visible = t > SWELL - .3 && t < POP; bcn1.scale.setScalar(1.4 * easeOutBack(clamp(seg(t, SWELL - .3, SWELL)))); bcn2.visible = t > BIG - .2 && t < POP; bcn2.scale.setScalar(1.4 * easeOutBack(clamp(seg(t, BIG - .2, BIG + .1))));
+    [[bcn1, on1, '#ff2020'], [bcn2, on2, '#2060ff']].forEach(([b, on, col], i) => { const u = b.userData; u.piv.rotation.y = t * 12 + i; u.piv.visible = on; u.d.material.color.set(on ? (Math.floor(t * 8 + i) % 2 ? col : '#ffffff') : '#444'); }); }
   // ===== A & J =====
   A.root.visible = J.root.visible = true; A.face('happy'); J.face('happy');
   stand(J, SNX + .9, 1.0, Math.PI); J.sit();
