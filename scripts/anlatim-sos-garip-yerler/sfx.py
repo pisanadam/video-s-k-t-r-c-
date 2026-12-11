@@ -6,6 +6,6 @@ SFX=[('dry-fart',7.77,0,.37,.9,1,''),
  ('fahhhhhhhhhhhhhh',36.4,0,1.96,.26,1,''),
  ('vine-boom',48.82,0,1.3,.45,1,''),
  ('vine-boom',59.32,0,1.3,.5,1,''),
- ('duktur-nerde',64.5,0,3,.4,1,''),
- ('miguel-ultra-phonk',65.26,0,4.6,.22,1,''),
+ ('duktur-nerde',64.5,0,3,.3,1,''),
+ ('miguel-ultra-phonk',65.26,0,4.6,.17,1,''),
  ('huss-huss-huss-phonk',73.7,3.4,5.2,.85,1,'')]
