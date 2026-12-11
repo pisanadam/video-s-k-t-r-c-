@@ -1,0 +1,5 @@
+import json
+T="Abdullah ile Jonny Bro'nun SOS tuşuna basmak zorunda kaldığı beş garip yer! Bir: Asansörde Abdullah osurdu, asansör yeşil gazla doldu ve durdu. Jonny Bro SOS tuşuna bastı, doktor gaz maskesiyle tavandan indi. İki: Sıcak hava balonunda Abdullah altına sıçtı, kaka aşağıdaki bir ineğin kafasına düştü. Jonny Bro yine bastı, doktor ipten sarkıp burnuna mandal taktı. Üç: Dev bir buzdolabının içinde Abdullah'ın osuruğu dondu ve Jonny Bro buz küpünün içinde kaldı. Bu sefer Abdullah bastı, doktor fön makinesiyle buzu eritti. Dört: Denizaltında Abdullah'ın gaz baloncukları denizaltını su yüzüne fırlattı. Jonny Bro yine bastı, doktor yüzerek geldi. Beş: Hayvanat bahçesinde, fil kafesinde Abdullah ıkındı ve basuru patladı! Fil korkudan bayıldı. Jonny Bro tuşa o kadar sert bastı ki ambulans kafesi yıkıp geldi! Doktor dedi ki: \"Yine mi siz?\" Jonny Bro dedi ki: \"Bro, sen insan değilsin, felaket makinesisin.\""
+W=json.load(open('tr.json')); w=T.split(); print(len(w),len(W)); assert len(w)==len(W)
+json.dump(W,open('words_raw.json','w')); json.dump(w,open('wtext.json','w'),ensure_ascii=False)
+for i,x in enumerate(w): print(i,x,end=' | ')
