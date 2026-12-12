@@ -100,7 +100,7 @@ import * as THREE from 'three';
 const QS = new URLSearchParams(location.search);
 const VID = Math.min(4, Math.max(1, parseInt(QS.get('v') || '1', 10) || 1));
 const CARD = QS.has('card') ? Math.min(5, Math.max(0, parseInt(QS.get('card'), 10) || 0)) : null; // 0 giriş, 1-4 SENARYO, 5 kapanış
-const DUR = CARD === null ? 51.4 : (CARD === 0 ? 3.2 : CARD === 5 ? 4.2 : 2.2);
+const DUR = CARD === null ? 58.0 : (CARD === 0 ? 3.2 : CARD === 5 ? 4.2 : 2.2);
 const RENDER_MODE = QS.has('render');
 if (RENDER_MODE) document.body.classList.add('render');
 const NAMES = ['klasik balon yuvarlama · 150 tl', 'helyum masajı · 300 tl', 'balon havuzu · 750 tl', 'vip dev balon · 5.000 tl'];
@@ -722,11 +722,11 @@ const hom = mkSet(9); const calM = []; let calP; const brd = hid(block(sen.head,
   block(hom, C('#6b4a2a'), 1.4, 1.8, .3, -3.5, .9, 4.8); block(hom, C('#3f9a3a'), .5, .7, .5, 3.8, .35, 4.2); }
 const fan2 = []; for (let i = 0; i < 24; i++) fan2.push(mkS(['#d0001a', '#ffd23a', '#2a5ad0', '#ffffff', '#ff8ac8', '#2ecc71'][i % 6], ['#f2cba8', '#c98e6a', '#e0b08c', '#8d5a3b'][(i * 3) % 4], ['#2a1a0e', '#e8c34a', '#111', '#6b3a1a'][(i * 5) % 4]));
 const pl = []; for (let i = 0; i < 6; i++) pl.push(mkS(i < 2 ? '#d0001a' : '#1a1a1a', ['#f2cba8', '#c98e6a', '#e0b08c', '#8d5a3b'][i % 4], ['#2a1a0e', '#111', '#6b3a1a'][i % 3]));
-const CAPS2 = [[0.46, 1.71, "SON DAKİKA HABERİ!"], [2.38, 6.63, "ÜNLÜ VOLEYBOLCU ABDULLAH, DÜN AKŞAMKİ MAÇTA SMAÇ ATMAK İÇİN ZIPLADI"], [7.0, 8.95, "VE HAVADA OSSSSURDU 💨!"], [9.82, 11.67, "OSURUK O KADAR GÜÇLÜYDÜ Kİ"], [11.74, 15.19, "ABDULLAH'IN BASURU PATLADI VE ABDULLAH SALONUN TAVANINA YAPIŞTI."], [16.26, 20.21, "DOKTORLAR AÇIKLADI: ABDULLAH TAM ON BİR AY SAHALARDAN UZAK KALACAK!"], [20.88, 24.63, "TARAFTARLAR HASTANENİN ÖNÜNDE \"ABDULLAH DAYAN!\" DİYE BAĞIRDI."], [25.4, 30.85, "ABDULLAH ON BİR AY BOYUNCA SİMİT YASTIĞIN ÜSTÜNDE OTURDU VE MAÇLARI TELEVİZYONDAN İZLEDİ."], [32.12, 36.47, "VE BUGÜN, TAM ON BİR AY SONRA, ABDULLAH SAHALARA GERİ DÖNDÜ!"], [37.14, 38.59, "İLK SERVİSİNİ ATTI,"], [38.96, 42.01, "TOP FİLEYİ DELİP GEÇTİ VE RAKİP TAKIM BAYILDI."], [42.88, 47.73, "SPİKER DEDİ Kİ: \"ABDULLAH, SEN İNSAN DEĞİLSİN, VOLEYBOL CANAVARISIN!\""]];
-const JUMP = 5.78, FART = 7.56, GAS = 9.82, POP = 12.44, FLY = 13.04, STICK = 13.9, DOC = 16.26, ELEVEN = 17.96, FANS = 20.88, DAYAN = 22.68,
-  SITT = 25.4, CAL0 = 25.9, CAL1 = 31.5, TVW = 29.0, RET = 32.12, BACK = 34.52, SERVE = 37.84, NETT = 39.3, GECTI = 39.76, FAINT = 41.26, SPK = 42.88, SAY = 44.38, ASH = 46.38, ENDC = 48.6;
-const SB = [2.3, 16.1, 25.2, 32.0, 42.75];
-const STAMPS2 = [[2.4, '🔴 CANLI', '#ff3030'], [JUMP + .1, 'SMAÇ! 🏐', '#ffd84a'], [FART + .3, 'OSSSSS 💨', '#9ccf5a'], [POP + .05, 'BASUR PATLADI 💥', '#ff5a7a'], [STICK, 'TAVANA YAPIŞTI 🫠', '#ffffff'],
+const CAPS2 = [[0.46, 1.71, "SON DAKİKA HABERİ!"], [2.38, 6.63, "ÜNLÜ VOLEYBOLCU ABDULLAH, DÜN AKŞAMKİ MAÇTA SMAÇ ATMAK İÇİN ZIPLADI"], [7.0, 8.95, "VE HAVADA OSSSSURDU 💨!"], [9.32, 11.47, "HEM DE ÇOK PİS OSSSSURDU 💨!"], [11.84, 13.59, "BÜTÜN SALON LEŞ GİBİ KOKTU,"], [13.86, 15.61, "SEYİRCİLER BURUNLARINI TIKADI!"], [16.38, 18.23, "OSURUK O KADAR GÜÇLÜYDÜ Kİ"], [18.3, 21.75, "ABDULLAH'IN BASURU PATLADI VE ABDULLAH SALONUN TAVANINA YAPIŞTI."], [22.82, 26.77, "DOKTORLAR AÇIKLADI: ABDULLAH TAM ON BİR AY SAHALARDAN UZAK KALACAK!"], [27.44, 31.19, "TARAFTARLAR HASTANENİN ÖNÜNDE \"ABDULLAH DAYAN!\" DİYE BAĞIRDI."], [31.96, 37.41, "ABDULLAH ON BİR AY BOYUNCA SİMİT YASTIĞIN ÜSTÜNDE OTURDU VE MAÇLARI TELEVİZYONDAN İZLEDİ."], [38.68, 43.03, "VE BUGÜN, TAM ON BİR AY SONRA, ABDULLAH SAHALARA GERİ DÖNDÜ!"], [43.7, 45.15, "İLK SERVİSİNİ ATTI,"], [45.52, 48.57, "TOP FİLEYİ DELİP GEÇTİ VE RAKİP TAKIM BAYILDI."], [49.44, 54.29, "SPİKER DEDİ Kİ: \"ABDULLAH, SEN İNSAN DEĞİLSİN, VOLEYBOL CANAVARISIN!\""]];
+const JUMP = 5.78, FART = 7.56, FART2 = 10.08, STINK = 12.84, NOSE = 13.86, GAS = 16.38, POP = 19, FLY = 19.6, STICK = 20.46, DOC = 22.82, ELEVEN = 24.52, FANS = 27.44, DAYAN = 29.24,
+  SITT = 31.96, CAL0 = 32.46, CAL1 = 38.06, TVW = 35.56, RET = 38.68, BACK = 41.08, SERVE = 44.4, NETT = 45.86, GECTI = 46.32, FAINT = 47.82, SPK = 49.44, SAY = 50.94, ASH = 52.94, ENDC = 55.16;
+const SB = [2.3, 22.66, 31.76, 38.56, 49.31];
+const STAMPS2 = [[2.4, '🔴 CANLI', '#ff3030'], [JUMP + .1, 'SMAÇ! 🏐', '#ffd84a'], [FART + .3, 'OSSSSS 💨', '#9ccf5a'], [FART2 + .2, 'PİS 💩💨', '#a8b84a'], [STINK, 'LEŞ KOKU 🤢', '#9ccf5a'], [NOSE + .1, 'BURUN TIKA 🤏', '#ffffff'], [POP + .05, 'BASUR PATLADI 💥', '#ff5a7a'], [STICK, 'TAVANA YAPIŞTI 🫠', '#ffffff'],
   [ELEVEN + .1, '11 AY 😱', '#ff3030'], [DAYAN + .1, 'DAYAN! 💪', '#ffd84a'], [SITT + .2, 'SİMİT YASTIK 🍩', '#ff8fc4'], [RET + .7, '11 AY SONRA ⏳', '#7fd0ff'], [BACK + .2, 'GERİ DÖNDÜ 🔥', '#ff8a3a'], [NETT, 'FİLE DELİNDİ 💥', '#ffd84a'], [FAINT + .2, 'BAYILDILAR 😵', '#ffffff'], [ASH, 'CANAVAR 😎', '#ffd84a']];
 function renderAt(t) {
   t = clamp(t, 0, DUR - 1e-4);
@@ -758,7 +758,7 @@ function renderAt(t) {
     stu.visible = true; lights('#0b1a3a', null, .9, .8, LQ(6, 2, 6, 6), LQ(6, 0, 1, 0)); const end = sc === 5;
     tvS[0].visible = !end; tvS[1].visible = end; bnrA[0].visible = !end; bnrA[1].visible = end;
     place(U, 6, 0, 0, -.7, 0); tie.visible = true; gls.visible = true; U.armL.rotation.set(-.9, 0, .15); U.armR.rotation.set(-.9, 0, -.15);
-    if (!end) talk(U, .3, 2.2, 'happy'); else { talk(U, SPK + .05, 44.1, 'happy'); if (t > SAY) { talk(U, SAY, 47.6, 'shock'); U.armR.rotation.set(-2.6, 0, -.3); U.armL.rotation.set(-2.6, 0, .3); U.root.position.y += Math.abs(Math.sin(t * 7)) * .05; } }
+    if (!end) talk(U, .3, 2.2, 'happy'); else { talk(U, SPK + .05, 50.66, 'happy'); if (t > SAY) { talk(U, SAY, 54.16, 'shock'); U.armR.rotation.set(-2.6, 0, -.3); U.armL.rotation.set(-2.6, 0, .3); U.root.position.y += Math.abs(Math.sin(t * 7)) * .05; } }
     const z = end ? lerp(5.2, 3.4, sm(seg(t, SPK, SAY + .5))) : lerp(5.6, 4.4, sm(seg(t, 0, 2.3)));
     cam.copy(LQ(6, 0, 1.85, z)); look.copy(LQ(6, 0, 1.55, 0)); fov = 50;
   }
@@ -790,9 +790,21 @@ function renderAt(t) {
     if (t > GAS && t < POP) { blon.visible = true; const k = seg(t, GAS + .6, POP); blon.position.copy(bt).add(V3(0, -.15 - k * .25, -.15)); blon.scale.setScalar(.06 + .45 * k * k + Math.sin(t * 30) * .01 * k); }
     if (t > POP && t < POP + 2.0) { const e = t - POP; cnf.forEach((m, i) => { m.visible = true; const a = hash(i) * 6.28, sp = 2 + hash(i * 3) * 4; m.position.copy(LQ(7, 0, 0, 0)).set(bt.x + Math.cos(a) * sp * e, bt.y + (hash(i * 5) - .3) * sp * e - 3 * e * e, bt.z + Math.sin(a) * sp * e); m.rotation.set(e * 9 + i, e * 7, 0); }); }
     if (t > POP && t < POP + .5) shk = Math.max(shk, .2 * (1 - (t - POP) / .5)); if (t > STICK && t < STICK + .4) shk = Math.max(shk, .15);
+    // pis koku
+    if (t > FART2 && t < FART2 + .9) { const ee = t - FART2; rings.forEach((r, i) => { const qq = ee / .9 + i * .1; if (qq > 1) return; r.visible = true; r.material.color.set('#8a7a2a'); r.rotation.set(Math.PI / 2, 0, 0); r.position.copy(bt); r.scale.setScalar(.3 + qq * 3.0); r.material.opacity = .9 * (1 - qq); }); }
+    if (t > FART2 && t < POP + .5) { const k = seg(t, FART2, STINK + .8); prt.forEach((m, j) => { if (j > 37) return; const ph = hash(j * 11);
+        const p0 = bt.clone().lerp(LQ(7, -10 + hash(j * 3) * 5, 1.2 + hash(j * 5) * 3.2, -10 + hash(j * 7) * 20), k * (0.4 + .6 * ph));
+        pk(j, p0.add(V3(Math.sin(t * 1.5 + j) * .3, Math.sin(t * 2 + j * 2) * .2, Math.cos(t * 1.3 + j) * .3)), j % 3 ? '#9aa83a' : '#7a6a2a', .5 + 1.2 * k * hash(j * 13), .22 * Math.min(1, k * 3)); });
+      if (t > STINK - .5) for (let j = 38; j < 46; j++) { const c = LQ(7, -9.5 + (j - 38) * .4, 3.2, -6 + (j - 38) * 1.6), a = t * 9 + j; pk(j, c.add(V3(Math.cos(a) * .5, Math.sin(a * 1.7) * .25, Math.sin(a) * .5)), '#111', .05, 1); } }
+    if (t > NOSE - .4 && t < GAS + 1.2) { fan2.forEach((g, i) => { const u = g.userData; u.aL.rotation.set(-2.3, 0, .55); u.aR.rotation.set(-.3, 0, 0); u.mo.scale.set(u.ms.x * .6, u.ms.y * .6, u.ms.z); u.hd.rotation.z = Math.sin(t * 10 + i) * .15; g.rotation.z = Math.sin(t * 6 + i) * .06; });
+      pl.forEach((g, i) => { const u = g.userData; u.aL.rotation.set(-2.3, 0, .55); u.aR.rotation.set(-.4, 0, 0); u.hd.rotation.set(0, 0, 0); }); }
+    if (t > STINK - .5 && t < GAS + .5) filt += ` sepia(${.35 * seg(t, STINK - .5, STINK)}) hue-rotate(${30 * seg(t, STINK - .5, STINK)}deg)`;
     // kameralar
     const hA = H2(A);
-    if (t < JUMP - .3) { cam.copy(LQ(7, 10, 3.4, -1.5)); look.copy(LQ(7, 0, 1.6, -2.2)); fov = 55; }
+    if (t > FART2 - .3 && t < GAS) { if (t < 11.7) { cam.copy(A.root.position).add(V3(-2.0, .2, -3.4)); look.copy(A.root.position).add(V3(0, .9, 0)); fov = 52; }
+      else if (t < NOSE - .1) { cam.copy(LQ(7, -2.5, 4.6, 7)); look.copy(LQ(7, -9.5, 2.2, -2)); fov = 58; }
+      else { cam.copy(LQ(7, -4.6, 2.6, 1.6)); look.copy(LQ(7, -9.5, 2.4, -1.2)); fov = 52; } }
+    else if (t < JUMP - .3) { cam.copy(LQ(7, 10, 3.4, -1.5)); look.copy(LQ(7, 0, 1.6, -2.2)); fov = 55; }
     else if (t < FART - .15) { cam.copy(LQ(7, 6.2, 2.6, -1.2)); look.copy(A.root.position).add(V3(0, 1.2, 0)); fov = 52; }
     else if (t < GAS) { cam.copy(A.root.position).add(V3(2.2, .3, -3.2)); look.copy(A.root.position).add(V3(0, .9, 0)); fov = 55; }
     else if (t < POP - .9) { cam.copy(LQ(7, 1.5, 2.2, 7.5)); look.copy(LQ(7, 0, 3.2, -1.6)); fov = 58; }
@@ -802,8 +814,8 @@ function renderAt(t) {
   // =================== 2: HASTANE ===================
   if (sc === 2) {
     hos.visible = true; lights('#8fd0ff', fogS, .95, .8, LQ(8, 6, 12, 10), LQ(8, 0, 0, 0));
-    place(D, 8, 0, 0, -1.9, 0); D.face('happy'); talk(D, DOC, 20.1, 'happy');
-    if (t > ELEVEN && t < 20.6) { D.armR.rotation.set(-3.0, 0, -.1); sign11.visible = true; sign11.position.copy(held(D, .42, 2.45 + Math.sin(t * 8) * .03, .2)); sign11.rotation.set(0, 0, 0); if (t < 18.6) D.face('shock'); }
+    place(D, 8, 0, 0, -1.9, 0); D.face('happy'); talk(D, DOC, 26.66, 'happy');
+    if (t > ELEVEN && t < 27.16) { D.armR.rotation.set(-3.0, 0, -.1); sign11.visible = true; sign11.position.copy(held(D, .42, 2.45 + Math.sin(t * 8) * .03, .2)); sign11.rotation.set(0, 0, 0); if (t < 25.16) D.face('shock'); }
     else D.armL.rotation.set(-.4, 0, 0);
     fan2.forEach((g, i) => { if (i > 13) return; const u = putS(g, 8, -4.2 + (i % 7) * 1.4 + (i > 6 ? .7 : 0), 0, 2.4 + (i > 6 ? 1.3 : 0), Math.PI); if (t > FANS) { cheer(u, i, 1); g.position.y += Math.abs(Math.sin(t * 7 + i)) * .2; } else { u.hd.rotation.x = .1; } });
     if (t > FANS) { bnrF.visible = true; bnrF.position.copy(LQ(8, -.3, 2.25 + Math.sin(t * 7) * .06, 2.25)); bnrF.rotation.set(0, Math.PI, 0); }
@@ -820,9 +832,9 @@ function renderAt(t) {
     place(A, 9, 0, .3, 1.0, 0); A.sit(); A.armL.rotation.set(-.6, 0, 0); A.armR.rotation.set(-.6, 0, 0); simit.visible = true; simit.scale.setScalar(1.7); simit.position.copy(LQ(9, 0, .18, .92));
     const mo = Math.min(10, Math.floor(11 * seg(t, CAL0, CAL1))); calP.material = calM[mo];
     brd.visible = true; { const g = seg(t, CAL0, CAL1); brd.scale.set(.44 + .06 * g, .05 + .3 * g, .06 + .06 * g); brd.position.y = .1 - .14 * g; }
-    A.face(t < 27.1 ? 'scared' : t < TVW ? 'sneaky' : Math.floor(t * 2) % 2 ? 'happy' : 'relaxed'); A.body.rotation.z = Math.sin(t * 2) * .03;
+    A.face(t < 33.66 ? 'scared' : t < TVW ? 'sneaky' : Math.floor(t * 2) % 2 ? 'happy' : 'relaxed'); A.body.rotation.z = Math.sin(t * 2) * .03;
     if (t > TVW && Math.floor(t * 3) % 2) { A.armR.rotation.set(-2.8, 0, 0); }
-    if (t < 27.1) { cam.copy(LQ(9, 3.6, 2.2, -1.6)); look.copy(LQ(9, 0, 1.0, 1.6)); fov = 58; }
+    if (t < 33.66) { cam.copy(LQ(9, 3.6, 2.2, -1.6)); look.copy(LQ(9, 0, 1.0, 1.6)); fov = 58; }
     else if (t < TVW) { cam.copy(LQ(9, 1.4, 1.3, 3.3)); look.copy(LQ(9, 0, 1.0, .9)); fov = 55; }
     else { cam.copy(LQ(9, -2.6, 2.3, -2.4)); look.copy(LQ(9, 1.2, 1.6, 4.6)); fov = 58; }
   }
@@ -837,14 +849,14 @@ function renderAt(t) {
     // Abdullah
     let ax = 0, az = -8.6, yaw = 0; A.face('angry');
     if (t < BACK) { ax = -20; }
-    else if (t < 36.4) { const k = sm(seg(t, BACK, 36.3)); ax = lerp(-15, 0, k); az = lerp(-14, -8.6, k); yaw = k < 1 ? Math.atan2(15, 5.4) : 0; }
-    place(A, 7, ax, 0, az, yaw); if (t > BACK && t < 36.3) A.walk(t, 14, 1); if (t > BACK && t < 36.3) A.face('happy');
-    if (t > 36.3 && t < SERVE) { A.armL.rotation.set(-2.2 * seg(t, 36.6, 37.1), 0, 0); A.armR.rotation.set(-3.0 * seg(t, 37.0, SERVE), 0, 0); }
-    if (t >= SERVE && t < 38.4) { A.armR.rotation.set(-3.0 + 2.4 * seg(t, SERVE, SERVE + .15), 0, 0); }
-    if (t > 38.4) { A.face(t < FAINT ? 'sneaky' : 'happy'); }
+    else if (t < 42.96) { const k = sm(seg(t, BACK, 42.86)); ax = lerp(-15, 0, k); az = lerp(-14, -8.6, k); yaw = k < 1 ? Math.atan2(15, 5.4) : 0; }
+    place(A, 7, ax, 0, az, yaw); if (t > BACK && t < 42.86) A.walk(t, 14, 1); if (t > BACK && t < 42.86) A.face('happy');
+    if (t > 42.86 && t < SERVE) { A.armL.rotation.set(-2.2 * seg(t, 43.16, 43.66), 0, 0); A.armR.rotation.set(-3.0 * seg(t, 43.56, SERVE), 0, 0); }
+    if (t >= SERVE && t < 44.96) { A.armR.rotation.set(-3.0 + 2.4 * seg(t, SERVE, SERVE + .15), 0, 0); }
+    if (t > 44.96) { A.face(t < FAINT ? 'sneaky' : 'happy'); }
     if (t >= ASH) { A.root.position.copy(LQ(7, 0, 0, -6.5)); A.root.rotation.y = 0; A.face('happy'); shades.visible = true; A.armL.rotation.x = -2.7 * sm(seg(t, ASH, ASH + .3)) * (1 - sm(seg(t, ASH + .6, ASH + 1.0))); A.armR.rotation.set(-.3, 0, .1); }
     // top / file
-    const ballP = () => { if (t < 37.0) return null; if (t < SERVE) return LQ(7, .25, lerp(1.4, 3.0, Math.sin(seg(t, 37.0, SERVE) * Math.PI / 2)), -8.4);
+    const ballP = () => { if (t < 43.56) return null; if (t < SERVE) return LQ(7, .25, lerp(1.4, 3.0, Math.sin(seg(t, 43.56, SERVE) * Math.PI / 2)), -8.4);
       const e = seg(t, SERVE, NETT); if (t < NETT) return LQ(7, .25, lerp(3.0, 2.0, e), lerp(-8.4, 0, e * e * .3 + e * .7));
       const e2 = t - NETT; return LQ(7, .25 + e2 * 1.2, Math.max(.2, 2.0 + e2 * 1.0 - 2 * e2 * e2), Math.min(16.6, e2 * 22)); };
     const bp = ballP(); if (bp && t < ASH) { vball.visible = true; vball.position.copy(bp); vball.rotation.set(t * 20, t * 13, 0);
@@ -854,9 +866,9 @@ function renderAt(t) {
     if (t > RET && t < RET + 3) { const e = t - RET; cnf.forEach((m, i) => { m.visible = true; m.position.copy(LQ(7, (hash(i) - .5) * 14, 9.5 - ((e * (1 + hash(i * 3)) + hash(i * 7) * 3) % 9.5), (hash(i * 5) - .5) * 14)); m.rotation.set(t * 4 + i, t * 3, 0); }); }
     const hA = H2(A);
     if (t < BACK) { cam.copy(LQ(7, 3, 3.6, 6)); look.copy(LQ(7, -9, 2.4, -2)); fov = 62; }
-    else if (t < 36.5) { cam.copy(LQ(7, 2.5, 2.2, -4.0)); look.copy(A.root.position).add(V3(0, 1.2, 0)); fov = 55; }
-    else if (t < 38.9) { cam.copy(LQ(7, 1.6, 2.4, -12.4)); look.copy(LQ(7, 0, 2.0, -6)); fov = 52; }
-    else if (t < 40.5) { cam.copy(LQ(7, 7.5, 2.4, .5)); look.copy(LQ(7, 0, 2.0, 0)); fov = 55; }
+    else if (t < 43.06) { cam.copy(LQ(7, 2.5, 2.2, -4.0)); look.copy(A.root.position).add(V3(0, 1.2, 0)); fov = 55; }
+    else if (t < 45.46) { cam.copy(LQ(7, 1.6, 2.4, -12.4)); look.copy(LQ(7, 0, 2.0, -6)); fov = 52; }
+    else if (t < 47.06) { cam.copy(LQ(7, 7.5, 2.4, .5)); look.copy(LQ(7, 0, 2.0, 0)); fov = 55; }
     else if (t < ASH) { cam.copy(LQ(7, 1.5, 3.4, -1.0)); look.copy(LQ(7, -1, .5, 5)); fov = 58; }
     else { cam.copy(hA).add(V3(.3, -.05, 1.5)); look.copy(hA).add(V3(0, -.15, 0)); fov = 50; }
   }
@@ -964,22 +976,24 @@ function buildAudio(ac, T) {
   [72, 76, 79, 84].forEach((m, i) => harp(m, .1 + i * .12, .06)); tone('square', 880, .05, .12, .04, { lp: 3000 }); tone('square', 1320, .2, .2, .04, { lp: 3000 });
   // salon
   crowdS(2.3, 7.4, .03); for (let x = 2.8; x < 4.6; x += .33) kik(x); whis(4.4, .35); tone('sine', 300, 5.78, .5, .08, { fEnd: 900 });
-  fartH(7.56 + .05, .5, 95, .2); for (let x = 7.56 + .6; x < 12.44; x += .12) noise(x, .2, .05, 260 + hash(x) * 80, 'bandpass');
-  tone('sine', 300, 9.82 + .6, 12.44 - 9.82 - .6, .05, { fEnd: 1400 }); riser(10.9, 1.5);
-  boom(12.44, true); pop(12.44); tone('sawtooth', 600, 13.04, .9, .07, { fEnd: 1800, lp: 3000 }); thud(13.9); boom(13.9, false);
-  crowdS(13.9, 15.9, .05);
+  fartH(7.56 + .05, .5, 95, .2); for (let x = 7.56 + .6; x < 19; x += .12) noise(x, .2, .05, 260 + hash(x) * 80, 'bandpass');
+  tone('sine', 300, 16.38 + .6, 19 - 16.38 - .6, .05, { fEnd: 1400 }); riser(17.46, 1.5);
+  boom(19, true); pop(19); tone('sawtooth', 600, 19.6, .9, .07, { fEnd: 1800, lp: 3000 }); thud(20.46); boom(20.46, false);
+  crowdS(20.46, 22.46, .05);
+  fartH(10.13, .7, 75, .3); for (let x = 11.8; x < 16.3; x += .09) tone('sawtooth', 210 + Math.sin(x * 9) * 40, x, .1, .012, { lp: 1200 });
+  for (let x = 13.9; x < 15.4; x += .45) tone('sawtooth', 160, x, .3, .03, { fEnd: 120, lp: 900 });
   // hastane
-  for (let x = 16.26; x < 20.2; x += 1.3) tone('square', 1100, x, .05, .015, { lp: 3000 }); boom(17.96, false);
-  for (let x = 20.88; x < 24.5; x += .5) { noise(x, .3, .12, 900 + hash(x) * 400, 'bandpass'); kik(x); }
+  for (let x = 22.82; x < 26.76; x += 1.3) tone('square', 1100, x, .05, .015, { lp: 3000 }); boom(24.52, false);
+  for (let x = 27.44; x < 31.06; x += .5) { noise(x, .3, .12, 900 + hash(x) * 400, 'bandpass'); kik(x); }
   // ev
-  for (let k = 0; k < 11; k++) { const x = 25.9 + k * (31.5 - 25.9) / 11; noise(x, .08, .1, 3000, 'highpass'); }
-  [60, 64, 67, 64, 62, 65, 69, 65].forEach((m, i) => harp(m, 25.5 + i * .75, .03));
+  for (let k = 0; k < 11; k++) { const x = 32.46 + k * (38.06 - 32.46) / 11; noise(x, .08, .1, 3000, 'highpass'); }
+  [60, 64, 67, 64, 62, 65, 69, 65].forEach((m, i) => harp(m, 32.06 + i * .75, .03));
   // dönüş
-  crowdS(32.12, 42.7, .045); roarS(32.12, 2.5); for (let x = 34.52; x < 36.3; x += .25) kik(x);
-  thud(37.84); boom(37.84, false); for (let x = 37.84; x < 39.3; x += .05) noise(x, .08, .06, 1500 + (x - 37.84) * 1500, 'bandpass');
-  boom(39.3, true); noise(39.3, .6, .3, 2500, 'bandpass'); thud(41.26); thud(41.26 + .15); thud(41.26 + .3);
+  crowdS(38.68, 49.26, .045); roarS(38.68, 2.5); for (let x = 41.08; x < 42.86; x += .25) kik(x);
+  thud(44.4); boom(44.4, false); for (let x = 44.4; x < 45.86; x += .05) noise(x, .08, .06, 1500 + (x - 44.4) * 1500, 'bandpass');
+  boom(45.86, true); noise(45.86, .6, .3, 2500, 'bandpass'); thud(47.82); thud(47.82 + .15); thud(47.82 + .3);
   // son
-  kaching(46.38); harp(72, 46.38 + .1); harp(76, 46.38 + .25); harp(79, 46.38 + .4); harp(84, 46.38 + .55); boom(48.6, false);
+  kaching(52.94); harp(72, 52.94 + .1); harp(76, 52.94 + .25); harp(79, 52.94 + .4); harp(84, 52.94 + .55); boom(55.16, false);
 }
 
 

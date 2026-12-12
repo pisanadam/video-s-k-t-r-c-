@@ -2,7 +2,7 @@
 import wave, numpy as np, sys
 import json
 W0=[tuple(x) for x in json.load(open('words_raw.json'))]
-OS={15:0.8}
+OS={15:0.8,94:0.8}
 w=wave.open('raw.wav'); sr=w.getframerate(); x=np.frombuffer(w.readframes(w.getnframes()),dtype=np.int16).astype(np.float32)
 def hiss_region(a,b):
     n=int(sr*.01); fr=np.fft.rfftfreq(n,1/sr); best=[]

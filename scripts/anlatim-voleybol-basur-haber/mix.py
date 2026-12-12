@@ -3,7 +3,7 @@ from lines import SEG
 from sfx import SFX,D
 f=[];lab=[]
 for j,(t,a,b,_) in enumerate(SEG):
-    s=max(0,a-40)/1000; e=min(40400,b+60)/1000; d=int(t*1000)
+    s=max(0,a-40)/1000; e=min(46860,b+60)/1000; d=int(t*1000)
     f.append(f"[1:a]atrim={s}:{e},asetpts=PTS-STARTPTS,afade=t=in:d=0.02,afade=t=out:st={e-s-0.06:.3f}:d=0.06,adelay={d}|{d}[n{j}]"); lab.append(f"[n{j}]")
 f.append(''.join(lab)+f"amix=inputs={len(SEG)}:normalize=0,aresample=44100,pan=stereo|c0=c0|c1=c0,volume=5.5,apad,asplit=2[nar][sc]")
 ins=['-i',sys.argv[2],'-i',sys.argv[3]]; sl=[]

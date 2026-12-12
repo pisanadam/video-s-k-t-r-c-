@@ -11,20 +11,22 @@
   [72, 76, 79, 84].forEach((m, i) => harp(m, .1 + i * .12, .06)); tone('square', 880, .05, .12, .04, { lp: 3000 }); tone('square', 1320, .2, .2, .04, { lp: 3000 });
   // salon
   crowdS(2.3, 7.4, .03); for (let x = 2.8; x < 4.6; x += .33) kik(x); whis(4.4, .35); tone('sine', 300, 5.78, .5, .08, { fEnd: 900 });
-  fartH(7.56 + .05, .5, 95, .2); for (let x = 7.56 + .6; x < 12.44; x += .12) noise(x, .2, .05, 260 + hash(x) * 80, 'bandpass');
-  tone('sine', 300, 9.82 + .6, 12.44 - 9.82 - .6, .05, { fEnd: 1400 }); riser(10.9, 1.5);
-  boom(12.44, true); pop(12.44); tone('sawtooth', 600, 13.04, .9, .07, { fEnd: 1800, lp: 3000 }); thud(13.9); boom(13.9, false);
-  crowdS(13.9, 15.9, .05);
+  fartH(7.56 + .05, .5, 95, .2); for (let x = 7.56 + .6; x < 19; x += .12) noise(x, .2, .05, 260 + hash(x) * 80, 'bandpass');
+  tone('sine', 300, 16.38 + .6, 19 - 16.38 - .6, .05, { fEnd: 1400 }); riser(17.46, 1.5);
+  boom(19, true); pop(19); tone('sawtooth', 600, 19.6, .9, .07, { fEnd: 1800, lp: 3000 }); thud(20.46); boom(20.46, false);
+  crowdS(20.46, 22.46, .05);
+  fartH(10.13, .7, 75, .3); for (let x = 11.8; x < 16.3; x += .09) tone('sawtooth', 210 + Math.sin(x * 9) * 40, x, .1, .012, { lp: 1200 });
+  for (let x = 13.9; x < 15.4; x += .45) tone('sawtooth', 160, x, .3, .03, { fEnd: 120, lp: 900 });
   // hastane
-  for (let x = 16.26; x < 20.2; x += 1.3) tone('square', 1100, x, .05, .015, { lp: 3000 }); boom(17.96, false);
-  for (let x = 20.88; x < 24.5; x += .5) { noise(x, .3, .12, 900 + hash(x) * 400, 'bandpass'); kik(x); }
+  for (let x = 22.82; x < 26.76; x += 1.3) tone('square', 1100, x, .05, .015, { lp: 3000 }); boom(24.52, false);
+  for (let x = 27.44; x < 31.06; x += .5) { noise(x, .3, .12, 900 + hash(x) * 400, 'bandpass'); kik(x); }
   // ev
-  for (let k = 0; k < 11; k++) { const x = 25.9 + k * (31.5 - 25.9) / 11; noise(x, .08, .1, 3000, 'highpass'); }
-  [60, 64, 67, 64, 62, 65, 69, 65].forEach((m, i) => harp(m, 25.5 + i * .75, .03));
+  for (let k = 0; k < 11; k++) { const x = 32.46 + k * (38.06 - 32.46) / 11; noise(x, .08, .1, 3000, 'highpass'); }
+  [60, 64, 67, 64, 62, 65, 69, 65].forEach((m, i) => harp(m, 32.06 + i * .75, .03));
   // dönüş
-  crowdS(32.12, 42.7, .045); roarS(32.12, 2.5); for (let x = 34.52; x < 36.3; x += .25) kik(x);
-  thud(37.84); boom(37.84, false); for (let x = 37.84; x < 39.3; x += .05) noise(x, .08, .06, 1500 + (x - 37.84) * 1500, 'bandpass');
-  boom(39.3, true); noise(39.3, .6, .3, 2500, 'bandpass'); thud(41.26); thud(41.26 + .15); thud(41.26 + .3);
+  crowdS(38.68, 49.26, .045); roarS(38.68, 2.5); for (let x = 41.08; x < 42.86; x += .25) kik(x);
+  thud(44.4); boom(44.4, false); for (let x = 44.4; x < 45.86; x += .05) noise(x, .08, .06, 1500 + (x - 44.4) * 1500, 'bandpass');
+  boom(45.86, true); noise(45.86, .6, .3, 2500, 'bandpass'); thud(47.82); thud(47.82 + .15); thud(47.82 + .3);
   // son
-  kaching(46.38); harp(72, 46.38 + .1); harp(76, 46.38 + .25); harp(79, 46.38 + .4); harp(84, 46.38 + .55); boom(48.6, false);
+  kaching(52.94); harp(72, 52.94 + .1); harp(76, 52.94 + .25); harp(79, 52.94 + .4); harp(84, 52.94 + .55); boom(55.16, false);
 }
