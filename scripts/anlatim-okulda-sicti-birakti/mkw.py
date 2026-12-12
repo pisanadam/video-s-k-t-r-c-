@@ -1,0 +1,5 @@
+import json
+T="Abdullah okulda sıçtı bıraktı! Beş senaryo! Senaryo bir: tahta. Öğretmen Abdullah'ı tahtaya kaldırdı. Abdullah soruyu çözemedi, korktu ve osurdu! Sonra da sıçtı bıraktı. Bütün sınıf masaların üstüne çıktı. Senaryo iki: beden eğitimi. Hoca düdüğü çaldı, Abdullah hızla zıpladı ve osurdu! Pantolonundan kaka fırladı ve basket potasına girdi. Senaryo üç: kantin. Abdullah üç tane tost yedi ve osurdu! Sandalyede kocaman bir kaka bıraktı, kantinci tostları yere düşürdü. Senaryo dört: okul servisi. Servis çukura girdi, Abdullah zıpladı ve osurdu! Koltukta kaka kaldı, şoför servisi durdurup kaçtı. Senaryo beş: müdürün odası. Müdür Abdullah'ı odasına çağırdı ve bağırdı. Abdullah osurdu ve müdürün halısına sıçtı bıraktı! Müdür bayıldı, sonra uyandı ve dedi ki: \"Abdullah, sen insan değilsin, okulun kaka makinesisin!\""
+W=json.load(open('tr.json')); w=T.split(); print(len(w),len(W)); assert len(w)==len(W)
+json.dump(W,open('words_raw.json','w')); json.dump(w,open('wtext.json','w'),ensure_ascii=False)
+for i,x in enumerate(w): print(i,x,end=' | ')
