@@ -21,8 +21,17 @@
   if (t < GLS - .4) { E.face('sneaky'); E.armL.rotation.set(0, 0, -.3); E.armR.rotation.set(-.4, 0, .2); E.body.rotation.y = Math.sin(t * 2) * .15; }
   else if (t < SWG) { E.face('sneaky'); E.armL.rotation.set(-2.7 * sm(seg(t, GLS - .4, GLS)) * (1 - sm(seg(t, GLS + .4, GLS + .8))), 0, 0); }
   else if (t < CPS) { const k = (t - SWG) * 6; E.armR.rotation.set(-1.6 + Math.sin(k) * 1.4, Math.cos(k) * .6, .2); E.body.rotation.y = Math.sin(k) * .4; E.face('sneaky'); }
-  else if (t < 8.9) { E.armR.rotation.set(-1.5 + Math.sin(t * 60) * .15, 0, 0); E.armL.rotation.set(-1.5 + Math.cos(t * 55) * .15, 0, 0); E.face('angry'); }
-  else if (t < START) { talk(E, SAY, 16.1, 'sneaky'); E.armR.rotation.set(-1.4, 0, 0); E.armL.rotation.set(0, 0, -.4); if (t > SAY) { E.armL.rotation.set(-1.6, 0, -.3); } }
+  else if (t < CPSE) { E.armR.rotation.set(-1.5 + Math.sin(t * 60) * .15, 0, 0); E.armL.rotation.set(-1.5 + Math.cos(t * 55) * .15, 0, 0); E.face('angry'); }
+  else if (t < START) { talk(E, SAY, SAYE, 'sneaky'); let gi = 0; TK.forEach((x, i) => { if (t >= x) gi = i; }); const w = Math.sin(t * 6) * .12;
+    if (t < SAY) { E.armR.rotation.set(-1.4, 0, 0); E.armL.rotation.set(0, 0, -.4); }
+    else if (gi === 0) { E.armL.rotation.set(-1.6, 0, -.3); E.armR.rotation.set(-.5, 0, .2); }
+    else if (gi === 1) { E.armL.rotation.set(-2.9, 0, -.2); E.armR.rotation.set(-1.2 + w, 0, .3); }
+    else if (gi === 2) { E.armL.rotation.set(-2.7, 0, -.6 + w); E.armR.rotation.set(-2.7, 0, .6 - w); E.body.rotation.y = Math.sin(t * 3) * .2; }
+    else if (gi === 3) { E.armL.rotation.set(-1.3, .8, -.9); E.armR.rotation.set(-1.3, -.8, .9); E.head.rotation.x = -.15; }
+    else if (gi === 4) { E.armL.rotation.set(-2.0 + w, 0, -.3); E.armR.rotation.set(-1.2, 0, .2); E.head.rotation.z = .15; }
+    else if (gi === 5) { E.armL.rotation.set(-.2, 0, -.4); E.armR.rotation.set(-3.0, 0, .1); E.body.rotation.y = Math.sin(t * 4) * .3; }
+    else if (gi === 6) { E.armL.rotation.set(-1.6, 0, -.2); E.armR.rotation.set(-.4, 0, .3); E.head.rotation.y = Math.sin(t * 3) * .3; }
+    else { E.armL.rotation.set(-1.7, 0, -.1); E.armR.rotation.set(-2.6, 0, .3); E.face(Math.floor(t * 7) % 2 ? 'angry' : 'talk'); } }
   else if (t < JUMP - .4) { E.face('angry'); E.armR.rotation.set(-1.3, 0, 0); E.walk(t, 3, .15); }
   if (t >= JUMP - .4 && t < KILL) { let c, ex = 0;
     if (t < FLIP) { const k = seg(t, JUMP - .4, FLIP); c = E0.clone().lerp(LQ(16, 0, 0, .3), sm(k)); c.y += .9 + 3.0 * Math.sin(k * Math.PI / 2); }
@@ -40,7 +49,7 @@
   // kılıç izi
   if (t > SWG && t < CPS) { swd.updateMatrixWorld(true); for (let j = 0; j < 10; j++) { const p = swd.localToWorld(V3(0, -.6 - j * .05, 0)); pk(14 + j, p.add(V3(0, 0, 0)), '#bfe8ff', .05, .6); } }
   // tık efektleri
-  if (t > CPS && t < 8.9) for (let j = 24; j < 32; j++) { const ph = (t * 4 + hash(j)) % 1; pk(j, hE.clone().add(V3((hash(j) - .5) * 1.4 + (j % 2 ? .6 : -.6), -.5 + ph * .6, -.4)), '#ffffff', .03 + .02 * (1 - ph), 1 - ph); }
+  if (t > CPS && t < CPSE) for (let j = 24; j < 32; j++) { const ph = (t * 4 + hash(j)) % 1; pk(j, hE.clone().add(V3((hash(j) - .5) * 1.4 + (j % 2 ? .6 : -.6), -.5 + ph * .6, -.4)), '#ffffff', .03 + .02 * (1 - ph), 1 - ph); }
   // çaylak
   N.root.visible = true; N.root.rotation.order = 'YXZ'; stk.visible = true; N.face('happy'); const N1 = LQ(16, 0, 0, -1.0);
   if (t < START) N.root.visible = false;
@@ -56,9 +65,15 @@
   // kamera
   if (t < 3.6) { const a = Math.PI - .7 + t * .35; cam.copy(E0).add(V3(Math.sin(a) * 3.2, 1.6, Math.cos(a) * 3.2)); look.copy(E0).add(V3(0, 1.2, 0)); fov = 55; }
   else if (t < SWG) { cam.copy(hE).add(V3(.25, -.3, -1.4)); look.copy(hE).add(V3(0, -.35, 0)); fov = 50; }
-  else if (t < 8.9) { cam.copy(E0).add(V3(1.7, 1.4, -2.8)); look.copy(E0).add(V3(0, 1.1, 0)); fov = 55; }
+  else if (t < CPSE) { cam.copy(E0).add(V3(1.7, 1.4, -2.8)); look.copy(E0).add(V3(0, 1.1, 0)); fov = 55; }
   else if (t < 13.1) { cam.copy(hE).add(V3(.3, -.4, -1.3)); look.copy(hE).add(V3(0, -.4, 0)); fov = 50; }
-  else if (t < START) { const a = Math.PI + .9 - (t - 13.1) * .45; cam.copy(E0).add(V3(Math.sin(a) * 2.6, .35, Math.cos(a) * 2.6)); look.copy(E0).add(V3(0, 1.4, 0)); fov = 55; }
+  else if (t < 15.1) { const a = Math.PI + .9 - (t - 13.1) * .45; cam.copy(E0).add(V3(Math.sin(a) * 2.6, .35, Math.cos(a) * 2.6)); look.copy(E0).add(V3(0, 1.4, 0)); fov = 55; }
+  else if (t < 17.2) { cam.copy(hE).add(V3(-.6, -.35, -1.2)); look.copy(hE).add(V3(0, -.4, 0)); fov = 50; }
+  else if (t < 19.2) { cam.copy(E0).add(V3(-1.8, 1.3, -2.6)); look.copy(E0).add(V3(0, 1.2, 0)); fov = 55; }
+  else if (t < 21.7) { const k = seg(t, 19.2, 21.7); cam.copy(hE).add(V3(.2, -.35, -1.8 + .6 * k)); look.copy(hE).add(V3(0, -.4, 0)); fov = 50; }
+  else if (t < 23.3) { const a = Math.PI - .9 + (t - 21.7) * .5; cam.copy(E0).add(V3(Math.sin(a) * 2.4, .3, Math.cos(a) * 2.4)); look.copy(E0).add(V3(0, 1.4, 0)); fov = 55; }
+  else if (t < 25.1) { cam.copy(hE).add(V3(.65, -.3, -1.15)); look.copy(hE).add(V3(0, -.4, 0)); fov = 50; }
+  else if (t < START) { const k = sm(seg(t, 25.1, 27.6)); cam.copy(E0).add(V3(0, lerp(2.2, 1.2, k), lerp(-6.5, -1.6, k))); look.copy(E0).add(V3(0, 1.3, 0)); fov = 52; }
   else if (t < JUMP - .4) { cam.copy(LQ(16, 6.5, 2.8, -.5)); look.copy(LQ(16, 0, 1.0, -1.5)); fov = 58; }
   else if (t < COMBO) { cam.copy(LQ(16, 5.5, 2.6, 2.5)); look.copy(eCen); fov = 60; }
   else if (t < KILL) { cam.copy(LQ(16, 2.0, .6, -3.8)); look.copy(eCen); fov = 58; }

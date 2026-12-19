@@ -7,14 +7,14 @@
   const kik = s => { tone('sine', 180, s, .12, .5, { fEnd: 60 }); noise(s, .05, .3, 2000); };
   const motor = (a, b, f, v) => { for (let x = a; x < b; x += .1) tone('sawtooth', f + hash(x) * 6, x, .12, v, { lp: 500 }); };
   const zap = s => { for (let x = 0; x < .25; x += .03) tone('square', 900 + hash(s + x) * 1500, s + x, .03, .06, { lp: 5000 }); noise(s, .25, .12, 3000, 'highpass'); };
-  tone('sine', 1200, 4.45, .15, .05); harp(84, 4.5, .06);
-  for (let x = 5.8; x < 7.2; x += 1.05) noise(x, .35, .12, 1800, 'bandpass');
-  for (let x = 7.2; x < 8.9; x += .05) noise(x, .015, .1, 5000, 'highpass');
-  [11.44, 13.24, 15.14].forEach(x => { harp(79, x, .05); harp(84, x + .1, .05); });
-  for (let k = 0; k < 3; k++) { tone('square', 880, 16.5 + k * .2, .1, .04); } tone('square', 1320, 17.1, .3, .05);
-  steps(17.1, 18.2, .3, .4); tone('sine', 200, 18.2, .4, .1, { fEnd: 700 }); for (let k = 0; k < 3; k++) noise(19.8 + k * .4, .3, .08, 1200 + k * 300, 'bandpass');
-  for (let x = 21.0; x < 23.6; x += .3) tone('sine', 70, x, .4, .06);
-  thud(23.7); boom(23.7, true); tone('sine', 1400, 23.9, 2.0, .05, { fEnd: 200 });
-  [72, 76, 79].forEach((m, i) => harp(m, 26.1 + i * .1, .05));
-  tone('sine', 440, 28.3, 1.2, .06, { fEnd: 110 }); boom(32.3, false);
+  tone('sine', 1200, 5.35, .15, .05); harp(84, 5.4, .06);
+  for (let x = 6.5; x < 7.8; x += 1.05) noise(x, .35, .12, 1800, 'bandpass');
+  for (let x = 7.8; x < 9.6; x += .05) noise(x, .015, .1, 5000, 'highpass');
+  [13.24, 15.21, 17.28, 19.35, 21.82, 23.39, 26.46].forEach(x => { harp(79, x, .05); harp(84, x + .1, .05); });
+  for (let k = 0; k < 3; k++) { tone('square', 880, 27.8 + k * .2, .1, .04); } tone('square', 1320, 28.4, .3, .05);
+  steps(28.4, 29.5, .3, .4); tone('sine', 200, 29.5, .4, .1, { fEnd: 700 }); for (let k = 0; k < 3; k++) noise(31.5 + k * .4, .3, .08, 1200 + k * 300, 'bandpass');
+  for (let x = 32.7; x < 35.3; x += .3) tone('sine', 70, x, .4, .06);
+  thud(35.42); boom(35.42, true); tone('sine', 1400, 35.6, 2.0, .05, { fEnd: 200 });
+  [72, 76, 79].forEach((m, i) => harp(m, 37.8 + i * .1, .05));
+  tone('sine', 440, 40.2, 1.2, .06, { fEnd: 110 }); [[69, 43.0], [65, 43.8], [64, 44.6]].forEach(([m, x]) => harp(m, x, .06)); boom(44.7, false);
 }

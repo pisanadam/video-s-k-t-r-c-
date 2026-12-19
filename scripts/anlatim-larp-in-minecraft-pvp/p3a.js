@@ -1,7 +1,8 @@
 CAPS_PLACEHOLDER
-const GLS = 4.4, SWG = 5.8, CPS = 7.2, SAY = 10.44, START = 17.06, JUMP = 18.58, FLIP = 19.78, COMBO = 20.98, KILL = 23.7, NOOB = 26.02, AURA = 28.24, ROSE = 30.36, ENDC = 32.3, ASH = 999;
+const GLS = 5.3, SWG = 6.5, CPS = 7.8, CPSE = 9.6, SAY = 11.14, SAYE = 27.7, START = 28.28, JUMP = 29.9, FLIP = 31.5, COMBO = 32.7, KILL = 35.42, NOOB = 37.74, AURA = 40.16, ROSE = 42.98, ENDC = 44.7, ASH = 999;
+const TK = [11.14, 13.24, 15.21, 17.28, 19.35, 21.82, 23.39, 25.16];
 const FARTS = []; const SB = [];
-const STAMPS2 = [[GLS + .1, 'AURA +1000 😎', '#c070ff'], [SWG + .1, 'SWOOSH ⚔️', '#bfe8ff'], [CPS + .3, '20 CPS 🖱️🖱️', '#ffffff'], [11.44, 'HT5 🏆', '#ffd84a'], [13.24, 'DÜNYANIN EN İYİSİ 👑', '#ffd84a'], [15.14, 'KİMSE YENEMEZ 💪', '#ff5a5a'], [START + .1, 'MAÇ BAŞLADI ⚔️', '#ff5a5a'], [FLIP + .1, 'TAKLA x3 🤸', '#ffd84a'], [COMBO + .2, 'EFSANE KOMBO...', '#c070ff'], [KILL + .02, 'TEK VURUŞ ☝️', '#ff3b3b'], [NOOB + .9, 'İLK GÜNÜ 🐣', '#ffd23a'], [AURA + .5, 'AURA: 0 📉', '#9ab'], [ROSE + .4, '🥀', '#ffffff']];
+const STAMPS2 = [[GLS + .1, 'AURA +1000 😎', '#c070ff'], [SWG + .1, 'SWOOSH ⚔️', '#bfe8ff'], [CPS + .3, '20 CPS 🖱️🖱️', '#ffffff'], [13.24, 'HT5 🏆', '#ffd84a'], [15.21, 'EN İYİSİ 👑', '#ffd84a'], [17.28, 'KİMSE YENEMEZ 💪', '#ff5a5a'], [19.35, 'BİLİMSEL 🧪', '#7dff5a'], [21.82, 'KLAVYESİZ ⌨️❌', '#bfe8ff'], [23.39, 'ANNEM KORKUYOR 😨', '#ff8ac8'], [26.46, 'LOBİYE DÖN 🚪', '#ff5a5a'], [START + .1, 'MAÇ BAŞLADI ⚔️', '#ff5a5a'], [FLIP + .1, 'TAKLA x3 🤸', '#ffd84a'], [COMBO + .2, 'EFSANE KOMBO...', '#c070ff'], [KILL + .02, 'TEK VURUŞ ☝️', '#ff3b3b'], [NOOB + .9, 'İLK GÜNÜ 🐣', '#ffd23a'], [AURA + .5, 'AURA: 0 📉', '#9ab'], [ROSE + .4, '🥀', '#ffffff']];
 const efe = makeChar({ skin: '#e0b08c', hair: '#111111', shirt: '#1a1a1a', sleeve: '#1a1a1a', pants: '#2a2a2a', shoe: '#d0001a', eye: '#2a1a10' }); all.push(efe);
 const noob = makeChar({ skin: '#f2cba8', hair: '#e87a2a', shirt: '#ffd23a', sleeve: '#ffd23a', pants: '#777777', shoe: '#444444', eye: '#2a6bd0', bangs: true }); all.push(noob);
 block(efe.head, C('#d0001a'), .53, .08, .53, 0, .4, 0); block(efe.body, C('#d0001a'), .52, .1, .27, 0, 1.0, 0);

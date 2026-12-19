@@ -6,5 +6,5 @@ src=src[:a]+scene+src[b:]
 a=src.index('  const beat = (a, b, v) =>'); b=src.index('\n}\n',a)
 src=src[:a]+open('audio.js').read().rstrip('\n').rstrip('}').rstrip()+src[b:]
 assert "const DUR = CARD === null ? 56 :" in src
-src=src.replace("const DUR = CARD === null ? 56 :","const DUR = CARD === null ? 36.5 :").replace("<title>Abdullah Jenny Mod Dehşeti</title>","<title>Larp in Minecraft PvP</title>")
+src=src.replace("const DUR = CARD === null ? 56 :","const DUR = CARD === null ? 48.5 :").replace("<title>Abdullah Jenny Mod Dehşeti</title>","<title>Larp in Minecraft PvP</title>")
 open('/home/user/video-s-k-t-r-c-/larp-in-minecraft-pvp.html','w').write(src)
