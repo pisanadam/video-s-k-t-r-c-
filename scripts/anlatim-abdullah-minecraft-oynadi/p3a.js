@@ -1,0 +1,33 @@
+CAPS_PLACEHOLDER
+const MBLD = 2.88, MLAST = 6.1, MGUR = 7.5, FART = 8.6, MINT = 11.5, MBRK = 13.74, MCOW = 15.66, MGRN = 16.98, MREB = 19.1, MTOI = 22.8, MDAD = 24.4, SAY = 26.5, ASH = 30.55, ENDC = 32.0;
+const FARTS = [FART]; const SB = [];
+const STAMPS2 = [[.8, 'OYUN ZAMANI 🎮', '#ffffff'], [3.4, '5 SAAT SONRA ⏳', '#ffd84a'], [6.3, 'SON BLOK 🧱', '#3bd1ff'], [7.7, 'GURUL 🫃', '#ffb02a'], [FART + .3, 'OSSSSS 💨', '#9ccf5a'], [12.2, 'EKRANA GİRDİ 📺', '#9ccf5a'], [14.2, 'ŞATO: YOK 💥', '#ff5a5a'], [15.9, 'İNEKLER UÇTU 🐄', '#ffffff'], [17.3, 'GÖKYÜZÜ YEŞİL 🟢', '#9ccf5a'], [23.0, 'TUVALET 🚽', '#ffffff'], [ASH + 1.0, 'İNŞAAT USTASI 😎', '#ffd84a']];
+const gmCv = document.createElement('canvas'); gmCv.width = 512; gmCv.height = 288; const gmX = gmCv.getContext('2d'); const gmTex = new THREE.CanvasTexture(gmCv);
+const gmScr = plane(hom, new THREE.MeshBasicMaterial({ map: gmTex }), 2.4, 1.3, 0, 1.5, 4.42, Math.PI);
+const gmSofa = new THREE.Group(); hom.add(gmSofa); block(gmSofa, C('#c0502a'), 2.2, .45, .8, 0, .22, .55); block(gmSofa, C('#a0401a'), 2.2, .9, .22, 0, .65, .1); block(gmSofa, C('#a0401a'), .22, .65, .8, -1.1, .5, .55); block(gmSofa, C('#a0401a'), .22, .65, .8, 1.1, .5, .55);
+const gmPad = hid(new THREE.Group()); scene.add(gmPad); block(gmPad, C('#1a1a1a'), .3, .06, .16, 0, 0, 0); block(gmPad, C('#1a1a1a'), .09, .06, .14, -.13, 0, -.05); block(gmPad, C('#1a1a1a'), .09, .06, .14, .13, 0, -.05); block(gmPad, new THREE.MeshBasicMaterial({ color: '#7dff5a' }), .05, .02, .03, 0, .035, .03);
+const CAS = ['##.##....##.##', '#####....#####', '#####....#####', '##############', '##.###..###.##', '##############', '######..######', '#####....#####', '#####....#####'];
+const TOI = ['#####.........', '#####.........', '#####.........', '##############', '##############', '.############.', '..##########..', '....######....', '....######....'];
+const cells = s => { const o = []; s.forEach((r, y) => [...r].forEach((c, x) => { if (c === '#') o.push([x, y]); })); return o; };
+const CC = cells(CAS).sort((a, b) => b[1] - a[1] || a[0] - b[0]), TC = cells(TOI); const LASTI = CC.findIndex(([x, y]) => x === 0 && y === 0);
+function gmDraw(t) { const sm = x => x * x * (3 - 2 * x); const g = gmX, W = 512, H = 288, B = 16, GX = 144, GY = 224 - 9 * B; g.save(); g.textAlign = 'center'; g.textBaseline = 'middle';
+  const gr = g.createLinearGradient(0, 0, 0, 224); const gk = seg(t, MGRN, MGRN + .8); gr.addColorStop(0, gk > 0 ? `rgb(${Math.round(90 - 30 * gk)},${Math.round(180 + 40 * gk)},${Math.round(255 - 200 * gk)})` : '#5ab0ff'); gr.addColorStop(1, gk > 0 ? '#bfff9a' : '#bfe6ff'); g.fillStyle = gr; g.fillRect(0, 0, W, 224);
+  g.fillStyle = '#fff36a'; g.fillRect(420, 26, 34, 34); g.fillStyle = 'rgba(255,255,255,.9)'; [[40, 40, 80], [250, 60, 64], [360, 100, 90]].forEach(([x, y, w]) => { const xx = ((x + t * 8) % (W + 120)) - 60; g.fillRect(xx, y, w, 14); g.fillRect(xx + 14, y - 10, w - 34, 10); });
+  g.fillStyle = '#5ac83a'; g.fillRect(0, 224, W, 10); g.fillStyle = '#8a5a2a'; g.fillRect(0, 234, W, 54); g.fillStyle = '#7a4a22'; for (let k = 0; k < 32; k++) g.fillRect(hash(k) * W, 240 + hash(k * 3) * 44, 8, 8);
+  [[40, 0], [470, 1]].forEach(([x]) => { g.fillStyle = '#6b4423'; g.fillRect(x, 176, 12, 48); g.fillStyle = '#3f9a3a'; g.fillRect(x - 18, 140, 48, 40); });
+  // inekler
+  [[70, 0], [440, 1]].forEach(([x0, i]) => { let x = x0 + Math.sin(t * .5 + i * 2) * 14, y = 202, r = 0; if (t > MCOW) { const e = t - MCOW - i * .2; if (e > 0) { y -= e * 160; x += (i ? -1 : 1) * e * 30; r = e * 5; } }
+    g.save(); g.translate(x + 18, y + 10); g.rotate(r); g.fillStyle = '#f4f4f4'; g.fillRect(-18, -10, 36, 18); g.fillStyle = '#222'; g.fillRect(-10, -8, 10, 8); g.fillRect(6, -2, 8, 7); g.fillStyle = '#f4f4f4'; g.fillRect(14, -16, 12, 12); g.fillStyle = '#ff9aaa'; g.fillRect(22, -10, 6, 5); g.fillStyle = '#111'; g.fillRect(17, -14, 3, 3); g.fillStyle = '#ddd'; [-16, -6, 6, 14].forEach(lx => g.fillRect(lx, 8, 4, 8)); g.restore();
+    if (t > MCOW && t < MREB) for (let s = 0; s < 3; s++) { const a = t * 6 + s * 2.1; g.fillStyle = '#ffe14a'; g.font = '14px "DejaVu Sans",sans-serif'; g.fillText('★', x + 18 + Math.cos(a) * 16, y - 14 + Math.sin(a) * 5); } });
+  // bloklar
+  const nB = CC.length, eBr = Math.max(0, Math.min(t, MREB) - MBRK);
+  CC.forEach(([cx, cy], i) => { if (i === LASTI && t < MBRK) { if (t > MLAST - .3) { const bl = Math.floor(t * 4) % 2; g.strokeStyle = bl ? '#fff' : '#111'; g.lineWidth = 2; g.strokeRect(GX + cx * B, GY + cy * B - 4 * Math.sin(t * 4) - 6, B, B); g.fillStyle = 'rgba(160,160,170,.6)'; g.fillRect(GX + cx * B + 2, GY + cy * B - 4 * Math.sin(t * 4) - 4, B - 4, B - 4); } return; }
+    const tb = MBLD + i / nB * 2.6; if (t < tb && t < MBRK) return; let x = GX + cx * B, y = GY + cy * B, col = '#9a9aa6', r = 0;
+    if (t > MBRK) { const vx = (hash(i * 3) - .5) * 520, vy = -120 - hash(i * 5) * 260; x += vx * eBr; y += vy * eBr + 300 * eBr * eBr; r = eBr * (hash(i) - .5) * 12; }
+    if (t > MREB) { const ti = i % TC.length; const tx = GX + TC[ti][0] * B, ty = GY + TC[ti][1] * B; const k = sm(seg(t, MREB + (i / nB) * 2.2, MREB + (i / nB) * 2.2 + 1.0)); x += (tx - x) * k; y += (ty - y) * k; r *= 1 - k; if (k > .5) col = '#f4f4f4'; if (i >= TC.length && k > .9) return; }
+    g.save(); g.translate(x + B / 2, y + B / 2); g.rotate(r); g.fillStyle = col; g.fillRect(-B / 2, -B / 2, B, B); g.strokeStyle = col === '#f4f4f4' ? '#556' : '#6a6a76'; g.lineWidth = col === '#f4f4f4' ? 2 : 1; g.strokeRect(-B / 2 + .5, -B / 2 + .5, B - 1, B - 1); g.restore(); });
+  if (t > MTOI) { g.fillStyle = '#7ad0ff'; g.fillRect(GX + 2 * B, GY + 3 * B - 2, 10 * B, 4); for (let k = 0; k < 8; k++) { const a = t * 3 + k; g.fillStyle = '#fff'; g.font = '16px "DejaVu Sans",sans-serif'; g.fillText('✦', GX + 7 * B + Math.cos(a) * 140, GY + 70 + Math.sin(a * 1.3) * 70); } g.fillStyle = '#111'; g.font = '900 22px "DejaVu Sans",sans-serif'; g.fillText('YENİ YAPI: TUVALET 🚽', W / 2, 22); }
+  if (t > MBRK && t < MBRK + .4) { g.fillStyle = `rgba(255,255,255,${1 - (t - MBRK) / .4})`; g.fillRect(0, 0, W, H); }
+  if (t > MINT + .9 && t < MGRN + 1) { const k = seg(t, MINT + .9, MBRK + .6); for (let j = 0; j < 24; j++) { const r = 18 + 30 * k + 14 * hash(j); g.fillStyle = `rgba(120,${190 + 40 * hash(j)},70,${(.3 + .2 * hash(j * 3)) * .7 * (1 - seg(t, MBRK + .8, MGRN + 1))})`; g.beginPath(); g.arc(W + 40 - k * (W + 140) * hash(j * 5), 30 + hash(j * 7) * 230 + Math.sin(t * 2 + j) * 8, r, 0, 7); g.fill(); } }
+  g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 2; g.beginPath(); g.moveTo(W / 2 - 8, H / 2); g.lineTo(W / 2 + 8, H / 2); g.moveTo(W / 2, H / 2 - 8); g.lineTo(W / 2, H / 2 + 8); g.stroke();
+  g.restore(); gmTex.needsUpdate = true; }
