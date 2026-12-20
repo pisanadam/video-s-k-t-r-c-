@@ -10,7 +10,7 @@
   const s2 = shake(t, 1.2); el.stamp.style.transform = `translate(${s2.x}cqw, calc(-50% + ${s2.y}cqw)) scale(${1 + .7 * (1 - easeOutBack(sk))}) rotate(-4deg)`;
   if (t < 1.9) { setHTML(el.title, 'ABDULLAH SİGMA AURA EDİT<br>SIX SEVEN 67 🤲🔥'); setHTML(el.small, ''); el.title.style.fontSize = '4.6cqw'; el.title.style.top = '22%'; el.title.style.color = '#ff6b8a'; el.title.style.opacity = seg(t, .05, .3) * (1 - seg(t, 1.6, 1.9)); el.small.style.opacity = 0; }
   else if (t < ENDC) { el.title.style.opacity = 0; el.small.style.opacity = 0; }
-  else { setHTML(el.title, '67 DİYEN ARKADAŞINA<br>GÖNDER 🤲🗿'); setHTML(el.small, '2+2: 67 · tost: 67₺ · aura: ∞ · tavan: yok · osuruk: 1'); el.title.style.fontSize = '4.4cqw'; el.title.style.top = '40%'; el.small.style.top = '72%'; el.small.style.fontSize = PORT ? '4cqw' : '2.4cqw'; el.title.style.color = '#ffd84a'; el.title.style.opacity = seg(t, ENDC + .1, ENDC + .5); el.small.style.opacity = seg(t, ENDC + .6, ENDC + 1.0); }
+  else { setHTML(el.title, '67 DİYEN ARKADAŞINA<br>GÖNDER 🤲🗿'); setHTML(el.small, '2+2: 67 · tost: 67₺ · aura: ∞ · tavan: yok · osuruk: 1 · dans: bollywood 💃'); el.title.style.fontSize = '4.4cqw'; el.title.style.top = '40%'; el.small.style.top = '72%'; el.small.style.fontSize = PORT ? '4cqw' : '2.4cqw'; el.title.style.color = '#ffd84a'; el.title.style.opacity = seg(t, ENDC + .1, ENDC + .5); el.small.style.opacity = seg(t, ENDC + .6, ENDC + 1.0); }
   if (t < .25) { fl = 1 - t / .25; fcol = '#000'; }
   FARTS.forEach(F => { if (t > F && t < F + .3) { fl = Math.max(fl, .45 * (1 - (t - F) / .3)); fcol = '#c8ffb0'; } });
   SB.forEach(B => { if (t > B && t < B + .15) { fl = Math.max(fl, .5 * (1 - (t - B) / .15)); fcol = '#fff'; } });

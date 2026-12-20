@@ -77,7 +77,20 @@
     if (t > TAV && t < TAV + .5) shk = Math.max(shk, .12);
     if (t > FART && t < FART + .6) shk = Math.max(shk, .14);
     const H = hoca; const hv = t > FART + 1.5; let hH = hA, fH = fA;
-    if (hv) { place(H, 12, -1.9, 0, 2.9, 2.29); if (t < SAY) { H.face('scared'); nose(H); } else { talk(H, SAY, 34.5, 'happy'); H.armR.rotation.set(-1.6 - (Math.floor(t * 6) % 2) * .3, 0, 0); } H.root.updateMatrixWorld(true); hH = H2(H); fH = fw(H); }
+    if (hv) { place(H, 12, -1.9, 0, 2.9, 2.29); if (t < SAY) { H.face(t > DZ && t < DZ + 1.5 ? 'shock' : 'scared'); nose(H); } else { talk(H, SAY, 34.5, 'happy'); H.armR.rotation.set(-1.6 - (Math.floor(t * 6) % 2) * .3, 0, 0); } H.root.updateMatrixWorld(true); hH = H2(H); fH = fw(H); }
+
+    if (t > DANCE) { const e = t - DANCE, m = Math.floor(e / 1.6) % 3, s = Math.sin(t * Math.PI * 4), w = Math.sin(t * Math.PI * 2);
+      const bol = (aL, aR, hd, lL, lR, root, k) => { const s2 = Math.sin(t * Math.PI * 4 + k);
+        if (m === 0) { aR.rotation.set(-2.9, s2 * .9, -.2); aL.rotation.set(-.6, -s2 * .9, .4); root.rotation.z = w * .08; lL.rotation.x = Math.max(0, s2) * .5; }
+        else if (m === 1) { aL.rotation.set(-1.3, 0, .5 + .3 * s2); aR.rotation.set(-1.3, 0, -.5 - .3 * s2); root.position.y += Math.abs(s2) * .08; lL.rotation.x = s2 * .3; lR.rotation.x = -s2 * .3; }
+        else { aL.rotation.set(-.2, 0, 1.3 + .2 * s2); aR.rotation.set(-.2, 0, -1.3 - .2 * s2); root.rotation.y += (e % 1.6) * 3.9; lR.rotation.x = Math.max(0, -s2) * .5; }
+        hd.rotation.z = .18 * Math.sin(t * Math.PI * 4 + k + 1); root.position.x += w * .12; };
+      A.root.position.y = 0; A.root.rotation.y = -.4; A.root.rotation.z = 0; A.face('happy'); bol(A.armL, A.armR, A.head, A.legL, A.legR, A.root, 0);
+      H.face('happy'); H.root.rotation.y = .8; bol(H.armL, H.armR, H.head, H.legL, H.legR, H.root, 1);
+      [[-1.0, 3.3], [1.2, 3.4], [2.4, 1.6], [-2.2, .4], [1.6, -.2]].forEach(([x, z], i) => { const g = stud[i]; const u = putS(g, LQ(12, x, 0, z), Math.atan2(-x, 6 - z)); u.mo.scale.set(u.ms.x, u.ms.y * 3, u.ms.z); bol(u.aL, u.aR, u.hd, u.lL, u.lR, g, i * .7 + 2); });
+      cnf.forEach((p, i) => { const ph = (t * .25 + hash(i)) % 1; p.visible = true; p.position.copy(LQ(12, (hash(i * 3) - .5) * 8, 4.1 - ph * 4.1, 1.6 + (hash(i * 5) - .5) * 7)); p.rotation.set(t * 3 + i, t * 2, 0); });
+      for (let j = 0; j < 30; j++) { const ph = (t * .8 + hash(j)) % 1, an = hash(j * 3) * 6.28 + t; pk(j, A.root.position.clone().add(V3(Math.cos(an) * .7, ph * 2.4, Math.sin(an) * .7)), j % 2 ? '#ffb02a' : '#ff5a9a', .05, .7 * (1 - ph)); }
+    }
     // kamera
     if (t < 16.6) { cam.copy(LQ(12, 2.4, 1.8, 2.8)); look.copy(LQ(12, 0, .85, .2)); fov = 56; }
     else if (t < 18.3) { const z = sm(seg(t, TOST, TOST + .3)); cam.copy(LQ(12, 0, 1.9, -1.0 - 1.5 * z)); look.copy(LQ(12, 0, 2.3, -5.44)); fov = 48; }
@@ -87,6 +100,12 @@
     else if (t < SAY - .3) { cam.copy(LQ(12, 2.6, 2.2, 4.8)); look.copy(LQ(12, -.4, 1.2, 1.6)); fov = 58; }
     else if (t < ASH) { cam.copy(hH).add(fH.clone().multiplyScalar(1.9)).add(V3(0, -.35, 0)); look.copy(hH).add(V3(0, -.45, 0)); fov = 52; }
     else { cam.copy(hA).add(fA.clone().multiplyScalar(1.45)).add(V3(0, -.3, 0)); look.copy(hA).add(V3(0, -.4, 0)); fov = 50; }
+    if (t > DZ && t < DZ + 1.5) { const k = Math.floor((t - DZ) / .5), ez = sm(seg((t - DZ) % .5, 0, .16)); const hh = k === 1 ? hA : hH, ff = k === 1 ? fA : fH;
+      cam.copy(hh).add(ff.clone().multiplyScalar(2.6 - 1.5 * ez)).add(V3(0, -.35, 0)); look.copy(hh).add(V3(0, -.42, 0)); fov = 52 - 14 * ez; shk = Math.max(shk, .03);
+      filt += ` saturate(1.6) contrast(1.25) brightness(${[1.0, 1.15, .95][k]})`; if ((t - DZ) % .5 < .06) { fl = .5; fcol = '#fff'; } }
+    if (t > DANCE) { const e = t - DANCE; if (Math.floor(e / 1.6) % 3 === 1 && e < 4.8) { cam.copy(hA).add(V3(Math.sin(-.4), 0, Math.cos(-.4)).multiplyScalar(1.7)).add(V3(0, -.3, 0)); look.copy(hA).add(V3(0, -.45, 0)); fov = 50; }
+      else { const an = .4 + e * .35; cam.copy(LQ(12, Math.sin(an) * 5.4, 2.3, 1.7 + Math.cos(an) * 5.4)); look.copy(LQ(12, 0, 1.0, 1.7)); fov = 60; }
+      filt += ` saturate(1.5) brightness(${1 + .12 * Math.max(0, Math.sin(t * Math.PI * 4))})`; if (e < .2) { fl = .6; fcol = '#ff8ac8'; } }
     if (st67 && t < FART) filt += ` saturate(1.3) hue-rotate(${-25 * sm(seg(t, AUR, AUR + .5))}deg)`;
     if (t > SIG && t < FART) filt += ` grayscale(.85) contrast(1.35)`;
     if (t > TAV && t < TAV + .2) { fl = .7; fcol = '#fff'; }

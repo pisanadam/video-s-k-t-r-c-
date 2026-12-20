@@ -14,5 +14,6 @@
   noise(15.15, .3, .2, 1500, 'bandpass'); kaching(16.85); boom(19.22, false); beat(19.22, 20.8, .6);
   riser(21.0, 2.1); boom(23.14, true); for (let x = 23.2; x < 25.0; x += .13) thud(x + hash(x) * .1);
   fartH(26.61, 1.4, 55, .3);
-  kaching(34.7); harp(72, 34.8); harp(76, 34.95); harp(79, 35.1); harp(84, 35.25); boom(36.2, false);
+  [28.2, 28.7, 29.2].forEach(s => { noise(s - .12, .14, .15, 2500, 'highpass'); tone('sawtooth', 98, s, .45, .14, { fEnd: 70, lp: 900 }); tone('sine', 65, s, .45, .35, { fEnd: 40 }); });
+  kaching(34.7); harp(72, 34.8); harp(76, 34.95); harp(79, 35.1); harp(84, 35.25); beat(36.2, 41.2, .4); boom(41.4, false);
 }

@@ -100,7 +100,7 @@ import * as THREE from 'three';
 const QS = new URLSearchParams(location.search);
 const VID = Math.min(4, Math.max(1, parseInt(QS.get('v') || '1', 10) || 1));
 const CARD = QS.has('card') ? Math.min(5, Math.max(0, parseInt(QS.get('card'), 10) || 0)) : null; // 0 giriş, 1-4 SENARYO, 5 kapanış
-const DUR = CARD === null ? 40.0 : (CARD === 0 ? 3.2 : CARD === 5 ? 4.2 : 2.2);
+const DUR = CARD === null ? 45.0 : (CARD === 0 ? 3.2 : CARD === 5 ? 4.2 : 2.2);
 const RENDER_MODE = QS.has('render');
 if (RENDER_MODE) document.body.classList.add('render');
 const NAMES = ['klasik balon yuvarlama · 150 tl', 'helyum masajı · 300 tl', 'balon havuzu · 750 tl', 'vip dev balon · 5.000 tl'];
@@ -810,9 +810,9 @@ const mdr = mkSet(14); const rug2 = new THREE.Group(); mdr.add(rug2);
   const RT = pixTex(32, 20, g => { g.fillStyle = '#a0102a'; g.fillRect(0, 0, 32, 20); g.fillStyle = '#ffd23a'; g.fillRect(2, 2, 28, 1); g.fillRect(2, 17, 28, 1); g.fillRect(2, 2, 1, 16); g.fillRect(29, 2, 1, 16); g.fillStyle = '#1a3a7a'; for (let k = 0; k < 4; k++) { g.fillRect(6 + k * 6, 7, 3, 6); } });
   const rp = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.8), new THREE.MeshLambertMaterial({ map: RT })); rp.rotation.x = -Math.PI / 2; rp.position.set(0, .012, 1.2); rug2.add(rp); }
 const CAPS2 = [[0.46, 3.11, "ABDULLAH SABAH UYANDI VE İLK SÖZÜ ŞU OLDU:"], [3.13, 4.73, "SİX SEVEN!"], [6.0, 7.15, "OKULDA HOCA SORDU:"], [7.22, 8.57, "\"İKİ ARTI İKİ KAÇ?\""], [9.04, 10.19, "ABDULLAH DEDİ Kİ:"], [10.26, 11.11, "\"ALTMIŞ YEDİ.\""], [11.98, 14.83, "VE TAHTADAKİ BÜTÜN CEVAPLAR ALTMIŞ YEDİ OLDU."], [15.9, 18.25, "KANTİNDE TOST ALTMIŞ YEDİ LİRA OLDU,"], [18.52, 20.47, "ABDULLAH YİNE SİX SEVEN DEDİ."], [21.54, 24.19, "AURASI O KADAR YÜKSELDİ Kİ TAVANI DELDİ."], [25.06, 28.31, "SONRA O KADAR SİGMA OLDU Kİ OSSSSURDU 💨"], [29.78, 30.63, "HOCA DEDİ Kİ:"], [30.9, 34.75, "\"ABDULLAH, SEN İNSAN DEĞİLSİN, ALTMIŞ YEDİ AURA CANAVARISIN!\""]];
-const SIX = 3.13, CLS = 5.4, ASK = 6.0, Q = 7.22, ANS = 10.26, ALL = 11.98, KAN = 15.3, TOST = 16.8, SS2 = 19.22, AUR = 21.0, TAV = 23.14, SIG = 25.06, FART = 26.56, SAY = 29.78, ASH = 34.7, ENDC = 36.2;
+const SIX = 3.13, CLS = 5.4, ASK = 6.0, Q = 7.22, ANS = 10.26, ALL = 11.98, KAN = 15.3, TOST = 16.8, SS2 = 19.22, AUR = 21.0, TAV = 23.14, SIG = 25.06, FART = 26.56, SAY = 29.78, ASH = 34.7, DZ = 28.2, DANCE = 36.2, ENDC = 41.4;
 const FARTS = [FART]; const SB = [];
-const STAMPS2 = [[SIX + .1, 'SIX SEVEN 🤲', '#ffd84a'], [ANS + .15, '67 🔥', '#ff8a2a'], [ALL + .3, 'HER ŞEY 67 📋', '#3bd1ff'], [14.0, 'AURA +6767 🗿', '#c08aff'], [TOST + .8, 'TOST 67₺ 🥪', '#ffd23a'], [SS2 + .1, 'SIX SEVEN 🤲🤲', '#ffd84a'], [22.0, 'AURA ∞ 🗿', '#c08aff'], [TAV + .1, 'TAVAN DELİNDİ 🕳️', '#ff5a5a'], [SIG + .6, 'SİGMA MODU 🗿', '#ffffff'], [FART + .3, 'OSSSSS 💨', '#9ccf5a'], [ASH + 1.0, 'AURA CANAVARI 😎', '#ffd84a']];
+const STAMPS2 = [[SIX + .1, 'SIX SEVEN 🤲', '#ffd84a'], [ANS + .15, '67 🔥', '#ff8a2a'], [ALL + .3, 'HER ŞEY 67 📋', '#3bd1ff'], [14.0, 'AURA +6767 🗿', '#c08aff'], [TOST + .8, 'TOST 67₺ 🥪', '#ffd23a'], [SS2 + .1, 'SIX SEVEN 🤲🤲', '#ffd84a'], [22.0, 'AURA ∞ 🗿', '#c08aff'], [TAV + .1, 'TAVAN DELİNDİ 🕳️', '#ff5a5a'], [SIG + .6, 'SİGMA MODU 🗿', '#ffffff'], [FART + .3, 'OSSSSS 💨', '#9ccf5a'], [ASH + 1.0, 'AURA CANAVARI 😎', '#ffd84a'], [DANCE + .2, 'BOLLYWOOD 💃🕺', '#ff8ac8'], [DANCE + 2.6, '67 DANSI 🤲', '#ffd84a']];
 const bt67 = (lines, fs, col) => new THREE.MeshBasicMaterial({ map: pixTex(640, 224, g => { g.fillStyle = '#24463a'; g.fillRect(0, 0, 640, 224); g.font = `900 ${fs}px "DejaVu Sans",sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; lines.forEach((l, i) => { g.fillStyle = l[1] || col; g.fillText(l[0], l[2] || 320, l[3] || (224 / (lines.length + 1)) * (i + 1)); }); }, true) });
 const brd67 = [plane(clG, bt67([['2 + 2 = ?']], 96, '#f4f4f4'), 6.2, 2.2, 0, 2.2, -5.35), plane(clG, bt67([['2 + 2 = 67', '#ffd84a']], 96, '#f4f4f4'), 6.2, 2.2, 0, 2.2, -5.35),
   plane(clG, bt67([['5 × 3 = 67', '#ffd84a', 170, 56], ['10 − 4 = 67', '#ffd84a', 470, 56], ['1 + 1 = 67', '#ff8a2a', 170, 112], ['TÜRKİYE = 67', '#ff8a2a', 470, 112], ['π = 67', '#3bd1ff', 170, 168], ['ADIN NE? 67', '#3bd1ff', 470, 168]], 40, '#fff'), 6.2, 2.2, 0, 2.2, -5.35)];
@@ -913,7 +913,20 @@ function renderAt(t) {
     if (t > TAV && t < TAV + .5) shk = Math.max(shk, .12);
     if (t > FART && t < FART + .6) shk = Math.max(shk, .14);
     const H = hoca; const hv = t > FART + 1.5; let hH = hA, fH = fA;
-    if (hv) { place(H, 12, -1.9, 0, 2.9, 2.29); if (t < SAY) { H.face('scared'); nose(H); } else { talk(H, SAY, 34.5, 'happy'); H.armR.rotation.set(-1.6 - (Math.floor(t * 6) % 2) * .3, 0, 0); } H.root.updateMatrixWorld(true); hH = H2(H); fH = fw(H); }
+    if (hv) { place(H, 12, -1.9, 0, 2.9, 2.29); if (t < SAY) { H.face(t > DZ && t < DZ + 1.5 ? 'shock' : 'scared'); nose(H); } else { talk(H, SAY, 34.5, 'happy'); H.armR.rotation.set(-1.6 - (Math.floor(t * 6) % 2) * .3, 0, 0); } H.root.updateMatrixWorld(true); hH = H2(H); fH = fw(H); }
+
+    if (t > DANCE) { const e = t - DANCE, m = Math.floor(e / 1.6) % 3, s = Math.sin(t * Math.PI * 4), w = Math.sin(t * Math.PI * 2);
+      const bol = (aL, aR, hd, lL, lR, root, k) => { const s2 = Math.sin(t * Math.PI * 4 + k);
+        if (m === 0) { aR.rotation.set(-2.9, s2 * .9, -.2); aL.rotation.set(-.6, -s2 * .9, .4); root.rotation.z = w * .08; lL.rotation.x = Math.max(0, s2) * .5; }
+        else if (m === 1) { aL.rotation.set(-1.3, 0, .5 + .3 * s2); aR.rotation.set(-1.3, 0, -.5 - .3 * s2); root.position.y += Math.abs(s2) * .08; lL.rotation.x = s2 * .3; lR.rotation.x = -s2 * .3; }
+        else { aL.rotation.set(-.2, 0, 1.3 + .2 * s2); aR.rotation.set(-.2, 0, -1.3 - .2 * s2); root.rotation.y += (e % 1.6) * 3.9; lR.rotation.x = Math.max(0, -s2) * .5; }
+        hd.rotation.z = .18 * Math.sin(t * Math.PI * 4 + k + 1); root.position.x += w * .12; };
+      A.root.position.y = 0; A.root.rotation.y = -.4; A.root.rotation.z = 0; A.face('happy'); bol(A.armL, A.armR, A.head, A.legL, A.legR, A.root, 0);
+      H.face('happy'); H.root.rotation.y = .8; bol(H.armL, H.armR, H.head, H.legL, H.legR, H.root, 1);
+      [[-1.0, 3.3], [1.2, 3.4], [2.4, 1.6], [-2.2, .4], [1.6, -.2]].forEach(([x, z], i) => { const g = stud[i]; const u = putS(g, LQ(12, x, 0, z), Math.atan2(-x, 6 - z)); u.mo.scale.set(u.ms.x, u.ms.y * 3, u.ms.z); bol(u.aL, u.aR, u.hd, u.lL, u.lR, g, i * .7 + 2); });
+      cnf.forEach((p, i) => { const ph = (t * .25 + hash(i)) % 1; p.visible = true; p.position.copy(LQ(12, (hash(i * 3) - .5) * 8, 4.1 - ph * 4.1, 1.6 + (hash(i * 5) - .5) * 7)); p.rotation.set(t * 3 + i, t * 2, 0); });
+      for (let j = 0; j < 30; j++) { const ph = (t * .8 + hash(j)) % 1, an = hash(j * 3) * 6.28 + t; pk(j, A.root.position.clone().add(V3(Math.cos(an) * .7, ph * 2.4, Math.sin(an) * .7)), j % 2 ? '#ffb02a' : '#ff5a9a', .05, .7 * (1 - ph)); }
+    }
     // kamera
     if (t < 16.6) { cam.copy(LQ(12, 2.4, 1.8, 2.8)); look.copy(LQ(12, 0, .85, .2)); fov = 56; }
     else if (t < 18.3) { const z = sm(seg(t, TOST, TOST + .3)); cam.copy(LQ(12, 0, 1.9, -1.0 - 1.5 * z)); look.copy(LQ(12, 0, 2.3, -5.44)); fov = 48; }
@@ -923,6 +936,12 @@ function renderAt(t) {
     else if (t < SAY - .3) { cam.copy(LQ(12, 2.6, 2.2, 4.8)); look.copy(LQ(12, -.4, 1.2, 1.6)); fov = 58; }
     else if (t < ASH) { cam.copy(hH).add(fH.clone().multiplyScalar(1.9)).add(V3(0, -.35, 0)); look.copy(hH).add(V3(0, -.45, 0)); fov = 52; }
     else { cam.copy(hA).add(fA.clone().multiplyScalar(1.45)).add(V3(0, -.3, 0)); look.copy(hA).add(V3(0, -.4, 0)); fov = 50; }
+    if (t > DZ && t < DZ + 1.5) { const k = Math.floor((t - DZ) / .5), ez = sm(seg((t - DZ) % .5, 0, .16)); const hh = k === 1 ? hA : hH, ff = k === 1 ? fA : fH;
+      cam.copy(hh).add(ff.clone().multiplyScalar(2.6 - 1.5 * ez)).add(V3(0, -.35, 0)); look.copy(hh).add(V3(0, -.42, 0)); fov = 52 - 14 * ez; shk = Math.max(shk, .03);
+      filt += ` saturate(1.6) contrast(1.25) brightness(${[1.0, 1.15, .95][k]})`; if ((t - DZ) % .5 < .06) { fl = .5; fcol = '#fff'; } }
+    if (t > DANCE) { const e = t - DANCE; if (Math.floor(e / 1.6) % 3 === 1 && e < 4.8) { cam.copy(hA).add(V3(Math.sin(-.4), 0, Math.cos(-.4)).multiplyScalar(1.7)).add(V3(0, -.3, 0)); look.copy(hA).add(V3(0, -.45, 0)); fov = 50; }
+      else { const an = .4 + e * .35; cam.copy(LQ(12, Math.sin(an) * 5.4, 2.3, 1.7 + Math.cos(an) * 5.4)); look.copy(LQ(12, 0, 1.0, 1.7)); fov = 60; }
+      filt += ` saturate(1.5) brightness(${1 + .12 * Math.max(0, Math.sin(t * Math.PI * 4))})`; if (e < .2) { fl = .6; fcol = '#ff8ac8'; } }
     if (st67 && t < FART) filt += ` saturate(1.3) hue-rotate(${-25 * sm(seg(t, AUR, AUR + .5))}deg)`;
     if (t > SIG && t < FART) filt += ` grayscale(.85) contrast(1.35)`;
     if (t > TAV && t < TAV + .2) { fl = .7; fcol = '#fff'; }
@@ -942,7 +961,7 @@ function renderAt(t) {
   const s2 = shake(t, 1.2); el.stamp.style.transform = `translate(${s2.x}cqw, calc(-50% + ${s2.y}cqw)) scale(${1 + .7 * (1 - easeOutBack(sk))}) rotate(-4deg)`;
   if (t < 1.9) { setHTML(el.title, 'ABDULLAH SİGMA AURA EDİT<br>SIX SEVEN 67 🤲🔥'); setHTML(el.small, ''); el.title.style.fontSize = '4.6cqw'; el.title.style.top = '22%'; el.title.style.color = '#ff6b8a'; el.title.style.opacity = seg(t, .05, .3) * (1 - seg(t, 1.6, 1.9)); el.small.style.opacity = 0; }
   else if (t < ENDC) { el.title.style.opacity = 0; el.small.style.opacity = 0; }
-  else { setHTML(el.title, '67 DİYEN ARKADAŞINA<br>GÖNDER 🤲🗿'); setHTML(el.small, '2+2: 67 · tost: 67₺ · aura: ∞ · tavan: yok · osuruk: 1'); el.title.style.fontSize = '4.4cqw'; el.title.style.top = '40%'; el.small.style.top = '72%'; el.small.style.fontSize = PORT ? '4cqw' : '2.4cqw'; el.title.style.color = '#ffd84a'; el.title.style.opacity = seg(t, ENDC + .1, ENDC + .5); el.small.style.opacity = seg(t, ENDC + .6, ENDC + 1.0); }
+  else { setHTML(el.title, '67 DİYEN ARKADAŞINA<br>GÖNDER 🤲🗿'); setHTML(el.small, '2+2: 67 · tost: 67₺ · aura: ∞ · tavan: yok · osuruk: 1 · dans: bollywood 💃'); el.title.style.fontSize = '4.4cqw'; el.title.style.top = '40%'; el.small.style.top = '72%'; el.small.style.fontSize = PORT ? '4cqw' : '2.4cqw'; el.title.style.color = '#ffd84a'; el.title.style.opacity = seg(t, ENDC + .1, ENDC + .5); el.small.style.opacity = seg(t, ENDC + .6, ENDC + 1.0); }
   if (t < .25) { fl = 1 - t / .25; fcol = '#000'; }
   FARTS.forEach(F => { if (t > F && t < F + .3) { fl = Math.max(fl, .45 * (1 - (t - F) / .3)); fcol = '#c8ffb0'; } });
   SB.forEach(B => { if (t > B && t < B + .15) { fl = Math.max(fl, .5 * (1 - (t - B) / .15)); fcol = '#fff'; } });
@@ -1037,7 +1056,8 @@ function buildAudio(ac, T) {
   noise(15.15, .3, .2, 1500, 'bandpass'); kaching(16.85); boom(19.22, false); beat(19.22, 20.8, .6);
   riser(21.0, 2.1); boom(23.14, true); for (let x = 23.2; x < 25.0; x += .13) thud(x + hash(x) * .1);
   fartH(26.61, 1.4, 55, .3);
-  kaching(34.7); harp(72, 34.8); harp(76, 34.95); harp(79, 35.1); harp(84, 35.25); boom(36.2, false);
+  [28.2, 28.7, 29.2].forEach(s => { noise(s - .12, .14, .15, 2500, 'highpass'); tone('sawtooth', 98, s, .45, .14, { fEnd: 70, lp: 900 }); tone('sine', 65, s, .45, .35, { fEnd: 40 }); });
+  kaching(34.7); harp(72, 34.8); harp(76, 34.95); harp(79, 35.1); harp(84, 35.25); beat(36.2, 41.2, .4); boom(41.4, false);
 }
 
 
