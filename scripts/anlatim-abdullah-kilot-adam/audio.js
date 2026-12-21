@@ -1,0 +1,23 @@
+  const beat = (a, b, v) => { for (let x = a; x < b; x += .5) { tone('sine', 150, x, .3, .3 * v, { fEnd: 45 }); noise(x + .25, .04, .06 * v, 7000, 'highpass'); } };
+  const fartH = (s, d, f, v) => { tone('sawtooth', f, s, d, v * .6, { fEnd: f * .7, lp: 700 }); noise(s, d, v * .4, 260, 'bandpass'); for (let x = 0; x < d; x += .07) tone('square', f * (1 + hash(s + x) * .3), s + x, .06, v * .12, { lp: 400 }); };
+  const thud = s => { tone('sine', 110, s, .3, .6, { fEnd: 40 }); noise(s, .12, .35, 400); };
+  const crowdS = (a, b, v) => { for (let x = a; x < b; x += .4) noise(x, .6, v, 700 + hash(x) * 300, 'bandpass'); };
+  const roarS = (s, d) => { for (let x = 0; x < d; x += .2) noise(s + x, .5, .25 * (1 - x / d * .6), 900 + hash(s + x) * 600, 'bandpass'); };
+  const whis = (s, d = .5) => tone('square', 2900, s, d, .05, { vib: 30, lp: 6000 });
+  const kik = s => { tone('sine', 180, s, .12, .5, { fEnd: 60 }); noise(s, .05, .3, 2000); };
+  const motor = (a, b, f, v) => { for (let x = a; x < b; x += .1) tone('sawtooth', f + hash(x) * 6, x, .12, v, { lp: 500 }); };
+  const zap = s => { for (let x = 0; x < .25; x += .03) tone('square', 900 + hash(s + x) * 1500, s + x, .03, .06, { lp: 5000 }); noise(s, .25, .12, 3000, 'highpass'); };
+  tone('sine', 300, 2.9, .3, .06, { fEnd: 700 }); harp(72, 3.0); harp(79, 3.15);
+  for (let k = 0; k < 10; k++) tone('triangle', 600 + k * 120, 4.3 + k * .07, .1, .04); boom(4.9, false);
+  for (let x = 6.4; x < 7.2; x += .1) noise(x, .1, .03, 2000, 'bandpass');
+  harp(72, 9.4); harp(76, 9.55); harp(79, 9.7); harp(84, 9.85); tone('square', 523, 9.5, .25, .04); tone('square', 659, 9.75, .4, .04);
+  steps(10.9, 12.1, .15, .5); tone('sine', 900, 12.6, .25, .05, { fEnd: 700 }); tone('sine', 1000, 13.0, .3, .05, { fEnd: 650 });
+  riser(14.6, 1.1); tone('sine', 300, 15.7, .4, .06, { fEnd: 900 });
+  for (let x = 18.3; x < 19.3; x += .16) tone('square', 220 + (x * 10 % 3) * 40, x, .1, .03);
+  for (let x = 21.0; x < 23.2; x += .05) noise(x, .06, .04, 400 + (x - 21) * 300, 'lowpass');
+  boom(23.3, true); for (let x = 23.3; x < 31.0; x += .25) noise(x, .3, .05, 800, 'lowpass');
+  tone('sine', 1000, 26.8, .3, .05, { fEnd: 1400 }); harp(84, 27.0); harp(88, 27.15);
+  for (let x = 30.5; x < 32.4; x += .09) noise(x, .04, .06, 3000, 'highpass');
+  steps(32.5, 33.7, .25, .5);
+  kaching(38.35); boom(39.8, false);
+}
