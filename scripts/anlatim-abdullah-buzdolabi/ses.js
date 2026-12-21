@@ -1,0 +1,5 @@
+  for (let x = .3; x < 2; x += .25) tone('triangle', 500 - x * 60, x, .15, .03); tone('sine', 220, 2.4, .4, .06, { fEnd: 330 }); steps(2.6, 3.6, .2, .4); thud(4.4); harp(76, 4.6); harp(81, 4.75);
+  tone('square', 520, 6.0, .12, .03); tone('square', 620, 6.2, .12, .03); for (let k = 0; k < 4; k++) kaching(8.4 + k * .25); for (let x = 9.5; x < 11.4; x += .25) noise(x, .06, .12, 1800, 'bandpass');
+  for (let x = 11.7; x < 14.4; x += .5) { kik(x); noise(x + .25, .05, .1, 7000, 'highpass'); tone('sawtooth', [110, 131, 147, 98][Math.round(x * 2) % 4], x + .12, .2, .06, { lp: 900 }); tone('square', [440, 523, 587, 659][Math.round(x * 2) % 4], x + .25, .15, .03); }
+  for (let x = 14.7; x < 16.1; x += .3) noise(x, .1, .06, 900, 'bandpass'); tone('sawtooth', 70, 16.3, 1.6, .12, { fEnd: 50, lp: 300 }); riser(17.0, 1.1);
+  for (let k = 0; k < 14; k++) tone('sine', 1800 + hash(k) * 1400, 20.95 + k * .05, .12, .04); riser(22.6, 1.2); boom(24.5, true); noise(24.6, .5, .2, 700); for (let x = 25.8; x < 27; x += .08) noise(x, .06, .1, 300, 'lowpass'); boom(27.2, false); steps(27.4, 30.6, .19, .7); thud(30.7); kaching(ASH1); boom(ASH1 + 1.45, false);
