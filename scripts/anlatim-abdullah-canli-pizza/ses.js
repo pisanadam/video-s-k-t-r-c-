@@ -1,0 +1,7 @@
+  for (let x = .3; x < 2.3; x += .3) noise(x, .1, .1, 700, 'bandpass'); harp(76, 2.4); for (let x = 2.9; x < 4.4; x += .12) noise(x, .1, .05, 500 + hash(x) * 700, 'bandpass'); tone('sine', 330, 3.3, .5, .07, { fEnd: 520 });
+  tone('square', 700, 4.55, .08, .05); tone('square', 900, 4.7, .08, .05); boom(5.9, true); roarS(5.95, .8); for (let x = 7.0; x < 8.6; x += .35) thud(x);
+  for (let k = 0; k < 5; k++) { tone('sine', 900, 8.7 + k * .2, .28, .08, { fEnd: 400 }); noise(9.02 + k * .2, .08, .2, 1500, 'bandpass'); } tone('sine', 250, 10.05, .55, .12, { fEnd: 700, vib: 20 }); tone('sine', 180, 10.6, .4, .1, { fEnd: 90, vib: 25 }); crowdS(10.6, 12, .05);
+  steps(12.0, 13, .17, .6); thud(13.0); riser(14.0, 1.35); tone('sine', 300, 15.5, 1.6, .1, { fEnd: 1500 }); noise(18.0, 1.1, .16, 900, 'bandpass'); noise(19.15, 1.3, .16, 1300, 'bandpass'); tone('sine', 500, 18, 2.5, .05, { fEnd: 1400 });
+  for (let k = 0; k < 5; k++) tone('sine', 700 + k * 130, 20.5 + k * .2, .5, .03); tone('sine', 1200, 20.9, .75, .06, { fEnd: 300 }); thud(21.68); noise(21.68, .5, .3, 700, 'bandpass'); boom(21.7, true); tone('sine', 200, 22.1, .5, .07, { fEnd: 120 });
+  harp(72, 23.2); harp(76, 23.4); harp(79, 23.6); harp(84, 23.8); harp(88, 24.6); harp(84, 25.2); crowdS(23.6, 25.8, .04); for (let x = 26.6; x < 27.1; x += .1) noise(x, .07, .12, 2500, 'bandpass'); for (let x = 27.4; x < 28.4; x += .25) noise(x, .1, .2, 1100, 'bandpass'); steps(28.5, 29.1, .16, .6);
+  kaching(ASH1); boom(ASH1 + 1.45, false);
