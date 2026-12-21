@@ -1,0 +1,18 @@
+const STAMPS2 = [[2.1, 'GÖLGE YOK?! 😳', '#ffffff'], [3.5, 'KOPTU 🌑', '#c8a8ff'], [5.4, 'KAÇTI 🏃', '#ffd84a'], [7.0, 'DUR LAN! 😡', '#ff8a4a'], [8.9, 'DANS 🐈💃', '#ff8ac8'], [10.8, 'BEDAVA OTOBÜS 🚌', '#ffd84a'], [12.0, 'TIRMANDI 🌳', '#9ccf5a'], [FART + .3, 'OSSSSS 💨', '#9ccf5a'], [18.3, 'O NE KOKU 🤢', '#ffffff'], [19.7, 'YEMYEŞİL 🟢', '#7aff5a'], [21.2, 'PAT! 💥', '#ff5a5a'], [22.8, 'BANTLADI 🩹', '#7ad8ff'], [24.8, 'TERS OLDU 🙃', '#ffd84a'], [26.9, 'AMUDA GÖLGE 🤸', '#c8a8ff'], [ASH + 1, 'GÖLGE GİBİ 😎', '#c8a8ff']];
+const yoP = (x, y, z) => LQ(26, x, y, z);
+const yo = gG(); yo.position.copy(yoP(0, 0, 0)); bx(yo, '#c89058', 9, .1, 9, 0, -.05, 0); for (let i = -4; i < 5; i++) bx(yo, '#a87440', .04, .02, 9, i, .01, 0); bx(yo, '#a8c8f0', 9, 4.4, .1, 0, 2.2, -3.6); bx(yo, '#98b8e4', .1, 4.4, 9, -4.5, 2.2, 0); bx(yo, '#98b8e4', .1, 4.4, 9, 4.5, 2.2, 0);
+bx(yo, '#ffffff', 1.9, 1.5, .06, .6, 2.6, -3.54); bx(yo, oM('#fff0a0'), 1.7, 1.3, .08, .6, 2.6, -3.53); bx(yo, '#ffffff', .06, 1.3, .1, .6, 2.6, -3.52); bx(yo, '#ff8a5a', .5, 1.9, .1, -.6, 2.5, -3.48); bx(yo, '#ff8a5a', .5, 1.9, .1, 1.8, 2.5, -3.48);
+bx(yo, '#7a4a20', 1.8, .4, 3, -2.7, .3, -1.9); bx(yo, '#ffffff', 1.7, .25, 2.9, -2.7, .6, -1.9); bx(yo, '#7a4a20', 1.8, 1.4, .14, -2.7, .7, -3.45); bx(yo, '#ffffff', 1, .18, .5, -2.7, .8, -2.95); const yrg = bx(yo, '#3a6ae0', 1.76, .16, 2, -2.7, .8, -1.4);
+bx(yo, '#3a2a1a', 1.3, 2.7, .06, 3.2, 1.35, -3.53); bx(yo, oM('#8fd8ff'), 1.1, 2.5, .08, 3.2, 1.3, -3.52); bx(yo, '#5cbf3a', 1.1, .5, .1, 3.2, .3, -3.51); const ykp = gG(3.75, 0, -3.45, yo); bx(ykp, '#8a5a2a', 1.1, 2.5, .08, -.55, 1.3, 0); sp(ykp, '#ffd84a', .06, -1, 1.2, .08);
+// gölge
+const gm = new THREE.MeshBasicMaterial({ color: '#15101f' }); const gz = [oM('#ffffff'), oM('#111111')];
+const glg = gG(); const gI = gG(0, 0, 0, glg); const gH = gG(0, 1.5, 0, gI); bx(gI, gm, .5, .76, .06, 0, 1.12, 0); bx(gH, gm, .5, .5, .06, 0, .25, 0);
+const gGz = [-.12, .12].map(x => { const k = gG(x, .28, .04, gH); bx(k, gz[0], .13, .13, .02, 0, 0, 0); bx(k, gz[1], .06, .07, .03, 0, -.01, .005); return k; }), gAg = bx(gH, gz[0], .22, .05, .02, 0, .1, .04), gX = gG(0, .28, .05, gH); [-.12, .12].forEach(x => { bx(gX, gz[0], .2, .045, .02, x, 0, 0).rotation.z = .78; bx(gX, gz[0], .2, .045, .02, x, 0, 0).rotation.z = -.78; });
+const gK = (x, y, h, w) => { const g = gG(x, y, 0, gI); bx(g, gm, w, h, .06, 0, -h / 2 + .08, 0); return g; }; const gL = gK(-.36, 1.4, .8, .2), gR = gK(.36, 1.4, .8, .2), gbL = gK(-.13, .75, .82, .23), gbR = gK(.13, .75, .82, .23);
+const glT = [-1, 1].map(s => bx(glg, oM('#cfeaff', .85), .34, .02, .14, s * .16, .04, 0));
+// otobüs
+const gob = gG(); { const Y = '#ffc21a'; bx(gob, Y, 6, .95, 2.1, 0, .95, 0); bx(gob, Y, 6, .3, 2.1, 0, 2.75, 0); [-2.95, -1.5, 0, 1.5, 2.95].forEach(x => [-1, 1].forEach(z => bx(gob, Y, .14, 1.4, .1, x, 2, z))); bx(gob, '#222222', 6.05, .12, 2.14, 0, 1.0, 0); bx(gob, oM('#8fd8ff', .3), 5.8, 1.2, .02, 0, 2, 1.0); bx(gob, '#ff5a3a', .1, .3, 1.8, 3.02, .75, 0); [-.7, .7].forEach(z => bx(gob, oM('#fffbd0'), .08, .22, .3, 3.04, 1.1, z)); }
+const gTk = [[-1.9, -1], [1.9, -1], [-1.9, 1], [1.9, 1]].map(([x, z]) => { const w = gG(x, .45, z, gob); cy(w, '#1a1a1a', .45, .45, .25, 0, 0, 0, 16).rotation.x = Math.PI / 2; bx(w, '#bbbbbb', .4, .12, .3, 0, 0, 0); return w; });
+{ const m = plane(gob, txM('OTOBÜS', 256, 64, '#ffc21a', '#222', 44), 2, .5, 0, .72, -1.07, Math.PI); }
+const bnt = gG(); cy(bnt, '#cfeaff', .2, .2, .12, 0, 0, 0, 18).rotation.x = Math.PI / 2; cy(bnt, '#ffffff', .1, .1, .14, 0, 0, 0, 14).rotation.x = Math.PI / 2;
+const gBu = gG(9, 0, -7, mah); bx(gBu, '#2f8a35', .1, .1, .1, 0, -5, 0);
