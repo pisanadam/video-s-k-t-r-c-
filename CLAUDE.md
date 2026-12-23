@@ -17,3 +17,8 @@ Kaynak: `scripts/film-abdullah-futbol-4k/`
 - Önce 640 genişlikte bütün film kontrol edilir, sonra 4K render alınır (yaklaşık 30 dakika).
 - Dosya 100 MB altında kalmalı (GitHub sınırı).
 - Hikâye kuralları aynı: Abdullah osurur ("OSSSSURDU"), biri "Abdullah, sen insan değilsin, ...!" der, sonunda gözlük ve phonk.
+
+Yeni sinematik filmler için ortak motor: `scripts/sinema-motoru/`
+- `cekirdek.html` + `<film>/dunya.js` + `<film>/sahne.js` + `<film>/film.json`; `python3 kur.py <film>` hepsini `<film>/b.html` yapar.
+- `muzik.py`: ortak ses kütüphanesi, `<film>/ses.py <anlatım.wav>` ile kullanılır. `hepsi.sh <film>`: 4K kareler. `kodla.sh <film> <çıktı> <bit hızı>`: mp4.
+- Örnekler: `dz` (köpekbalığı), `kv` (kovboy).

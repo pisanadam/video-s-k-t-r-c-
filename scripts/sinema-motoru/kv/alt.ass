@@ -1,0 +1,38 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 3840
+PlayResY: 2160
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Alt,Inter Display,104,&H00F4F4F4,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,2,0,1,0,0,5,60,60,0,1
+Style: Baslik,Inter Display,250,&H00FFFFFF,&H00FFFFFF,&H64000000,&H00000000,-1,0,0,0,100,100,60,0,1,0,0,5,0,0,0,1
+Style: Kucuk,Inter Display,80,&H00D8E6F0,&H00FFFFFF,&H64000000,&H00000000,0,0,0,0,100,100,34,0,1,0,0,5,0,0,0,1
+Style: Os,Inter Display,150,&H004AE89C,&H00FFFFFF,&H00000000,&H00000000,-1,0,0,0,100,100,12,0,1,0,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.00,0:00:01.90,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}Gün batımı.
+Dialogue: 0,0:00:02.20,0:00:03.25,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}Kasabada çıt yok.
+Dialogue: 0,0:00:05.40,0:00:07.00,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}Kovboy Abdullah,
+Dialogue: 0,0:00:08.30,0:00:10.90,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}en azılı haydut Kara Bıyık'la karşı karşıya.
+Dialogue: 0,0:00:11.40,0:00:13.10,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}Kural basit: bir tabak fasulye,
+Dialogue: 0,0:00:13.20,0:00:15.10,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}üç saniye, tek atış.
+Dialogue: 0,0:00:15.90,0:00:18.30,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}Abdullah fasulyeyi tek lokmada yuttu.
+Dialogue: 0,0:00:19.40,0:00:20.90,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}Rüzgâr bile durdu.
+Dialogue: 0,0:00:22.00,0:00:22.80,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}Üç!
+Dialogue: 0,0:00:23.30,0:00:24.10,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}İki!
+Dialogue: 0,0:00:24.60,0:00:25.40,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}Bir!
+Dialogue: 0,0:00:25.90,0:00:27.40,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}Abdullah arkasını döndü...
+Dialogue: 0,0:00:30.20,0:00:31.80,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}Haydudun şapkası uçtu,
+Dialogue: 0,0:00:32.20,0:00:33.40,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}bıyığı uçtu,
+Dialogue: 0,0:00:33.90,0:00:35.70,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}sonra bütün kasaba uçtu!
+Dialogue: 0,0:00:37.40,0:00:38.90,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}Haydut teslim oldu.
+Dialogue: 0,0:00:39.40,0:00:40.30,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}Şerif dedi ki:
+Dialogue: 0,0:00:40.38,0:00:43.95,Alt,,0,0,0,,{\pos(1920,2022)\fad(120,120)}“Abdullah, sen insan değilsin, osuruklu kovboysun!”
+Dialogue: 1,0:00:03.20,0:00:04.95,Baslik,,0,0,0,,{\pos(1950,640)\fad(400,200)\bord9\3c&H081428&\blur6\t(0,1800,\fsp78)}SON FASULYE
+Dialogue: 1,0:00:03.40,0:00:04.95,Kucuk,,0,0,0,,{\pos(1937,2022)\fad(400,200)}BİR ABDULLAH FİLMİ
+Dialogue: 1,0:00:27.60,0:00:29.60,Os,,0,0,0,,{\pos(1920,2022)\fad(40,250)\fscx60\fscy60\t(0,160,\fscx112\fscy112)\t(160,300,\fscx100\fscy100)}...ve OSSSSURDU!
+Dialogue: 1,0:00:45.40,0:00:48.70,Kucuk,,0,0,0,,{\pos(1937,2022)\fad(500,500)}KOVBOY ARKADAŞINA GÖNDER
