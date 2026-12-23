@@ -20,7 +20,7 @@ for i,(f,a,b,t,s) in enumerate(N):
         d(0,t,fz-.02,'Alt',r'{\pos(810,1660)\fad(80,60)}'+bas+' ...'); d(2,fz,min(fz+2.1,N[i+1][3]-.02),'Os',r'{\pos(810,1640)\fad(30,260)\fs%d\fscx50\fscy50\t(0,150,\fscx114\fscy114)\t(150,300,\fscx100\fscy100)}'%(205 if len(m[0])<12 else 170)+m[0]); continue
     d(0,t,e,'Alt',r'{\pos(810,1660)\fad(80,80)}'+s)
 # film adi (sahaya cikis) + tekrar + son
-d(1,8.35,10.05,'Baslik',r'{\pos(817,400)\fad(260,180)\blur2\fs205\t(0,1700,\fsp20)}ABDULLAH\NFABRİKASPOR'); d(1,8.5,10.05,'Kucuk',r'{\pos(816,690)\fad(260,180)}BİR ABDULLAH FİLMİ')
+d(1,8.35,10.05,'Baslik',r'{\pos(817,300)\fad(260,180)\blur2\fs205\t(0,1700,\fsp20)}ABDULLAH\NFABRİKASPOR'); d(1,8.5,10.05,'Kucuk',r'{\pos(816,545)\fad(260,180)}BİR ABDULLAH FİLMİ')
 d(1,35.05,38.15,'Tekrar',r'{\pos(110,190)\fad(80,80)}TEKRAR')
 d(1,166.2,DUR-.45,'Kucuk',r'{\pos(816,1810)\fad(400,400)\fs84}TAKIM ARKADAŞINA GÖNDER')
 open('fm/alt.ass','w').write(H+'\n'.join(L)+'\n'); print('\n'.join(L))
