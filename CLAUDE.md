@@ -22,3 +22,8 @@ Yeni sinematik filmler için ortak motor: `scripts/sinema-motoru/`
 - `cekirdek.html` + `<film>/dunya.js` + `<film>/sahne.js` + `<film>/film.json`; `python3 kur.py <film>` hepsini `<film>/b.html` yapar.
 - `muzik.py`: ortak ses kütüphanesi, `<film>/ses.py <anlatım.wav>` ile kullanılır. `hepsi.sh <film>`: 4K kareler. `kodla.sh <film> <çıktı> <bit hızı>`: mp4.
 - Örnekler: `dz` (köpekbalığı), `kv` (kovboy).
+
+Dikey 3:4 sinematik Shorts (aynı motor):
+- `film.json` içinde `"oran": 0.75`; `"ortak": 1` ortak yardımcıları (`ortak.js`), `"saha": 1` futbol stadyumunu ekler. `"kaynak": "dz"` + `dik.js` yatay bir filmi dikey kadraja çevirir.
+- Görüntü 1620x2160, siyah şerit yok; altyazı görüntünün üstünde (`dikalt.py`), ses `dikses.py <film>`, çizim + mp4 `hepsi3.sh <film>...` (30 saniyelik film yaklaşık 11 dakika).
+- Örnekler: `fk` (penaltı), `jn` (Jenny Mod), `gh` (müze), `bk` (67 basketbol), `dz3`, `kv3`.
