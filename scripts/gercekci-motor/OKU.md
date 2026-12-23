@@ -1,0 +1,12 @@
+# Gerçekçi sinema motoru
+
+Three.js 0.160.0 ile gerçekçi insanlar, gölgelendirme (SSAO), gerçek ölçülü kale ve stadyum.
+
+- `kur.py <film>`: `cekirdek.html` + `degis.json` + `boru.py` + `ins/oyuncu.js` + `ortak2.js` + `stad.js` + `set.js` + `<film>/dunya.js` + `<film>/sahne.js` → `<film>/b.html`
+- `bak.sh <film> <genişlik> <sütun> <çıktı.jpg> <saniyeler>`: deneme kareleri. `ciz.sh <film> <genişlik> <işlem>`: bütün kareler (`<film>/k`), kaldığı yerden devam eder.
+- `<film>/ses.py`: müzik, efekt, tribün ve anlatım miksi (`<film>/s/NN.wav` anlatım parçaları ve `../snd` ister). `<film>/alt.py`: altyazı.
+- Oyuncu: `oyuncu(t, {...})`, hareketler `at yuru kos vur dal dus otur comel egil karin burun bel cap dans sevin`, yüz `face('happy', 0..1)`.
+- `insan.js` ve `img.js` hazır pişmiş veridir. Yeniden pişirmek için `ins/firin.py` ve `resim.py` (MakeHuman veri paketleri gerekir).
+- `node_modules/three` bu klasörde beklenir.
+
+İnsan modelleri ve dokular MakeHuman topluluğunun CC0 verisinden üretildi. Formalar, reklamlar ve armalar baştan çizildi.

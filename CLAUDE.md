@@ -28,5 +28,10 @@ Dikey 3:4 sinematik Shorts (aynı motor):
 - Görüntü 1620x2160, siyah şerit yok; altyazı görüntünün üstünde (`dikalt.py`), ses `dikses.py <film>`, çizim + mp4 `hepsi3.sh <film>...` (30 saniyelik film yaklaşık 11 dakika).
 - Örnekler: `fk` (penaltı), `jn` (Jenny Mod), `gh` (müze), `bk` (67 basketbol), `dz3`, `kv3`.
 
+En gerçekçi sinematik (gerçek insan görünümlü oyuncular): `scripts/gercekci-motor/` (`OKU.md` anlatır).
+- Kullanıcı "daha gerçekçi" isterse bu motor kullanılır. Örnek film: `fm` (Abdullah Fabrikaspor - Fenerbahçe, 176 saniye, 3:4).
+- 1296x1728 çizilir, 1620x2160'a büyütülür; 4 işlemle saniyede yaklaşık 1 kare.
+- Yüzler gerçek futbolculara benzetilmez, kulüp arması ve ayakkabı markası konmaz.
+
 ## Kullanıcının kendi bilgisayarında çizim
 `bilgisayarda/`: Windows için. `BASLAT.bat` ya da `node ciz.cjs [ad ...]` 3:4 videoları ekran kartıyla çizer (`ses/` hazır sesler, `<ad>-3x4.html` kaynak, çıktı `cikti/`). Bitenleri atlar. `scripts/dik3x4.py <ad>` yatay bir html'den `<ad>-3x4.html` yapar; yeni video eklerken sesini `bilgisayarda/ses/<ad>.m4a` olarak koy.

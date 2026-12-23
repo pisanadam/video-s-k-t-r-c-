@@ -1,0 +1,18 @@
+# SSAO ve ek film gecisleri: cekirdek borusuna eklenir
+def boru(a):
+    def r(x,y,n=1):
+        nonlocal a
+        assert a.count(x)==n,(a.count(x),x[:80]); a=a.replace(x,y)
+    r("const brM = fs(","""const aoA = rt(hW, hH), aoB = rt(hW, hH), ma2 = rt(W, H); const aoM = fs(`uniform sampler2D dT;uniform mat4 ip;uniform vec2 px;uniform float t;vec3 vp(vec2 p){vec4 q=ip*vec4(vec3(p,texture2D(dT,p).x)*2.-1.,1.);return q.xyz/q.w;}
+void main(){vec3 p=vp(u);if(p.z<-70.){gl_FragColor=vec4(1.);return;}vec3 r=vp(u+vec2(px.x,0.))-p,l=p-vp(u-vec2(px.x,0.)),d=vp(u+vec2(0.,px.y))-p,b=p-vp(u-vec2(0.,px.y));vec3 dx=abs(r.z)<abs(l.z)?r:l,dy=abs(d.z)<abs(b.z)?d:b;vec3 n=normalize(cross(dx,dy));float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832;float o=0.,W=0.;for(int i=0;i<18;i++){float f=(float(i)+.5)/18.;float R=mix(.03,.62,f*f);float a=j+float(i)*2.39996;vec2 q=vec2(cos(a),sin(a))*R*.62/max(-p.z,.2)*vec2(px.x/px.y*1.,1.)*PJ;vec3 v=vp(u+q)-p;float L=length(v);float c=max(0.,dot(v,n)/max(L,1e-4)-.09);float w=1.;o+=c*smoothstep(R*2.6,R*.6,L)*w;W+=w;}float ao=1.-1.75*o/W;gl_FragColor=vec4(vec3(clamp(ao,0.,1.)),1.);}`.replace('*PJ', '*pj').replace('uniform float t;', 'uniform float t,pj;'), { dT: { value: main.depthTexture }, ip: { value: new THREE.Matrix4() }, px: { value: new THREE.Vector2(1 / W, 1 / H) }, t: { value: 0 }, pj: { value: 1 } });
+const aoBl = fs(cocG + `uniform sampler2D s;uniform vec2 d;void main(){float z=lin(u),a=0.,w=0.;for(int i=-3;i<=3;i++){vec2 p=u+d*float(i);float g=exp(-float(i*i)/8.)*exp(-abs(lin(p)-z)*14./max(z*.25,.4));a+=texture2D(s,p).x*g;w+=g;}gl_FragColor=vec4(vec3(a/w),1.);}`, { s: { value: null }, d: { value: new THREE.Vector2() }, dT: { value: main.depthTexture }, zn: { value: 0 }, zf: { value: 0 }, fd: { value: 5 }, ap: { value: 0 } });
+const aoC = fs(`uniform sampler2D s,a,dT;uniform mat4 iv;void main(){vec3 c=texture2D(s,u).rgb;float o=texture2D(a,u).x;vec4 w=iv*vec4(u*2.-1.,texture2D(dT,u).x*2.-1.,1.);o=mix(mix(1.,o,.35),o,smoothstep(.05,.12,w.y/w.w));float l=dot(c,vec3(.3,.6,.1));o=mix(o,1.,smoothstep(1.2,4.,l));vec3 q=c/(max(max(c.r,c.g),max(c.b,.001)));gl_FragColor=vec4(c*mix(vec3(1.),mix(vec3(o),pow(vec3(o),vec3(1.25)-q*.45),.8),.95),1.);}`, { s: { value: main.texture }, a: { value: aoA.texture }, dT: { value: main.depthTexture }, iv: { value: new THREE.Matrix4() } });
+const brM = fs(""")
+    for m in ('dM','brM','fM'): pass
+    r("s: { value: main.texture }, dT: { value: main.depthTexture }, zn: { value: 0 }, zf: { value: 0 }, fd: { value: 5 }, ap: { value: 0 }, iv","s: { value: ma2T() }, dT: { value: main.depthTexture }, zn: { value: 0 }, zf: { value: 0 }, fd: { value: 5 }, ap: { value: 0 }, iv")
+    r("{ s: { value: main.texture }, p: { value: prt.texture }","{ s: { value: ma2T() }, p: { value: prt.texture }")
+    r("{ s: { value: main.texture }, b: { value: dof.texture }","{ s: { value: ma2T() }, b: { value: dof.texture }")
+    r("aoA = rt(hW, hH), aoB = rt(hW, hH), ma2 = rt(W, H);","aoA = rt(hW, hH), aoB = rt(hW, hH);")
+    r("const qS = new THREE.Scene()","const ma2 = rt(W, H), ma2T = () => ma2.texture; const qS = new THREE.Scene()")
+    r("R.render(pSc, cam); pass(dM, dof);","R.render(pSc, cam); aoM.uniforms.ip.value.copy(cam.projectionMatrixInverse); aoM.uniforms.pj.value = cam.projectionMatrix.elements[5]; pass(aoM, aoA); for (const [x, y, s, d] of [[1.6, 0, aoA, aoB], [0, 1.6, aoB, aoA]]) { aoBl.uniforms.s.value = s.texture; aoBl.uniforms.d.value.set(x / hW, y / hH); aoBl.uniforms.zn.value = cam.near; aoBl.uniforms.zf.value = cam.far; pass(aoBl, d); } aoC.uniforms.iv.value.copy(dM.uniforms.iv.value); pass(aoC, ma2); pass(dM, dof);")
+    return a
