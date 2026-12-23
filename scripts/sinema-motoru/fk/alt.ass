@@ -29,5 +29,5 @@ Dialogue: 0,0:00:21.90,0:00:22.78,Alt,,0,0,0,,{\pos(810,1660)\fad(80,80)}Hakem d
 Dialogue: 0,0:00:22.80,0:00:26.30,Alt,,0,0,0,,{\pos(810,1660)\fad(80,80)}“Abdullah, sen insan değilsin, osuruklu kalecisin!”
 Dialogue: 1,0:00:00.75,0:00:02.45,Baslik,,0,0,0,,{\pos(817,430)\fad(300,200)\blur2\fs222\t(0,1800,\fsp22)}SON PENALTI
 Dialogue: 1,0:00:00.90,0:00:02.45,Kucuk,,0,0,0,,{\pos(816,600)\fad(300,200)}BİR ABDULLAH FİLMİ
-Dialogue: 1,0:00:14.00,0:00:16.00,Os,,0,0,0,,{\pos(810,1660)\fad(40,250)\fscx60\fscy60\t(0,160,\fscx112\fscy112)\t(160,300,\fscx100\fscy100)}...ve OSSSSURDU!
+Dialogue: 1,0:00:14.00,0:00:15.27,Os,,0,0,0,,{\pos(810,1660)\fad(40,250)\fscx60\fscy60\t(0,160,\fscx112\fscy112)\t(160,300,\fscx100\fscy100)}...ve OSSSSURDU!
 Dialogue: 1,0:00:27.20,0:00:30.50,Kucuk,,0,0,0,,{\pos(816,1810)\fad(400,400)}KALECİ ARKADAŞINA GÖNDER

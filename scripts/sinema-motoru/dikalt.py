@@ -22,7 +22,7 @@ def yaz(f,alt,F,ad,tz,te,son,ph,dur):
     L=[]; d=lambda l,a,b,s,x: L.append('Dialogue: %d,%s,%s,%s,,0,0,0,,%s'%(l,z(a),z(b),s,x))
     for a,b,x in alt: d(0,a,b,'Alt',r'{\pos(810,1660)\fad(80,80)}'+x)
     d(1,tz,te,'Baslik',r'{\pos(817,430)\fad(300,200)\blur2\fs%d\t(0,1800,\fsp22)}'%min(235,int(2450/max(len(w) for w in ad.split('\\N'))))+ad); d(1,tz+.15,te,'Kucuk',r'{\pos(816,%d)\fad(300,200)}BİR ABDULLAH FİLMİ'%(715 if '\\N' in ad else 600))
-    d(1,F,F+2,'Os',r'{\pos(810,1660)\fad(40,250)\fscx60\fscy60\t(0,160,\fscx112\fscy112)\t(160,300,\fscx100\fscy100)}...ve OSSSSURDU!'); d(1,ph+1.0,dur-.5,'Kucuk',r'{\pos(816,1810)\fad(400,400)}'+son); open(f+'/alt.ass','w').write(H+'\n'.join(L)+'\n')
+    oe=min([F+2]+[a-.03 for a,_,_ in alt if a>F]); d(1,F,oe,'Os',r'{\pos(810,1660)\fad(40,250)\fscx60\fscy60\t(0,160,\fscx112\fscy112)\t(160,300,\fscx100\fscy100)}...ve OSSSSURDU!'); d(1,ph+1.0,dur-.5,'Kucuk',r'{\pos(816,1810)\fad(400,400)}'+son); open(f+'/alt.ass','w').write(H+'\n'.join(L)+'\n')
 if __name__=='__main__':
     s=open('dikses.py').read(); i=s.index("FT={'fk'")+3; j=s.index('}[F_]'); FT=eval(s[i:j+1]); import json
     for f,c in FT.items():

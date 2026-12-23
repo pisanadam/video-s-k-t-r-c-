@@ -29,5 +29,5 @@ Dialogue: 0,0:00:25.50,0:00:26.28,Alt,,0,0,0,,{\pos(810,1660)\fad(80,80)}Müdür
 Dialogue: 0,0:00:26.30,0:00:29.90,Alt,,0,0,0,,{\pos(810,1660)\fad(80,80)}“Abdullah, sen insan değilsin, osuruklu ajansın!”
 Dialogue: 1,0:00:00.60,0:00:02.55,Baslik,,0,0,0,,{\pos(817,430)\fad(300,200)\blur2\fs188\t(0,1800,\fsp22)}ALTIN FASULYE
 Dialogue: 1,0:00:00.75,0:00:02.55,Kucuk,,0,0,0,,{\pos(816,600)\fad(300,200)}BİR ABDULLAH FİLMİ
-Dialogue: 1,0:00:18.20,0:00:20.20,Os,,0,0,0,,{\pos(810,1660)\fad(40,250)\fscx60\fscy60\t(0,160,\fscx112\fscy112)\t(160,300,\fscx100\fscy100)}...ve OSSSSURDU!
+Dialogue: 1,0:00:18.20,0:00:19.97,Os,,0,0,0,,{\pos(810,1660)\fad(40,250)\fscx60\fscy60\t(0,160,\fscx112\fscy112)\t(160,300,\fscx100\fscy100)}...ve OSSSSURDU!
 Dialogue: 1,0:00:30.90,0:00:33.70,Kucuk,,0,0,0,,{\pos(816,1810)\fad(400,400)}GİZLİ AJAN ARKADAŞINA GÖNDER
