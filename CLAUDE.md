@@ -1,0 +1,19 @@
+# Video tarzları
+
+## "Sinematik yap" denince
+Kullanıcı "sinematik / sinamatik yap" derse video `abdullah-futbol-4k.mp4` tarzında yapılır. Demezse normal bloklu Shorts tarzı kullanılır.
+
+Kaynak: `scripts/film-abdullah-futbol-4k/`
+- `a.html`: motor (ışık, gölge, çim, seyirci, karakterler, alev, gaz, alan derinliği, hareket bulanıklığı, film renkleri). `//SAHNELER` satırına `sahne.js` eklenir.
+- `sahne.js`: çekim listesi (`CUT`), her çekimin kamerası ve hareketi.
+- `ses.py`: film müziği, efektler, tribün ve anlatım miksi. `alt.ass`: başlık ve altyazılar.
+- `izle.sh <genişlik> <sütun> <saniyeler>`: deneme kareleri. `film.cjs`: kareleri çizer, kaldığı yerden devam eder. `hepsi.sh`: 4K render.
+- Betikler `../node_modules/three` (0.160.0) ve ses için `../snd` klasörünü bekler.
+
+Özellikler:
+- 3840x2160, 24 kare/sn; görüntü 3840x1608, üstte ve altta sinema şeridi, altyazı alt şeritte.
+- Yakın plan, ağır çekim, alçak kamera, arka plan bulanıklığı, açılışta film adı.
+- Kalp atışlı sessizlik, sonra büyük patlama; baştan yapılmış film müziği.
+- Önce 640 genişlikte bütün film kontrol edilir, sonra 4K render alınır (yaklaşık 30 dakika).
+- Dosya 100 MB altında kalmalı (GitHub sınırı).
+- Hikâye kuralları aynı: Abdullah osurur ("OSSSSURDU"), biri "Abdullah, sen insan değilsin, ...!" der, sonunda gözlük ve phonk.
