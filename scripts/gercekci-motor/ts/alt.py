@@ -11,7 +11,7 @@ for i,(f,a,b,t,s) in enumerate(N):
     if re.fullmatch(r'\d-\d',s): d(2,t,min(e+.7,son),'Os',r'{\pos(810,1580)\fad(40,160)\fs230\c&HFFFFFF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}'+s.replace('-',' - ')); continue
     if t in OS:
         F=OS[t]; d(0,t,F-.02,'Alt',r'{\pos(810,1660)\fad(80,60)}VE ...'); d(2,F,min(F+2.1,son),'Os',r'{\pos(810,1640)\fad(30,260)\fs205\fscx50\fscy50\t(0,150,\fscx114\fscy114)\t(150,300,\fscx100\fscy100)}OSSSSURDU!'); continue
-    d(0,t,e,'Alt',r'{\pos(810,1660)\fad(80,80)}'+s)
+    d(0,t,e,'Alt',r'{\pos(810,%d)\fad(80,80)}'%(400 if t in (83.6,85.9,88.8) else 1660)+s)  # kargo kutusunun yazisi gorunsun
 d(1,3.05,4.98,'Baslik',r'{\pos(817,300)\fad(260,180)\blur2\fs190\t(0,1900,\fsp18)}TRABZON\NDEPLASMANI'); d(1,3.2,4.98,'Kucuk',r'{\pos(816,530)\fad(260,180)}BİR ABDULLAH FİLMİ')
 d(1,137.6,DUR-.45,'Kucuk',r'{\pos(816,1810)\fad(400,400)\fs84}TRABZONLU ARKADAŞINA GÖNDER')
 open('ts/alt.ass','w').write(H+'\n'.join(L)+'\n'); print('\n'.join(L))
