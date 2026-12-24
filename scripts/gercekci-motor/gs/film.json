@@ -1,0 +1,43 @@
+{
+"dur": 129.0,
+"oran": 0.75,
+"title": "Abdullah Fabrikaspor - Galatasaray (Sinematik)",
+"renk": "x*vec3(.90,.98,1.08),x*vec3(1.07,1.0,.90)",
+"degis": [
+[
+"const ab = p.x < -39 || p.z > 59,",
+"const ab = p.z > 59,",
+1
+],
+[
+"['#e8c010', '#141f52', '#e8c010', '#0f1a44', '#e0b818', '#d8dce4', '#2a3050']",
+"['#c81a20', '#f2ae12', '#b01218', '#e89a0c', '#d42420', '#e8dcc8', '#3a1416']",
+2
+],
+[
+"const tt = (ab ? TA : TF).clone()",
+"const az = ab && yon === 'z' ? 1 : 0, tt = (az ? TA : TF).clone()",
+1
+],
+[
+"katL.push([tt, ab])",
+"katL.push([tt, az])",
+1
+],
+[
+"F_('FENERBAHÇE', w - 262, 172, 52, '#ffe04a', 420)",
+"F_('GALATASARAY', w - 262, 172, 52, '#ffc02a', 420)",
+1
+],
+[
+"'BÜYÜK FİNAL', w / 2, 68",
+"'ŞAMPİYONLUK MAÇI', w / 2, 68",
+1
+],
+[
+"'MANDAL TİCARET', 'TURŞU BANK', 'MASAJCI MC'",
+"'SİMİT BANK', 'TURŞU TV', 'MASAJCI MC'",
+1
+]
+]
+}
