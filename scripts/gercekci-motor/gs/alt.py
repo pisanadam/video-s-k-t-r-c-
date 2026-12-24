@@ -8,7 +8,7 @@ L=[]; d=lambda l,a,b,s,x: L.append('Dialogue: %d,%s,%s,%s,,0,0,0,,%s'%(l,z(a),z(
 for i,(f,a,b,t,s) in enumerate(N):
     son=N[i+1][3]-.02 if i+1<len(N) else 999; e=min(t+b-a+.35,son)
     if s=='GOL!': d(2,t,min(e+.35,son),'Gol',r'{\pos(810,1560)\fad(20,160)\fscx40\fscy40\t(0,140,\fscx116\fscy116)\t(140,260,\fscx100\fscy100)}GOOOL!'); continue
-    if re.fullmatch(r'\d+-\d',s): d(2,t,min(e+.7,son),'Os',r'{\pos(810,1580)\fad(40,160)\fs230\c&HFFFFFF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}'+s.replace('-',' - ')); continue
+    if re.fullmatch(r'\d+-\d',s): d(2,t,min(e+.7,son),'Os',r'{\pos(810,'+('1880' if s=='10-0' else '1580')+r')\fad(40,160)\fs230\c&HFFFFFF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,260,\fscx100\fscy100)}'+s.replace('-',' - ')); continue
     if t in OS:
         F=OS[t]; d(0,t,F-.02,'Alt',r'{\pos(810,1660)\fad(80,60)}'+s.replace('OSSSSURDULAR!','...').replace('OSSSSURDU!','...')); d(2,F,min(F+2.1,son),'Os',r'{\pos(810,1640)\fad(30,260)\fs%d\fscx50\fscy50\t(0,150,\fscx114\fscy114)\t(150,300,\fscx100\fscy100)}'%(160 if 'LAR!' in s else 205)+s.split()[-1]); continue
     d(0,t,e,'Alt',r'{\pos(810,%d)\fad(80,80)}'%1660+s)
