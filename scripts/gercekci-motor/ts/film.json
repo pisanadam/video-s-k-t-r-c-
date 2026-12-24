@@ -1,0 +1,43 @@
+{
+"dur": 146.0,
+"oran": 0.75,
+"title": "Abdullah Fabrikaspor - Trabzonspor (Sinematik)",
+"renk": "x*vec3(.88,.99,1.11),x*vec3(1.06,1.0,.92)",
+"degis": [
+[
+"const ab = p.x < -39 || p.z > 59,",
+"const ab = p.z > 59,",
+1
+],
+[
+"['#e8c010', '#141f52', '#e8c010', '#0f1a44', '#e0b818', '#d8dce4', '#2a3050']",
+"['#7a1230', '#2f8fd0', '#8a1838', '#6a0e28', '#3a9ada', '#d8dce4', '#22303e']",
+2
+],
+[
+"const tt = (ab ? TA : TF).clone()",
+"const az = ab && yon === 'z' ? 1 : 0, tt = (az ? TA : TF).clone()",
+1
+],
+[
+"katL.push([tt, ab])",
+"katL.push([tt, az])",
+1
+],
+[
+"F_('FENERBAHÇE', w - 262, 172, 52, '#ffe04a', 420)",
+"F_('TRABZONSPOR', w - 262, 172, 52, '#7ad0ff', 420)",
+1
+],
+[
+"'BÜYÜK FİNAL', w / 2, 68",
+"'DEPLASMAN', w / 2, 68",
+1
+],
+[
+"'MANDAL TİCARET', 'TURŞU BANK', 'MASAJCI MC'",
+"'HAMSİ BANK', 'ÇAY TİCARET', 'MASAJCI MC'",
+1
+]
+]
+}
