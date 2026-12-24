@@ -29,7 +29,7 @@ Dikey 3:4 sinematik Shorts (aynı motor):
 - Örnekler: `fk` (penaltı), `jn` (Jenny Mod), `gh` (müze), `bk` (67 basketbol), `dz3`, `kv3`.
 
 En gerçekçi sinematik (gerçek insan görünümlü oyuncular): `scripts/gercekci-motor/` (`OKU.md` anlatır).
-- Kullanıcı "daha gerçekçi" isterse bu motor kullanılır. Örnek film: `fm` (Abdullah Fabrikaspor - Fenerbahçe, 176 saniye, 3:4), `ts` (Trabzonspor deplasmanı 8-1, 146 saniye), `gs` (Galatasaray deplasmanı 10-0, 129 saniye).
+- Kullanıcı "daha gerçekçi" isterse bu motor kullanılır. Örnek film: `fm` (Abdullah Fabrikaspor - Fenerbahçe, 176 saniye, 3:4), `ts` (Trabzonspor deplasmanı 8-1, 146 saniye), `gs` (Galatasaray deplasmanı 10-0, 129 saniye), `ey` (Eyüpspor 5-1, osuruksuz gerçek futbol, yağmurlu, 113 saniye).
 - 1296x1728 çizilir, 1620x2160'a büyütülür; 4 işlemle saniyede yaklaşık 1 kare.
 - Yüzler gerçek futbolculara benzetilmez, kulüp arması ve ayakkabı markası konmaz.
 

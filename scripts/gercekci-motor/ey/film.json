@@ -1,0 +1,63 @@
+{
+"dur": 113.4,
+"oran": 0.75,
+"title": "Abdullah Fabrikaspor - Eyüpspor (Sinematik)",
+"renk": "x*vec3(.88,.97,1.12),x*vec3(1.05,1.0,.93)",
+"degis": [
+[
+"const ab = p.x < -39 || p.z > 59,",
+"const ab = p.z > 59,",
+1
+],
+[
+"['#e8c010', '#141f52', '#e8c010', '#0f1a44', '#e0b818', '#d8dce4', '#2a3050']",
+"['#6a2fa0', '#f2c81a', '#55228a', '#e8b818', '#7a3ab4', '#e4dcec', '#2a1838']",
+2
+],
+[
+"const tt = (ab ? TA : TF).clone()",
+"const az = ab && yon === 'z' ? 1 : 0, tt = (az ? TA : TF).clone()",
+1
+],
+[
+"katL.push([tt, ab])",
+"katL.push([tt, az])",
+1
+],
+[
+"F_('FENERBAHÇE', w - 262, 172, 52, '#ffe04a', 420)",
+"F_('EYÜPSPOR', w - 262, 172, 52, '#c88aff', 420)",
+1
+],
+[
+"'BÜYÜK FİNAL', w / 2, 68",
+"'ABDULLAH - EYÜPSPOR', w / 2, 68",
+1
+],
+[
+"'MANDAL TİCARET', 'TURŞU BANK', 'MASAJCI MC'",
+"'SİMİT BANK', 'TURŞU TV', 'MASAJCI MC'",
+1
+],
+[
+"'KURU FASULYE A.Ş.'",
+"'ÇAY BANK'",
+1
+],
+[
+"x+=flash*vec3(.85,1.,.7)",
+"x+=flash*vec3(.80,.92,1.1)",
+1
+],
+[
+"vec3(.75,1.,.45)*f*a",
+"vec3(.62,.86,1.2)*f*a",
+1
+],
+[
+"c+=vec3(.6)*step(.9975",
+"c+=vec3(.0)*step(.9975",
+1
+]
+]
+}
