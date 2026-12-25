@@ -10,4 +10,9 @@ Three.js 0.160.0 ile gerçekçi insanlar, gölgelendirme (SSAO), gerçek ölçü
 - `insan.js` ve `img.js` hazır pişmiş veridir. Yeniden pişirmek için `ins/firin.py` ve `resim.py` (MakeHuman veri paketleri gerekir).
 - `node_modules/three` bu klasörde beklenir.
 
+Kısa maç özetleri (`oz/`): bitmiş filmlerin hazır karelerinden (`<film>/k`) 30-40 saniyelik özet keser, yeniden çizim yok.
+- `oz/liste.py`: her özetin kesim listesi (anlatım aralığı, sahneler, gol anları, altyazı). `oz/kes.py <film>`: filmdeki sahne geçişlerini bulur.
+- Sıra: `python3 oz/parca.py <film>` (efekt ve tribün sesi), `python3 oz/yap.py <ad> alt`, `ses`, `dene` (deneme kareleri), sonra `oz/hepsi.sh <ad>...` (mp4, `oz/c/`).
+- Adlar: `fm ts gs ey bj` ve `en` (en iyi 5 gol).
+
 İnsan modelleri ve dokular MakeHuman topluluğunun CC0 verisinden üretildi. Formalar, reklamlar ve armalar baştan çizildi.

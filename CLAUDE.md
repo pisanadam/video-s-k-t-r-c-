@@ -30,6 +30,7 @@ Dikey 3:4 sinematik Shorts (aynı motor):
 
 En gerçekçi sinematik (gerçek insan görünümlü oyuncular): `scripts/gercekci-motor/` (`OKU.md` anlatır).
 - Kullanıcı "daha gerçekçi" isterse bu motor kullanılır. Örnek film: `fm` (Abdullah Fabrikaspor - Fenerbahçe, 176 saniye, 3:4), `ts` (Trabzonspor deplasmanı 8-1, 146 saniye), `gs` (Galatasaray deplasmanı 10-0, 129 saniye), `ey` (Eyüpspor 5-1, osuruksuz gerçek futbol, yağmurlu, 113 saniye), `bj` (Beşiktaş deplasmanı 4-2, osuruksuz, karlı geri dönüş, 112 saniye).
+- "Maç özeti" istenirse `scripts/gercekci-motor/oz/` kullanılır: bitmiş maç filmlerinden 30-40 saniyelik özet Shorts (`ozet-<rakip>-3x4.mp4`, `en-iyi-5-gol-3x4.mp4`).
 - 1296x1728 çizilir, 1620x2160'a büyütülür; 4 işlemle saniyede yaklaşık 1 kare.
 - Yüzler gerçek futbolculara benzetilmez, kulüp arması ve ayakkabı markası konmaz.
 
