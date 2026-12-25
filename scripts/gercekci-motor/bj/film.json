@@ -1,0 +1,73 @@
+{
+"dur": 112.1,
+"oran": 0.75,
+"title": "Abdullah Fabrikaspor - Beşiktaş (Sinematik)",
+"renk": "x*vec3(.90,.98,1.10),x*vec3(1.04,1.0,.95)",
+"degis": [
+[
+"const ab = p.x < -39 || p.z > 59,",
+"const ab = p.z > 59,",
+1
+],
+[
+"['#e8c010', '#141f52', '#e8c010', '#0f1a44', '#e0b818', '#d8dce4', '#2a3050']",
+"['#16171a', '#e8eaee', '#1c1d21', '#dfe2e8', '#0f1012', '#c4ccd6', '#b81c24']",
+2
+],
+[
+"const tt = (ab ? TA : TF).clone()",
+"const az = ab && yon === 'z' ? 1 : 0, tt = (az ? TA : TF).clone()",
+1
+],
+[
+"katL.push([tt, ab])",
+"katL.push([tt, az])",
+1
+],
+[
+"F_('FENERBAHÇE', w - 262, 172, 52, '#ffe04a', 420)",
+"F_('BEŞİKTAŞ', w - 262, 172, 52, '#ffffff', 420)",
+1
+],
+[
+"'BÜYÜK FİNAL', w / 2, 68",
+"'ABDULLAH - BEŞİKTAŞ', w / 2, 68",
+1
+],
+[
+"'MANDAL TİCARET', 'TURŞU BANK', 'MASAJCI MC'",
+"'SİMİT BANK', 'TURŞU TV', 'MASAJCI MC'",
+1
+],
+[
+"'KURU FASULYE A.Ş.'",
+"'ÇAY BANK'",
+1
+],
+[
+"x+=flash*vec3(.85,1.,.7)",
+"x+=flash*vec3(.80,.92,1.1)",
+1
+],
+[
+"vec3(.75,1.,.45)*f*a",
+"vec3(.62,.86,1.2)*f*a",
+1
+],
+[
+"c+=vec3(.6)*step(.9975",
+"c+=vec3(.0)*step(.9975",
+1
+],
+[
+"vG=mix(vG,vec3(.7),ln*.85);",
+"float bn=0.;bn=max(bn,smoothstep(.42,.26,abs(L.x-18.))*step(34.7,L.y)*step(L.y,50.3));bn=max(bn,smoothstep(.42,.26,abs(L.y-35.))*step(L.x,18.3));bn=max(bn,smoothstep(.42,.26,abs(L.y-50.))*step(L.x,33.3));bn=max(bn,smoothstep(.42,.26,abs(L.y-44.5))*step(L.x,8.3));bn=max(bn,smoothstep(.42,.26,abs(L.x-8.))*step(44.2,L.y)*step(L.y,50.3));bn=max(bn,smoothstep(.42,.26,abs(L.x-33.))*step(L.y,50.3));bn=max(bn,smoothstep(.42,.26,L.y)*step(L.x,33.));bn=max(bn,smoothstep(.42,.26,abs(length(L)-9.15)));float kp=.5+.5*sin(g.x*1.7+2.*sin(g.y*.9))*sin(g.y*1.3+1.5*sin(g.x*.7));vG=mix(vG,vec3(.40,.44,.50)*(.7+.5*o.z),clamp(smoothstep(.0,.55,position.y+.4*o.z-.30*kp),0.,1.)*(1.-bn*.92));vG=mix(vG,vec3(.7),ln*.85);",
+1
+],
+[
+"M('#1c3a18', .9)",
+"M('#8f9cac', .95)",
+1
+]
+]
+}
