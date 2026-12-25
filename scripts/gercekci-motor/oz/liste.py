@@ -3,7 +3,7 @@ S='SEN İNSAN DEĞİLSİN!'
 def son(f,q,p): return [q,p]
 M={}
 M['fm']=dict(rakip='FENERBAHÇE',renk='FFDD00',yazi='101A4A',cikti='ozet-fenerbahce-3x4',B=[
- (0,3.65,None,[('fm',141.0,142.3),('fm',7.5,8.6),('fm',10.3,11.7)],[],'MAÇ ÖZETİ!|0.95|ABDULLAH FABRİKASPOR|2.62|FENERBAHÇE!'),
+ (0,3.65,None,[('fm',141.5,142.8),('fm',7.5,8.6),('fm',10.3,11.7)],[],'MAÇ ÖZETİ!|0.95|ABDULLAH FABRİKASPOR|2.62|FENERBAHÇE!'),
  (3.7,5.55,4.9,[('fm',16.46,17.42),('fm',17.42,18.4),('fm',18.5,19.2)],[(17.5,'0-1')],'FENERBAHÇE ERKEN ATTI!'),
  (5.6,7.85,None,[('fm',28.7,30.0),('fm',30.7,31.38),('fm',31.38,32.4)],[(31.5,'1-1')],'OSURUK FÜZESİ!'),
  (7.9,9.8,9.2,[('fm',44.1,45.6),('fm',48.55,49.4),('fm',50.6,51.5)],[(49.0,'2-1')],'DEFANS KOKUDAN BAYILDI!'),
