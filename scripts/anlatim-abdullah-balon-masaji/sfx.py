@@ -1,0 +1,2 @@
+D='/tmp/claude-0/-home-user-video-s-k-t-r-c-/abc8bb06-98b3-5c7a-9c98-6a992a550409/scratchpad/snd/'
+SFX=[('dry-fart', 21.84, 0, 0.37, 1.0, 0.6, ''), ('dry-fart', 22.39, 0, 0.37, 0.8, 0.5, ''), ('vine-boom', 21.919999999999998, 0, 1.3, 0.45, 1, ''), ('huss-huss-huss-phonk', 36.22, 3.4, 5.3, 0.85, 1, '')]
